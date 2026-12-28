@@ -2,7 +2,7 @@
 # This default profile is fully offline: fixture adapters read the authored
 # four-case evidence bundle and make no network calls.
 version: 1
-active_policy: R0
+active_policy: R1
 synthetic_catalogue: ../examples/four-cases
 
 tasks:
