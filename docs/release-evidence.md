@@ -19,7 +19,7 @@
 | Optional Google Cloud profile | **NOT RUN** | No Terraform/cloud claim is made. |
 | Shadow evaluation worker | **NOT RUN** | SHA-256 selection rule and tests exist; background shadow pipeline is not wired in this preview. |
 | Studio usability target (4 of 5 readers / 60 s) | **UNTESTED** | A research target, not a measured result. |
-| CI / Code Scanning / Ruleset | **See GitHub** | CI, CodeQL and Pages workflows; tools run on GitHub Actions. Required checks are described in the Wiki. |
+| CI / Code Scanning / Protect Main | **PASS / ACTIVE** | CI, CodeQL and Pages green; Code Scanning 0 open alerts (one readiness stack-trace finding fixed); Protect Main requires Validate, Compare, Refresh, Frontend and CodeQL and blocked a deliberate R1 promotion PR (#3, closed without merge). |
 
 ## Four-case result
 
@@ -36,6 +36,28 @@ the question asked for the payment window. C014 alone is sufficient to BLOCK
 even if the cost check is disabled. Disabling the trigger restores C014 and
 loses C021, which is why the Studio presents the trade-off instead of a single
 aggregate number.
+
+## GitHub validation
+
+- Workflows: `CI` (Validate, Compare, Refresh, Frontend), `CodeQL` (Python and
+  JavaScript/TypeScript) and `Pages` all pass on `main`.
+- CodeQL found one medium `py/stack-trace-exposure` in the readiness response.
+  `Store.check_ready` now returns a generic storage detail; the alert is fixed
+  and Code Scanning reports 0 open alerts.
+- The **Protect Main** repository ruleset is active with no bypass actors. It
+  requires an up-to-date PR, linear history, squash merges, resolved review
+  threads and the five check contexts above.
+- A negative-control PR changed `active_policy` from R0 to R1 without acceptance
+  evidence. Git reported 5 of 5 required checks queued; after the gate ran,
+  Compare and Validate failed and merging returned HTTP 405 ("3 of 5 required
+  status checks have not succeeded: 2 failing"). The PR was closed unmerged.
+- Unit tests pin baseline R0 explicitly, so a promotion branch is judged by the
+  protected-base Compare gate rather than by accidental changes to test
+  assumptions. The suite was also run with `active_policy: R1` in the working
+  tree: 191 tests still pass, confirming the gate is isolated to Compare.
+- The negative-control PR ran before that baseline-pinning change, so its
+  Validate job failed on old R0-assuming tests. The merge guarantee is the same:
+  no required-check set may be incomplete or failing.
 
 ## Reproduce
 

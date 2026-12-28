@@ -154,7 +154,7 @@ docker compose down
 
 The `main` branch is protected by a **Repository Ruleset** named **Protect Main**: pull requests are required, force pushes and deletions are blocked, and all required status checks must pass on an up-to-date branch before merge. See [CI, Code Scanning and Rulesets](https://github.com/SergeyGer/FallbackVerdict/wiki/CI-Code-Scanning-and-Rulesets).
 
-Secrets are never committed: `.git-token`, `.env`, local SQLite files and build output are ignored. CodeQL, secret scanning/push protection, Dependabot and read-only workflow permissions are configured for the public repository. Security details and residual risks are in the [Threat model](docs/threat-model.md).
+Secrets are never committed: `.git-token`, `.env`, local SQLite files and build output are ignored. CodeQL, secret scanning/push protection, Dependabot and read-only workflow permissions are configured for the public repository. [Code Scanning](https://github.com/SergeyGer/FallbackVerdict/security/code-scanning) currently shows **0 open alerts**; one readiness stack-trace finding was fixed before the first release. Security details and residual risks are in the [Threat model](docs/threat-model.md).
 
 ## Current status
 
@@ -163,6 +163,7 @@ Secrets are never committed: `.git-token`, `.env`, local SQLite files and build 
 | Four-case offline acceptance replay | **BLOCK reproduced** (R0 2/4, R1 2/4; C014 critical; cost +66.7%) |
 | Python unit/integration/fault tests | **PASS** — 191 tests locally; CI green |
 | Frontend tests (33) and static build | **PASS** in CI; deployed to GitHub Pages |
+| GitHub CI, Code Scanning and Protect Main | **ACTIVE** — CI, CodeQL and Pages green; 0 open Code Scanning alerts; required checks block merges on PRs |
 | Gateway with fixture adapters | **PASS** — idempotency, budgets, deadlines, traces, crash recovery and fault injection tested |
 | Local Ollama pair | **NOT RUN** — adapters are implemented and mock-tested; no real model study was executed |
 | 120-case acceptance corpus and real CPU captures | **NOT RUN** — required for a full promotion claim; this is a preview |

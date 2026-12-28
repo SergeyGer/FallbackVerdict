@@ -29,6 +29,13 @@ updates:
     groups:
       frontend:
         patterns: ["*"]
+    ignore:
+      # Keep the compiler and Node ambient types aligned with the pinned
+      # runtime line; major upgrades are deliberate PRs with CI evidence.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker
     directory: /

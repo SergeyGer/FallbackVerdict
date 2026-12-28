@@ -22,7 +22,7 @@
 | Optional Google Cloud profile | **NOT RUN** | Terraform/PubSub/BigQuery/Firestore are not included. No cloud claim. |
 | Shadow worker pipeline | **NOT RUN** | Selection rule and tests only; foreground path does not enqueue shadow jobs. |
 | Studio usability target (4 of 5 in 60 s) | **UNTESTED** | Research target; no timed reader study was performed. |
-| CI, CodeQL, Pages, Required checks | **See GitHub** | Workflows are in `.github/workflows`; Protect Main ruleset requires Validate, Compare, Refresh, Frontend and CodeQL. |
+| CI, CodeQL, Pages, Protect Main | **PASS / ACTIVE** | CI, CodeQL and Pages green; Code Scanning 0 open alerts; Protect Main requires Validate, Compare, Refresh, Frontend and CodeQL and blocked a deliberate R1 promotion PR (#3, closed). |
 
 Software release status: **PREVIEW**. The candidate may remain blocked; a blocked
 policy is not a software failure. A complete v1.0 promotion claim is unavailable

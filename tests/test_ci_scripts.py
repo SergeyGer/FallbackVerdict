@@ -21,7 +21,7 @@ def test_evidence_snapshots_match_current_config(bundle) -> None:
 
 def test_unchanged_active_policy_passes_promotion_gate(bundle) -> None:
     result = check_policy_promotion(
-        PolicyRegistry(ROOT / "config" / "routes.yaml"),
+        PolicyRegistry(ROOT / "config" / "routes.yaml", active_policy_override="R0"),
         bundle,
         base_active_policy="R0",
     )
@@ -48,7 +48,7 @@ def test_promoting_r1_on_fixture_evidence_is_blocked(bundle, tmp_path: Path) -> 
 
 def test_initial_history_skips_promotion_gate(bundle) -> None:
     result = check_policy_promotion(
-        PolicyRegistry(ROOT / "config" / "routes.yaml"),
+        PolicyRegistry(ROOT / "config" / "routes.yaml", active_policy_override="R0"),
         bundle,
         base_active_policy=None,
     )
