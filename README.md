@@ -8,6 +8,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview-6b5b95.svg)](docs/release-evidence.md)
+[![Release: v1.0.0-preview.1](https://img.shields.io/badge/release-v1.0.0--preview.1-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.1)
 
 [![Open the interactive Studio](docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 

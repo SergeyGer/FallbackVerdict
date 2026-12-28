@@ -19,4 +19,5 @@
 
 [Repository](https://github.com/SergeyGer/FallbackVerdict) ·
 [Studio](https://sergeyger.github.io/FallbackVerdict/) ·
+[Releases](https://github.com/SergeyGer/FallbackVerdict/releases) ·
 [OpenAPI](https://github.com/SergeyGer/FallbackVerdict/blob/main/schemas/gateway.openapi.yaml)
