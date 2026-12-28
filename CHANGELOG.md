@@ -30,6 +30,16 @@ this project uses preview releases while the full model study is outstanding.
 - README, GitHub Wiki, ADRs, threat model, cost model, licence notes, rollback
   runbook and release evidence.
 
+### Fixed
+
+- Readiness no longer returns raw SQLite exception text. CodeQL reported one
+  medium `py/stack-trace-exposure`; the generic detail is now returned and Code
+  Scanning shows 0 open alerts.
+- Unit tests pin baseline R0 explicitly, so a promotion branch is judged by the
+  protected-base Compare gate rather than by unrelated test assumptions.
+- Dependabot ignores Python Docker major upgrades and TypeScript / Node types
+  majors so the runtime and compiler lines stay deliberate.
+
 ### Known limitations
 
 - The 120-case acceptance corpus, 24 safety controls and real CPU captures are

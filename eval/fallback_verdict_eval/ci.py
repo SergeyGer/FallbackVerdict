@@ -22,7 +22,7 @@ def check_policy_promotion(
     the comparison reads the pinned bundle and requires an actual PASS verdict.
     """
 
-    current_active = registry.config.active_policy
+    current_active = registry.active().id
     if not base_active_policy:
         return {
             "ok": True,

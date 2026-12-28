@@ -67,6 +67,10 @@ def make_app(
     clock: Any = None,
 ):
     settings = make_settings(tmp_path / "data", tokens=tokens, **(settings_overrides or {}))
+    if registry is None:
+        # Tests assert baseline behaviour; do not let an active_policy promotion
+        # in a candidate branch silently change what the suite is testing.
+        registry = active_registry("R0")
     app = create_app(
         settings,
         registry=registry,

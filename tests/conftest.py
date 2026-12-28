@@ -48,7 +48,7 @@ def bundle(bundle_path: Path):
 def registry():
     from fallback_verdict.policy import PolicyRegistry
 
-    return PolicyRegistry(CONFIG)
+    return PolicyRegistry(CONFIG, active_policy_override="R0")
 
 
 @pytest.fixture()

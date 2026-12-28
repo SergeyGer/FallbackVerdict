@@ -78,9 +78,11 @@ def test_alias_chain_through_another_alias(tmp_path: Path) -> None:
 
 
 def test_duplicate_yaml_mapping_is_rejected(tmp_path: Path) -> None:
+    import re
+
     path = _copy_config(tmp_path)
     text = path.read_text(encoding="utf-8")
-    text = text.replace("active_policy: R0\n", "active_policy: R0\nactive_policy: R1\n", 1)
+    text = re.sub(r"^active_policy: .*$", lambda m: f"{m.group(0)}\nactive_policy: R1", text, count=1, flags=re.M)
     path.write_text(text, encoding="utf-8")
     with pytest.raises(ConfigError, match="Duplicate YAML mapping key"):
         PolicyRegistry(path)
@@ -120,7 +122,7 @@ def test_invalid_policy_budget_is_rejected(tmp_path: Path) -> None:
 
 def test_reload_failure_retains_previous_snapshot_and_emits_error(tmp_path: Path, caplog) -> None:
     path = _copy_config(tmp_path)
-    registry = PolicyRegistry(path)
+    registry = PolicyRegistry(path, active_policy_override="R0")
     original = registry.active()
     path.write_text(path.read_text(encoding="utf-8") + "\nunexpected_key: true\n", encoding="utf-8")
     with caplog.at_level("ERROR"):
@@ -132,7 +134,7 @@ def test_reload_failure_retains_previous_snapshot_and_emits_error(tmp_path: Path
 
 def test_reload_replaces_snapshot_atomically(tmp_path: Path) -> None:
     path = _copy_config(tmp_path)
-    registry = PolicyRegistry(path)
+    registry = PolicyRegistry(path, active_policy_override="R0")
     original = registry.active().digest
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     data["policies"]["R0"]["deadline_ms"] = 31000

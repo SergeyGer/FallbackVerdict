@@ -59,6 +59,13 @@ requires the protocol in [Evaluation methodology](Evaluation-Methodology).
 - Vitest suite (33 tests)
 - Vite 8 build (base `/FallbackVerdict/`)
 
+Unit tests pin baseline R0 in their fixtures. A candidate branch that changes
+`active_policy` is therefore judged by the protected-base Compare gate, not by
+unrelated baseline assertions. The suite was also run locally with
+`active_policy: R1`: 191 tests pass. `/health/ready` returns a generic storage
+detail so raw SQLite exceptions never reach a caller; a CodeQL
+`py/stack-trace-exposure` finding for this path was fixed.
+
 ### CodeQL
 
 CodeQL is an **advanced workflow** (default setup was disabled before the first
@@ -116,6 +123,24 @@ Subsequent changes use PRs. To verify enforcement:
    merging remains blocked even after other checks pass.
 4. Close the demonstration PR; keep the failing evidence in the pull-request
    history and use a clean PR for the actual change.
+
+### Applied and observed on 28 December 2026
+
+- `Protect Main` (ruleset `30722857`) is active on `~DEFAULT_BRANCH`, with no
+  bypass actors.
+- A negative-control PR changed `active_policy: R0 → R1` on the four-case
+  fixture. Merging while checks were queued returned HTTP 405 with
+  `5 of 5 required status checks are queued`; after the run, `Compare` and
+  `Validate` failed and merging returned HTTP 405 with
+  `3 of 5 required status checks have not succeeded: 2 failing`. The PR was
+  closed unmerged (#3). This control predates the baseline-pinning change, so
+  Validate failed on old tests that assumed R0; Compare failed independently on
+  the missing promotion evidence.
+- CI, CodeQL and Pages pass on the initial and hardening commits. Code Scanning
+  lists 0 open alerts after the readiness fix.
+- Dependabot keeps the dependency update stream small: Python Docker majors and
+  TypeScript / `@types/node` majors are ignored so those lines change
+  deliberately; the grouping and weekly schedule remain.
 
 ## CODEOWNERS and review
 
