@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # FallbackVerdict gateway/worker image. Build from the repository root.
-FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+FROM python:3.15-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017
 
 LABEL org.opencontainers.image.title="FallbackVerdict" \
       org.opencontainers.image.description="Reproducible evaluation of LLM fallback policies" \
