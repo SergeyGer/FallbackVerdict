@@ -7,6 +7,8 @@ baseline and a candidate policy on the same frozen captures, shows every changed
 answer, separates a runtime safety check from independent correctness, and turns
 a damaging case into a regression test.
 
+**Current preview release:** [v1.0.0-preview.1](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.1) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
+
 [![FallbackVerdict Studio showing BLOCK and the C014 critical blocker](https://raw.githubusercontent.com/SergeyGer/FallbackVerdict/main/docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
 > **Release status: v1.0.0 preview.** The four-case offline comparison is fully
