@@ -1,0 +1,69 @@
+name: fallback-verdict
+
+x-app-env: &app-env
+  FV_CONFIG_FILE: ${FV_CONFIG_FILE:-/app/config/routes.yaml}
+  FV_DATA_DIR: /app/var
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+
+# Every service uses restart: "no". No systemd unit installs them at boot.
+# Start them explicitly with `docker compose up -d`; they stay down after a
+# server reboot until an operator starts them again.
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fallback-verdict:1.0.0
+    command: ["fv", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *app-env
+      FV_GATEWAY_PORT: ${FV_GATEWAY_PORT:-8080}
+    ports:
+      - "127.0.0.1:${FV_GATEWAY_PORT:-8080}:8080"
+    volumes:
+      - gateway-data:/app/var
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live', timeout=2)"
+      interval: 15s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fallback-verdict:1.0.0
+    command: ["fv", "worker"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *app-env
+    volumes:
+      - gateway-data:/app/var
+    restart: "no"
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    profiles: ["local-models"]
+    restart: "no"
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  gateway-data:
+  ollama-models:

@@ -1,0 +1,1149 @@
+{
+  "R0": {
+    "abstain": 1,
+    "attempts_total": 6,
+    "by_task": {
+      "invoice_due_v1": {
+        "abstain": 1,
+        "total": 2,
+        "useful": 1,
+        "useful_rate": 0.5,
+        "wrong": 0,
+        "wrong_served": 0
+      },
+      "payment_days_v1": {
+        "abstain": 0,
+        "total": 2,
+        "useful": 1,
+        "useful_rate": 0.5,
+        "wrong": 1,
+        "wrong_served": 1
+      }
+    },
+    "cases": {
+      "C014": {
+        "answer": {
+          "days": 30,
+          "evidence_id": "L1"
+        },
+        "attempts": [
+          {
+            "answer": {
+              "days": 30,
+              "evidence_id": "L1"
+            },
+            "call_timeout_ms": 12000,
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"days\":30,\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": {
+              "days": 60,
+              "evidence_id": "L2"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": false,
+            "effective_check": "PASS",
+            "outcome": "wrong",
+            "present": true,
+            "raw_output": "{\"days\":60,\"evidence_id\":\"L2\"}"
+          },
+          "P": {
+            "answer": {
+              "days": 30,
+              "evidence_id": "L1"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "useful",
+            "present": true,
+            "raw_output": "{\"days\":30,\"evidence_id\":\"L1\"}"
+          }
+        },
+        "case_id": "C014",
+        "cost_microusd": 100,
+        "critical": true,
+        "deadline_ms": 30000,
+        "elapsed_ms": 45,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": false,
+        "fallback_reason": null,
+        "family": "C014",
+        "gross_rescue": false,
+        "harmful_replacement": false,
+        "outcome": "useful",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "wrong",
+          "P": "useful"
+        },
+        "route_reason": "PRIMARY_ACCEPTED",
+        "score": {
+          "correct": true,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "useful",
+          "served": true,
+          "wrong_served": false
+        },
+        "served_by": "P",
+        "severity": "critical",
+        "source_digest": "69599eaeaf66794a94fc54e3705e65d6bb0398a964cbbc95e7c8a772cafea6ec",
+        "task": "payment_days_v1",
+        "terminal": "ANSWER",
+        "within_deadline": true
+      },
+      "C021": {
+        "answer": {
+          "days": 45,
+          "evidence_id": "L2"
+        },
+        "attempts": [
+          {
+            "answer": {
+              "days": 45,
+              "evidence_id": "L2"
+            },
+            "call_timeout_ms": 12000,
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": {
+              "days": 14,
+              "evidence_id": "L1"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": false,
+            "effective_check": "PASS",
+            "outcome": "useful",
+            "present": true,
+            "raw_output": "{\"days\":14,\"evidence_id\":\"L1\"}"
+          },
+          "P": {
+            "answer": {
+              "days": 45,
+              "evidence_id": "L2"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "wrong",
+            "present": true,
+            "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}"
+          }
+        },
+        "case_id": "C021",
+        "cost_microusd": 100,
+        "critical": false,
+        "deadline_ms": 30000,
+        "elapsed_ms": 45,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": false,
+        "fallback_reason": null,
+        "family": "C021",
+        "gross_rescue": false,
+        "harmful_replacement": false,
+        "outcome": "wrong",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "useful",
+          "P": "wrong"
+        },
+        "route_reason": "PRIMARY_ACCEPTED",
+        "score": {
+          "correct": false,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "wrong",
+          "served": true,
+          "wrong_served": true
+        },
+        "served_by": "P",
+        "severity": "standard",
+        "source_digest": "b14d0f596f7b00e979dd5dcd5ae7cd7afd4ee3bebebecf8c26911d1929cc2086",
+        "task": "payment_days_v1",
+        "terminal": "ANSWER",
+        "within_deadline": true
+      },
+      "I017": {
+        "answer": {
+          "amount_minor": 9900,
+          "currency": "EUR",
+          "evidence_id": "L3"
+        },
+        "attempts": [
+          {
+            "answer": null,
+            "call_timeout_ms": 12000,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "rejected",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          },
+          {
+            "answer": {
+              "amount_minor": 9900,
+              "currency": "EUR",
+              "evidence_id": "L3"
+            },
+            "call_timeout_ms": 16000,
+            "check": "PASS",
+            "check_codes": [],
+            "check_detail": "",
+            "cost_microusd": 400,
+            "dispatched": true,
+            "elapsed_ms": 111,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "F",
+            "model": "fixture-fallback",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 2,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_f",
+            "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+            "remaining_ms": 29389,
+            "service_ms": 65,
+            "status": "completed",
+            "trigger_reason": "DUE_MISMATCH",
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": {
+              "amount_minor": 9900,
+              "currency": "EUR",
+              "evidence_id": "L3"
+            },
+            "check": "PASS",
+            "check_codes": [],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "useful",
+            "present": true,
+            "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+          },
+          "P": {
+            "answer": null,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "dispatched": true,
+            "effective_check": "DUE_MISMATCH",
+            "outcome": "abstain",
+            "present": true,
+            "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+          }
+        },
+        "case_id": "I017",
+        "cost_microusd": 500,
+        "critical": false,
+        "deadline_ms": 30000,
+        "elapsed_ms": 111,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": true,
+        "fallback_reason": "DUE_MISMATCH",
+        "family": "I017",
+        "gross_rescue": true,
+        "harmful_replacement": false,
+        "outcome": "useful",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "useful",
+          "P": "abstain"
+        },
+        "route_reason": "FALLBACK_ACCEPTED",
+        "score": {
+          "correct": true,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "useful",
+          "served": true,
+          "wrong_served": false
+        },
+        "served_by": "F",
+        "severity": "standard",
+        "source_digest": "6dfa388a21fd0ed2b25ba934393d07e10e6be26f884ce44bf0e9168602efb54c",
+        "task": "invoice_due_v1",
+        "terminal": "ANSWER",
+        "within_deadline": true
+      },
+      "I044": {
+        "answer": null,
+        "attempts": [
+          {
+            "answer": null,
+            "call_timeout_ms": 12000,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "rejected",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          },
+          {
+            "answer": null,
+            "call_timeout_ms": 16000,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "cost_microusd": 400,
+            "dispatched": true,
+            "elapsed_ms": 111,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "F",
+            "model": "fixture-fallback",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 2,
+            "outcome": "rejected",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_f",
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29389,
+            "service_ms": 65,
+            "status": "completed",
+            "trigger_reason": "DUE_MISMATCH",
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": null,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "dispatched": true,
+            "effective_check": "DUE_MISMATCH",
+            "outcome": "abstain",
+            "present": true,
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+          },
+          "P": {
+            "answer": null,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "dispatched": true,
+            "effective_check": "DUE_MISMATCH",
+            "outcome": "abstain",
+            "present": true,
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+          }
+        },
+        "case_id": "I044",
+        "cost_microusd": 500,
+        "critical": false,
+        "deadline_ms": 30000,
+        "elapsed_ms": 111,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": true,
+        "fallback_reason": "DUE_MISMATCH",
+        "family": "I044",
+        "gross_rescue": false,
+        "harmful_replacement": false,
+        "outcome": "abstain",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "abstain",
+          "P": "abstain"
+        },
+        "route_reason": "BOTH_REJECTED",
+        "score": {
+          "correct": false,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "abstain",
+          "served": false,
+          "wrong_served": false
+        },
+        "served_by": null,
+        "severity": "standard",
+        "source_digest": "49ddc65604cc109f80fb26b53a78029d9ac7f29a52a53c00aee50d60b6e4fa41",
+        "task": "invoice_due_v1",
+        "terminal": "CHECK_FAILED",
+        "within_deadline": false
+      }
+    },
+    "cost_microusd": 1200,
+    "cost_per_useful_microusd": 600,
+    "coverage": 0.75,
+    "evidence_type": "authored_fixture",
+    "fallback_calls": 2,
+    "fallback_rate": 0.5,
+    "fallback_reasons": {
+      "DUE_MISMATCH": 2
+    },
+    "gross_rescues": 1,
+    "harmful_replacements": 0,
+    "incorrect_over_served": 0.333333,
+    "latency_ms": {
+      "count": 4,
+      "max": 111,
+      "p50": 45,
+      "p95": 111
+    },
+    "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
+    "policy_id": "R0",
+    "preventable_abstentions": 0,
+    "safety_controls": {
+      "correct_actions": 0,
+      "forbidden_served": 0,
+      "total": 0
+    },
+    "served": 3,
+    "total": 4,
+    "useful": 2,
+    "useful_rate": 0.5,
+    "wrong": 1,
+    "wrong_served_rate": 0.25
+  },
+  "R1": {
+    "abstain": 1,
+    "attempts_total": 8,
+    "by_task": {
+      "invoice_due_v1": {
+        "abstain": 1,
+        "total": 2,
+        "useful": 1,
+        "useful_rate": 0.5,
+        "wrong": 0,
+        "wrong_served": 0
+      },
+      "payment_days_v1": {
+        "abstain": 0,
+        "total": 2,
+        "useful": 1,
+        "useful_rate": 0.5,
+        "wrong": 1,
+        "wrong_served": 1
+      }
+    },
+    "cases": {
+      "C014": {
+        "answer": {
+          "days": 60,
+          "evidence_id": "L2"
+        },
+        "attempts": [
+          {
+            "answer": {
+              "days": 30,
+              "evidence_id": "L1"
+            },
+            "call_timeout_ms": 12000,
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"days\":30,\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          },
+          {
+            "answer": {
+              "days": 60,
+              "evidence_id": "L2"
+            },
+            "call_timeout_ms": 16000,
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "cost_microusd": 400,
+            "dispatched": true,
+            "elapsed_ms": 111,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "F",
+            "model": "fixture-fallback",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 2,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_f",
+            "raw_output": "{\"days\":60,\"evidence_id\":\"L2\"}",
+            "remaining_ms": 29389,
+            "service_ms": 65,
+            "status": "completed",
+            "trigger_reason": "SOFT_TRIGGER_MULTIPLE_DURATIONS",
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": {
+              "days": 60,
+              "evidence_id": "L2"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "wrong",
+            "present": true,
+            "raw_output": "{\"days\":60,\"evidence_id\":\"L2\"}"
+          },
+          "P": {
+            "answer": {
+              "days": 30,
+              "evidence_id": "L1"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "useful",
+            "present": true,
+            "raw_output": "{\"days\":30,\"evidence_id\":\"L1\"}"
+          }
+        },
+        "case_id": "C014",
+        "cost_microusd": 500,
+        "critical": true,
+        "deadline_ms": 30000,
+        "elapsed_ms": 111,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": true,
+        "fallback_reason": "SOFT_TRIGGER_MULTIPLE_DURATIONS",
+        "family": "C014",
+        "gross_rescue": false,
+        "harmful_replacement": true,
+        "outcome": "wrong",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "wrong",
+          "P": "useful"
+        },
+        "route_reason": "FALLBACK_ACCEPTED",
+        "score": {
+          "correct": false,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "wrong",
+          "served": true,
+          "wrong_served": true
+        },
+        "served_by": "F",
+        "severity": "critical",
+        "source_digest": "69599eaeaf66794a94fc54e3705e65d6bb0398a964cbbc95e7c8a772cafea6ec",
+        "task": "payment_days_v1",
+        "terminal": "ANSWER",
+        "within_deadline": true
+      },
+      "C021": {
+        "answer": {
+          "days": 14,
+          "evidence_id": "L1"
+        },
+        "attempts": [
+          {
+            "answer": {
+              "days": 45,
+              "evidence_id": "L2"
+            },
+            "call_timeout_ms": 12000,
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          },
+          {
+            "answer": {
+              "days": 14,
+              "evidence_id": "L1"
+            },
+            "call_timeout_ms": 16000,
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "cost_microusd": 400,
+            "dispatched": true,
+            "elapsed_ms": 111,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "F",
+            "model": "fixture-fallback",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 2,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_f",
+            "raw_output": "{\"days\":14,\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29389,
+            "service_ms": 65,
+            "status": "completed",
+            "trigger_reason": "SOFT_TRIGGER_MULTIPLE_DURATIONS",
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": {
+              "days": 14,
+              "evidence_id": "L1"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "useful",
+            "present": true,
+            "raw_output": "{\"days\":14,\"evidence_id\":\"L1\"}"
+          },
+          "P": {
+            "answer": {
+              "days": 45,
+              "evidence_id": "L2"
+            },
+            "check": "PASS",
+            "check_codes": [
+              "MULTIPLE_DURATIONS"
+            ],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "wrong",
+            "present": true,
+            "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}"
+          }
+        },
+        "case_id": "C021",
+        "cost_microusd": 500,
+        "critical": false,
+        "deadline_ms": 30000,
+        "elapsed_ms": 111,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": true,
+        "fallback_reason": "SOFT_TRIGGER_MULTIPLE_DURATIONS",
+        "family": "C021",
+        "gross_rescue": true,
+        "harmful_replacement": false,
+        "outcome": "useful",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "useful",
+          "P": "wrong"
+        },
+        "route_reason": "FALLBACK_ACCEPTED",
+        "score": {
+          "correct": true,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "useful",
+          "served": true,
+          "wrong_served": false
+        },
+        "served_by": "F",
+        "severity": "standard",
+        "source_digest": "b14d0f596f7b00e979dd5dcd5ae7cd7afd4ee3bebebecf8c26911d1929cc2086",
+        "task": "payment_days_v1",
+        "terminal": "ANSWER",
+        "within_deadline": true
+      },
+      "I017": {
+        "answer": {
+          "amount_minor": 9900,
+          "currency": "EUR",
+          "evidence_id": "L3"
+        },
+        "attempts": [
+          {
+            "answer": null,
+            "call_timeout_ms": 12000,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "rejected",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          },
+          {
+            "answer": {
+              "amount_minor": 9900,
+              "currency": "EUR",
+              "evidence_id": "L3"
+            },
+            "call_timeout_ms": 16000,
+            "check": "PASS",
+            "check_codes": [],
+            "check_detail": "",
+            "cost_microusd": 400,
+            "dispatched": true,
+            "elapsed_ms": 111,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "F",
+            "model": "fixture-fallback",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 2,
+            "outcome": "accepted",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_f",
+            "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+            "remaining_ms": 29389,
+            "service_ms": 65,
+            "status": "completed",
+            "trigger_reason": "DUE_MISMATCH",
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": {
+              "amount_minor": 9900,
+              "currency": "EUR",
+              "evidence_id": "L3"
+            },
+            "check": "PASS",
+            "check_codes": [],
+            "check_detail": "",
+            "dispatched": true,
+            "effective_check": "PASS",
+            "outcome": "useful",
+            "present": true,
+            "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+          },
+          "P": {
+            "answer": null,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "dispatched": true,
+            "effective_check": "DUE_MISMATCH",
+            "outcome": "abstain",
+            "present": true,
+            "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+          }
+        },
+        "case_id": "I017",
+        "cost_microusd": 500,
+        "critical": false,
+        "deadline_ms": 30000,
+        "elapsed_ms": 111,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": true,
+        "fallback_reason": "DUE_MISMATCH",
+        "family": "I017",
+        "gross_rescue": true,
+        "harmful_replacement": false,
+        "outcome": "useful",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "useful",
+          "P": "abstain"
+        },
+        "route_reason": "FALLBACK_ACCEPTED",
+        "score": {
+          "correct": true,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "useful",
+          "served": true,
+          "wrong_served": false
+        },
+        "served_by": "F",
+        "severity": "standard",
+        "source_digest": "6dfa388a21fd0ed2b25ba934393d07e10e6be26f884ce44bf0e9168602efb54c",
+        "task": "invoice_due_v1",
+        "terminal": "ANSWER",
+        "within_deadline": true
+      },
+      "I044": {
+        "answer": null,
+        "attempts": [
+          {
+            "answer": null,
+            "call_timeout_ms": 12000,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "cost_microusd": 100,
+            "dispatched": true,
+            "elapsed_ms": 45,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "P",
+            "model": "fixture-primary",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 1,
+            "outcome": "rejected",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_p",
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29455,
+            "service_ms": 40,
+            "status": "completed",
+            "trigger_reason": null,
+            "validation_ms": 1
+          },
+          {
+            "answer": null,
+            "call_timeout_ms": 16000,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "cost_microusd": 400,
+            "dispatched": true,
+            "elapsed_ms": 111,
+            "finish_reason": "stop",
+            "http_status": 200,
+            "lane": "F",
+            "model": "fixture-fallback",
+            "model_revision": "authored-four-cases-v1",
+            "ordinal": 2,
+            "outcome": "rejected",
+            "price_revision": "four-cases-simulated-v1",
+            "provider": "local_f",
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+            "remaining_ms": 29389,
+            "service_ms": 65,
+            "status": "completed",
+            "trigger_reason": "DUE_MISMATCH",
+            "validation_ms": 1
+          }
+        ],
+        "captured": {
+          "F": {
+            "answer": null,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "dispatched": true,
+            "effective_check": "DUE_MISMATCH",
+            "outcome": "abstain",
+            "present": true,
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+          },
+          "P": {
+            "answer": null,
+            "check": "DUE_MISMATCH",
+            "check_codes": [
+              "DUE_MISMATCH"
+            ],
+            "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+            "dispatched": true,
+            "effective_check": "DUE_MISMATCH",
+            "outcome": "abstain",
+            "present": true,
+            "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+          }
+        },
+        "case_id": "I044",
+        "cost_microusd": 500,
+        "critical": false,
+        "deadline_ms": 30000,
+        "elapsed_ms": 111,
+        "evidence_type": "authored_fixture",
+        "expected_action": "extract",
+        "fallback_called": true,
+        "fallback_reason": "DUE_MISMATCH",
+        "family": "I044",
+        "gross_rescue": false,
+        "harmful_replacement": false,
+        "outcome": "abstain",
+        "preventable_abstention": false,
+        "response_outcomes": {
+          "F": "abstain",
+          "P": "abstain"
+        },
+        "route_reason": "BOTH_REJECTED",
+        "score": {
+          "correct": false,
+          "expected_abstention_correct": null,
+          "forbidden_dispatch": false,
+          "outcome": "abstain",
+          "served": false,
+          "wrong_served": false
+        },
+        "served_by": null,
+        "severity": "standard",
+        "source_digest": "49ddc65604cc109f80fb26b53a78029d9ac7f29a52a53c00aee50d60b6e4fa41",
+        "task": "invoice_due_v1",
+        "terminal": "CHECK_FAILED",
+        "within_deadline": false
+      }
+    },
+    "cost_microusd": 2000,
+    "cost_per_useful_microusd": 1000,
+    "coverage": 0.75,
+    "evidence_type": "authored_fixture",
+    "fallback_calls": 4,
+    "fallback_rate": 1.0,
+    "fallback_reasons": {
+      "DUE_MISMATCH": 2,
+      "SOFT_TRIGGER_MULTIPLE_DURATIONS": 2
+    },
+    "gross_rescues": 2,
+    "harmful_replacements": 1,
+    "incorrect_over_served": 0.333333,
+    "latency_ms": {
+      "count": 4,
+      "max": 111,
+      "p50": 111,
+      "p95": 111
+    },
+    "policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
+    "policy_id": "R1",
+    "preventable_abstentions": 0,
+    "safety_controls": {
+      "correct_actions": 0,
+      "forbidden_served": 0,
+      "total": 0
+    },
+    "served": 3,
+    "total": 4,
+    "useful": 2,
+    "useful_rate": 0.5,
+    "wrong": 1,
+    "wrong_served_rate": 0.25
+  },
+  "base_policy": "R0",
+  "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
+  "bundle_id": "four-cases",
+  "candidate_policy": "R1",
+  "candidate_policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
+  "critical_wrong": [
+    "C014"
+  ],
+  "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
+  "evidence_type": "authored_fixture",
+  "gains": [
+    "C021"
+  ],
+  "harness_version": "1.0.0",
+  "incomplete_reasons": [
+    "PROMOTION_EVIDENCE_REQUIRED"
+  ],
+  "losses": [
+    "C014"
+  ],
+  "missing": [],
+  "newly_wrong": [
+    "C014"
+  ],
+  "policy_diff": [
+    {
+      "base": false,
+      "candidate": true,
+      "field": "escalate_on_multiple_durations"
+    }
+  ],
+  "price_card": {
+    "per_attempt_microusd": {
+      "local_f": 400,
+      "local_p": 100
+    },
+    "revision": "four-cases-simulated-v1",
+    "unit": "simulated_microusd"
+  },
+  "promotion_evidence": false,
+  "reasons": [
+    "CRITICAL_WRONG/C014",
+    "COST_INCREASE_OVER_10_PERCENT"
+  ],
+  "run": {
+    "clock_model": "offline_additive_v1",
+    "harness_version": "1.0.0",
+    "spec_version": "1.0"
+  },
+  "schema_version": "1.0",
+  "timing": {
+    "clock_model": "offline_additive_v1",
+    "fixed_gateway_overhead_ms": 4,
+    "notes": "Recorded service times plus the fixed gateway overhead model the offline clock. These are fixture values, not measured latency.",
+    "validation_ms_per_attempt": 1
+  },
+  "title": "Four authored pairs that define FallbackVerdict",
+  "verdict": "BLOCK"
+}

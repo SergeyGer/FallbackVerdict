@@ -1,0 +1,1 @@
+FallbackVerdict is a v1.0.0 preview. The four-case offline BLOCK is reproducible; the 120-case real CPU study, cloud profile and usability target are NOT RUN. [Release status](Release-Evidence-and-Status) · [Contributing](https://github.com/SergeyGer/FallbackVerdict/blob/main/CONTRIBUTING.md) · Apache-2.0.

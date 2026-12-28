@@ -1,0 +1,44 @@
+# Secrets — never commit credentials
+.git-token
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Local runtime data
+var/
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+coverage/
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local build artifacts
+artifacts/

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SergeyGer/FallbackVerdict/schemas/invoice_due_v1.schema.json",
+  "title": "invoice_due_v1 answer",
+  "description": "Strict answer object for the invoice_due_v1 extraction contract, or the sole abstention object.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount_minor", "currency", "evidence_id"],
+      "properties": {
+        "amount_minor": {"type": "integer", "minimum": 0},
+        "currency": {"const": "EUR"},
+        "evidence_id": {"type": "string", "pattern": "^L[1-9][0-9]*$"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["abstain"],
+      "properties": {"abstain": {"const": true}}
+    }
+  ]
+}

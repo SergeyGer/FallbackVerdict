@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="FallbackVerdict">
+  <circle cx="24" cy="24" r="22" fill="#a3231b"/>
+  <circle cx="24" cy="24" r="17" fill="none" stroke="#f8f3e8" stroke-width="1.4"/>
+  <text x="24" y="30.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#f8f3e8">FV</text>
+</svg>

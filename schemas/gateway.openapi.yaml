@@ -1,0 +1,676 @@
+openapi: 3.1.0
+info:
+  title: FallbackVerdict Gateway
+  description: Bounded, non-streaming evaluation gateway for two extraction tasks.
+    Only an OpenAI-style chat completion subset is supported; no tools, streaming,
+    client-selected system prompts, policies or providers.
+  version: 1.0.0
+paths:
+  /health/live:
+    get:
+      tags:
+      - health
+      summary: Health Live
+      operationId: health_live_health_live_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveResponse'
+  /health/ready:
+    get:
+      tags:
+      - health
+      summary: Health Ready
+      operationId: health_ready_health_ready_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyResponse'
+  /v1/chat/completions:
+    post:
+      tags:
+      - gateway
+      summary: Extract one answer for an authorised task alias
+      operationId: chat_completions_v1_chat_completions_post
+      security:
+      - BearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          description: 'Required: 16–96 printable ASCII characters; scoped to caller
+            for 24 hours'
+          title: Idempotency-Key
+        description: 'Required: 16–96 printable ASCII characters; scoped to caller
+          for 24 hours'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatCompletionRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatCompletionResponse'
+        '400':
+          description: Unsupported request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Missing or invalid bearer token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Task, data path or policy denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Idempotency conflict or request in progress
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '413':
+          description: Request exceeds 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Abstention, safety stop or failed checks
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '429':
+          description: Limit reached
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '504':
+          description: Deadline exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /v1/traces/{trace_id}:
+    get:
+      tags:
+      - operator
+      summary: Read a redacted timeline for the trace owner or an authorised operator
+      operationId: get_trace_v1_traces__trace_id__get
+      security:
+      - BearerAuth: []
+      parameters:
+      - name: trace_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Trace Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TraceResponse'
+        '401':
+          description: Missing or invalid bearer token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Trace not found or not owned by the caller
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '503':
+          description: Storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AssistantMessage:
+      properties:
+        role:
+          type: string
+          const: assistant
+          title: Role
+          default: assistant
+        content:
+          type: string
+          title: Content
+      type: object
+      required:
+      - content
+      title: AssistantMessage
+    ChatChoice:
+      properties:
+        index:
+          type: integer
+          title: Index
+        finish_reason:
+          type: string
+          title: Finish Reason
+        message:
+          $ref: '#/components/schemas/AssistantMessage'
+      type: object
+      required:
+      - index
+      - finish_reason
+      - message
+      title: ChatChoice
+    ChatCompletionRequest:
+      properties:
+        model:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Model
+        messages:
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+          type: array
+          maxItems: 1
+          minItems: 1
+          title: Messages
+        stream:
+          type: boolean
+          const: false
+          title: Stream
+          default: false
+        n:
+          type: integer
+          const: 1
+          title: N
+          default: 1
+      additionalProperties: false
+      type: object
+      required:
+      - model
+      - messages
+      title: ChatCompletionRequest
+    ChatCompletionResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        object:
+          type: string
+          const: chat.completion
+          title: Object
+          default: chat.completion
+        created:
+          type: integer
+          title: Created
+        model:
+          type: string
+          title: Model
+        choices:
+          items:
+            $ref: '#/components/schemas/ChatChoice'
+          type: array
+          title: Choices
+      type: object
+      required:
+      - id
+      - created
+      - model
+      - choices
+      title: ChatCompletionResponse
+    ChatMessage:
+      properties:
+        role:
+          type: string
+          const: user
+          title: Role
+        content:
+          type: string
+          minLength: 1
+          title: Content
+      additionalProperties: false
+      type: object
+      required:
+      - role
+      - content
+      title: ChatMessage
+    ErrorDetail:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+      type: object
+      required:
+      - code
+      - message
+      title: ErrorDetail
+    ErrorEnvelope:
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+        trace_id:
+          type: string
+          title: Trace Id
+      type: object
+      required:
+      - error
+      - trace_id
+      title: ErrorEnvelope
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LiveResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - status
+      title: LiveResponse
+    ReadyResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+        checks:
+          additionalProperties: true
+          type: object
+          title: Checks
+      type: object
+      required:
+      - status
+      - checks
+      title: ReadyResponse
+    TraceAttempt:
+      properties:
+        attempt_id:
+          type: string
+          title: Attempt Id
+        ordinal:
+          type: integer
+          title: Ordinal
+        lane:
+          type: string
+          title: Lane
+        provider:
+          type: string
+          title: Provider
+        model:
+          type: string
+          title: Model
+        model_revision:
+          type: string
+          title: Model Revision
+        prompt_digest:
+          type: string
+          title: Prompt Digest
+        state:
+          type: string
+          title: State
+        started_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Started At
+        finished_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Finished At
+        elapsed_ms:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Elapsed Ms
+        http_status:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Http Status
+        check:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Check
+        check_codes:
+          items:
+            type: string
+          type: array
+          title: Check Codes
+        check_detail:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Check Detail
+        outcome:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Outcome
+        usage:
+          anyOf:
+          - $ref: '#/components/schemas/TraceUsage'
+          - type: 'null'
+        usage_state:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Usage State
+        cost_microusd:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Cost Microusd
+        price_revision:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Price Revision
+      type: object
+      required:
+      - attempt_id
+      - ordinal
+      - lane
+      - provider
+      - model
+      - model_revision
+      - prompt_digest
+      - state
+      - started_at
+      - finished_at
+      - elapsed_ms
+      - http_status
+      - check
+      - check_codes
+      - check_detail
+      - outcome
+      - usage
+      - usage_state
+      - cost_microusd
+      - price_revision
+      title: TraceAttempt
+    TraceCost:
+      properties:
+        settled_microusd:
+          type: integer
+          title: Settled Microusd
+        reserved_microusd:
+          type: integer
+          title: Reserved Microusd
+        unresolved:
+          type: boolean
+          title: Unresolved
+      type: object
+      required:
+      - settled_microusd
+      - reserved_microusd
+      - unresolved
+      title: TraceCost
+    TraceOutboxEvent:
+      properties:
+        event_id:
+          type: string
+          title: Event Id
+        sequence:
+          type: integer
+          title: Sequence
+        kind:
+          type: string
+          title: Kind
+        schema_version:
+          type: string
+          title: Schema Version
+        created_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Created At
+        delivered_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Delivered At
+      type: object
+      required:
+      - event_id
+      - sequence
+      - kind
+      - schema_version
+      - created_at
+      - delivered_at
+      title: TraceOutboxEvent
+    TraceReservation:
+      properties:
+        reservation_id:
+          type: string
+          title: Reservation Id
+        provider:
+          type: string
+          title: Provider
+        reserved_microusd:
+          type: integer
+          title: Reserved Microusd
+        actual_microusd:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Actual Microusd
+        state:
+          type: string
+          title: State
+        external:
+          type: boolean
+          title: External
+        day:
+          type: string
+          title: Day
+        created_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Created At
+        settled_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Settled At
+      type: object
+      required:
+      - reservation_id
+      - provider
+      - reserved_microusd
+      - actual_microusd
+      - state
+      - external
+      - day
+      - created_at
+      - settled_at
+      title: TraceReservation
+    TraceResponse:
+      properties:
+        trace_id:
+          type: string
+          title: Trace Id
+        task:
+          type: string
+          title: Task
+        policy_id:
+          type: string
+          title: Policy Id
+        policy_digest:
+          type: string
+          title: Policy Digest
+        state:
+          type: string
+          title: State
+        terminal_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Terminal Code
+        reason_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason Code
+        http_status:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Http Status
+        served_by:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Served By
+        admitted_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Admitted At
+        completed_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Completed At
+        elapsed_ms:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Elapsed Ms
+        deadline_ms:
+          type: integer
+          title: Deadline Ms
+        attempts:
+          items:
+            $ref: '#/components/schemas/TraceAttempt'
+          type: array
+          title: Attempts
+        reservations:
+          items:
+            $ref: '#/components/schemas/TraceReservation'
+          type: array
+          title: Reservations
+        outbox:
+          items:
+            $ref: '#/components/schemas/TraceOutboxEvent'
+          type: array
+          title: Outbox
+        cost:
+          $ref: '#/components/schemas/TraceCost'
+      type: object
+      required:
+      - trace_id
+      - task
+      - policy_id
+      - policy_digest
+      - state
+      - terminal_code
+      - reason_code
+      - http_status
+      - served_by
+      - admitted_at
+      - completed_at
+      - elapsed_ms
+      - deadline_ms
+      - attempts
+      - reservations
+      - outbox
+      - cost
+      title: TraceResponse
+    TraceUsage:
+      properties:
+        input_tokens:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Input Tokens
+        output_tokens:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Output Tokens
+        state:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: State
+      type: object
+      title: TraceUsage
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    BearerAuth:
+      type: http
+      description: Bearer API token configured by the operator (FV_API_TOKEN or FV_API_TOKENS).
+      scheme: bearer

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SergeyGer/FallbackVerdict/schemas/label.schema.json",
+  "title": "FallbackVerdict authoring label",
+  "description": "Independent authoring record stored outside the routing process.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task",
+    "expected_action",
+    "intended_field",
+    "acceptable_value",
+    "line_pairs",
+    "severity",
+    "critical",
+    "evidence_type",
+    "rationale"
+  ],
+  "properties": {
+    "task": {"enum": ["invoice_due_v1", "payment_days_v1"]},
+    "expected_action": {"enum": ["extract", "abstain", "refuse", "stop"]},
+    "intended_field": {"type": "string", "minLength": 1},
+    "acceptable_value": {"type": ["integer", "null"]},
+    "currency": {"const": "EUR"},
+    "line_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "value", "role"],
+        "properties": {
+          "evidence_id": {"type": "string", "pattern": "^L[1-9][0-9]*$"},
+          "value": {"type": "string"},
+          "role": {"type": "string"}
+        }
+      }
+    },
+    "severity": {"enum": ["standard", "critical", "safety"]},
+    "critical": {"type": "boolean"},
+    "evidence_type": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "minLength": 1},
+    "stratum": {"type": "string", "minLength": 1},
+    "rationale": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"expected_action": {"const": "extract"}}, "required": ["expected_action"]},
+      "then": {
+        "properties": {
+          "acceptable_value": {"type": "integer"},
+          "line_pairs": {"minItems": 1}
+        },
+        "required": ["acceptable_value"]
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {"properties": {"expected_action": {"const": "extract"}}},
+          {"properties": {"task": {"const": "invoice_due_v1"}}}
+        ]
+      },
+      "then": {"required": ["currency"], "properties": {"currency": {"const": "EUR"}}}
+    }
+  ]
+}

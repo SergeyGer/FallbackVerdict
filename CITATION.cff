@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use FallbackVerdict in research or an evaluation report, please cite this software release."
+type: software
+title: "FallbackVerdict"
+version: "1.0.0-preview.1"
+date-released: "2026-12-28"
+license: "Apache-2.0"
+repository-code: "https://github.com/SergeyGer/FallbackVerdict"
+url: "https://github.com/SergeyGer/FallbackVerdict/wiki"
+abstract: >-
+  FallbackVerdict evaluates LLM fallback policies on the same captured requests,
+  separates runtime serviceability checks from independent correctness labels,
+  reports gains, losses and cost per useful answer, and turns a damaging case
+  into a regression test and required pull-request check.
+keywords:
+  - LLM evaluation
+  - fallback routing
+  - release gates
+  - reproducible research
+  - paired captures
+authors:
+  - family-names: Gerasimov
+    given-names: Sergey
+    alias: SergeyGer

@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fallback-verdict"
+version = "1.0.0"
+description = "Reproducible evaluation of LLM fallback policies on paired captures"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Sergey Gerasimov", email = "SergeyGer@users.noreply.github.com" }]
+keywords = ["llm", "evaluation", "fallback", "routing", "release-gates", "reproducibility"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Framework :: FastAPI",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "fastapi==0.169.1",
+  "httpx==0.29.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "PyYAML==6.0.5",
+  "rich==15.0.0",
+  "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jsonschema==4.26.0",
+  "mypy==2.5.0",
+  "openai==3.76.1",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.8",
+  "types-PyYAML==6.0.12.20261226",
+]
+
+[project.scripts]
+fv = "fallback_verdict_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/SergeyGer/FallbackVerdict"
+Documentation = "https://github.com/SergeyGer/FallbackVerdict/wiki"
+Repository = "https://github.com/SergeyGer/FallbackVerdict"
+Issues = "https://github.com/SergeyGer/FallbackVerdict/issues"
+Changelog = "https://github.com/SergeyGer/FallbackVerdict/releases"
+
+[tool.setuptools]
+package-dir = { fallback_verdict = "backend/fallback_verdict", fallback_verdict_eval = "eval/fallback_verdict_eval" }
+packages = ["fallback_verdict", "fallback_verdict_eval"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["examples", "frontend", "regressions", "FallbackVerdict_Acceptance_Example.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+disallow_untyped_defs = false
+warn_redundant_casts = true
+warn_unused_ignores = true
+exclude = ["^frontend/", "^examples/", "^regressions/"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+norecursedirs = [".venv", "node_modules", "frontend", "examples", "regressions"]
+addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error::DeprecationWarning:fallback_verdict.*", "error::DeprecationWarning:fallback_verdict_eval.*"]

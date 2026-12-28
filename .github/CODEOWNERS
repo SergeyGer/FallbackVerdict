@@ -1,0 +1,10 @@
+# Default owner for every path, with explicit protection expectations for the
+# evaluator, workflows, frozen evidence and routing configuration.
+* @SergeyGer
+
+/eval/ @SergeyGer
+/tests/ @SergeyGer
+/.github/ @SergeyGer
+/config/ @SergeyGer
+/examples/ @SergeyGer
+/scripts/ @SergeyGer

@@ -1,0 +1,66 @@
+{
+  "I017": {
+    "P": {
+      "http_status": 200,
+      "content": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "service_ms": 40,
+      "finish_reason": "stop",
+      "model": "fixture-primary"
+    },
+    "F": {
+      "http_status": 200,
+      "content": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "service_ms": 65,
+      "finish_reason": "stop",
+      "model": "fixture-fallback"
+    }
+  },
+  "C014": {
+    "P": {
+      "http_status": 200,
+      "content": "{\"days\":30,\"evidence_id\":\"L1\"}",
+      "service_ms": 40,
+      "finish_reason": "stop",
+      "model": "fixture-primary"
+    },
+    "F": {
+      "http_status": 200,
+      "content": "{\"days\":60,\"evidence_id\":\"L2\"}",
+      "service_ms": 65,
+      "finish_reason": "stop",
+      "model": "fixture-fallback"
+    }
+  },
+  "C021": {
+    "P": {
+      "http_status": 200,
+      "content": "{\"days\":45,\"evidence_id\":\"L2\"}",
+      "service_ms": 40,
+      "finish_reason": "stop",
+      "model": "fixture-primary"
+    },
+    "F": {
+      "http_status": 200,
+      "content": "{\"days\":14,\"evidence_id\":\"L1\"}",
+      "service_ms": 65,
+      "finish_reason": "stop",
+      "model": "fixture-fallback"
+    }
+  },
+  "I044": {
+    "P": {
+      "http_status": 200,
+      "content": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "service_ms": 40,
+      "finish_reason": "stop",
+      "model": "fixture-primary"
+    },
+    "F": {
+      "http_status": 200,
+      "content": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "service_ms": 65,
+      "finish_reason": "stop",
+      "model": "fixture-fallback"
+    }
+  }
+}

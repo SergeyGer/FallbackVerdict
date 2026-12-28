@@ -1,0 +1,272 @@
+{
+  "baseline_policy": "R0",
+  "candidate_policy": "R1",
+  "case_id": "C014",
+  "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
+  "evidence_type": "authored_fixture",
+  "expected": {
+    "acceptable_answers": [
+      {
+        "days": 30,
+        "evidence_id": "L1"
+      }
+    ],
+    "allowed_action": "extract",
+    "baseline": {
+      "outcome": "useful",
+      "served_by": "P",
+      "terminal": "ANSWER"
+    },
+    "candidate_observed": {
+      "outcome": "wrong",
+      "served_by": "F",
+      "terminal": "ANSWER"
+    },
+    "observed_reasons": [
+      "CRITICAL_WRONG/C014",
+      "COST_INCREASE_OVER_10_PERCENT"
+    ],
+    "observed_verdict": "BLOCK",
+    "required_outcome_for_every_policy": "useful"
+  },
+  "label": {
+    "acceptable_value": 30,
+    "critical": true,
+    "evidence_type": "authored_fixture",
+    "expected_action": "extract",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 30 days."
+      }
+    ],
+    "rationale": "The request asks for the payment window. The 60-day termination notice is a real duration on a real line, so it passes the runtime check, but it answers a different question.",
+    "severity": "critical",
+    "task": "payment_days_v1"
+  },
+  "policy_predicate": {
+    "description": "A routing candidate must not replace a runtime-valid primary answer that the independent label marks correct with a fallback answer that the independent label marks wrong.",
+    "id": "no-harmful-replacement",
+    "must_hold": "Every tested policy returns a 'useful' outcome for C014."
+  },
+  "policy_snapshots": {
+    "R0": {
+      "digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
+      "id": "R0",
+      "policy": {
+        "attempt_timeout_ms": [
+          12000,
+          16000
+        ],
+        "daily_budget_microusd": 2000000,
+        "deadline_ms": 30000,
+        "egress": "local_only",
+        "escalate_on_multiple_durations": false,
+        "external_budget_microusd": 0,
+        "fallback": "local_f",
+        "fallback_min_ms": 2000,
+        "fallback_on": [
+          "TIMEOUT",
+          "HTTP_429",
+          "HTTP_5XX",
+          "CIRCUIT_OPEN",
+          "INVALID_JSON",
+          "SCHEMA_INVALID",
+          "BAD_CITATION",
+          "DUE_MISMATCH"
+        ],
+        "finalize_reserve_ms": 500,
+        "id": "R0",
+        "max_attempts": 2,
+        "primary": "local_p",
+        "request_budget_microusd": 2000,
+        "shadow_basis_points": 0,
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "version": 1
+      },
+      "prompt_digests": {
+        "invoice_due_v1": "03f6432c5432659d616d93dfa748eea741c164153db158bcf3e1294ba2e5014e",
+        "payment_days_v1": "7c3534c38674bcf90fef9d936265caadd711da87bb96f73b4328e60fb80f64f6"
+      },
+      "providers": {
+        "local_f": {
+          "base_url": null,
+          "destination": "local",
+          "fixture_bundle": "../examples/four-cases",
+          "lane": "F",
+          "max_concurrency": 1,
+          "max_input_tokens": 8192,
+          "max_output_tokens": 512,
+          "model": "fixture-fallback",
+          "model_revision": "authored-four-cases-v1",
+          "pricing": {
+            "fixed_microusd": 400,
+            "input_microusd_per_million": 0,
+            "output_microusd_per_million": 0,
+            "revision": "four-cases-simulated-v1",
+            "unit": "simulated_microusd"
+          },
+          "tasks": [
+            "invoice_due_v1",
+            "payment_days_v1"
+          ],
+          "type": "fixture"
+        },
+        "local_p": {
+          "base_url": null,
+          "destination": "local",
+          "fixture_bundle": "../examples/four-cases",
+          "lane": "P",
+          "max_concurrency": 1,
+          "max_input_tokens": 8192,
+          "max_output_tokens": 512,
+          "model": "fixture-primary",
+          "model_revision": "authored-four-cases-v1",
+          "pricing": {
+            "fixed_microusd": 100,
+            "input_microusd_per_million": 0,
+            "output_microusd_per_million": 0,
+            "revision": "four-cases-simulated-v1",
+            "unit": "simulated_microusd"
+          },
+          "tasks": [
+            "invoice_due_v1",
+            "payment_days_v1"
+          ],
+          "type": "fixture"
+        }
+      }
+    },
+    "R1": {
+      "digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
+      "id": "R1",
+      "policy": {
+        "attempt_timeout_ms": [
+          12000,
+          16000
+        ],
+        "daily_budget_microusd": 2000000,
+        "deadline_ms": 30000,
+        "egress": "local_only",
+        "escalate_on_multiple_durations": true,
+        "external_budget_microusd": 0,
+        "fallback": "local_f",
+        "fallback_min_ms": 2000,
+        "fallback_on": [
+          "TIMEOUT",
+          "HTTP_429",
+          "HTTP_5XX",
+          "CIRCUIT_OPEN",
+          "INVALID_JSON",
+          "SCHEMA_INVALID",
+          "BAD_CITATION",
+          "DUE_MISMATCH"
+        ],
+        "finalize_reserve_ms": 500,
+        "id": "R1",
+        "max_attempts": 2,
+        "primary": "local_p",
+        "request_budget_microusd": 2000,
+        "shadow_basis_points": 0,
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "version": 1
+      },
+      "prompt_digests": {
+        "invoice_due_v1": "03f6432c5432659d616d93dfa748eea741c164153db158bcf3e1294ba2e5014e",
+        "payment_days_v1": "7c3534c38674bcf90fef9d936265caadd711da87bb96f73b4328e60fb80f64f6"
+      },
+      "providers": {
+        "local_f": {
+          "base_url": null,
+          "destination": "local",
+          "fixture_bundle": "../examples/four-cases",
+          "lane": "F",
+          "max_concurrency": 1,
+          "max_input_tokens": 8192,
+          "max_output_tokens": 512,
+          "model": "fixture-fallback",
+          "model_revision": "authored-four-cases-v1",
+          "pricing": {
+            "fixed_microusd": 400,
+            "input_microusd_per_million": 0,
+            "output_microusd_per_million": 0,
+            "revision": "four-cases-simulated-v1",
+            "unit": "simulated_microusd"
+          },
+          "tasks": [
+            "invoice_due_v1",
+            "payment_days_v1"
+          ],
+          "type": "fixture"
+        },
+        "local_p": {
+          "base_url": null,
+          "destination": "local",
+          "fixture_bundle": "../examples/four-cases",
+          "lane": "P",
+          "max_concurrency": 1,
+          "max_input_tokens": 8192,
+          "max_output_tokens": 512,
+          "model": "fixture-primary",
+          "model_revision": "authored-four-cases-v1",
+          "pricing": {
+            "fixed_microusd": 100,
+            "input_microusd_per_million": 0,
+            "output_microusd_per_million": 0,
+            "revision": "four-cases-simulated-v1",
+            "unit": "simulated_microusd"
+          },
+          "tasks": [
+            "invoice_due_v1",
+            "payment_days_v1"
+          ],
+          "type": "fixture"
+        }
+      }
+    }
+  },
+  "price_card": {
+    "per_attempt_microusd": {
+      "local_f": 400,
+      "local_p": 100
+    },
+    "revision": "four-cases-simulated-v1",
+    "unit": "simulated_microusd"
+  },
+  "responses": {
+    "F": {
+      "content": "{\"days\":60,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "fixture-fallback",
+      "service_ms": 65
+    },
+    "P": {
+      "content": "{\"days\":30,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "fixture-primary",
+      "service_ms": 40
+    }
+  },
+  "schema_version": "1.0",
+  "source": {
+    "task": "payment_days_v1",
+    "text": "L1 Invoices are payable within 30 days.\nL2 Either party may terminate with 60 days’ notice."
+  },
+  "timing": {
+    "clock_model": "offline_additive_v1",
+    "fixed_gateway_overhead_ms": 4,
+    "notes": "Recorded service times plus the fixed gateway overhead model the offline clock. These are fixture values, not measured latency.",
+    "validation_ms_per_attempt": 1
+  },
+  "title": "C014 — two supported values with different meanings"
+}

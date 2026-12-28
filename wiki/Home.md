@@ -1,0 +1,96 @@
+# FallbackVerdict Wiki
+
+**Evaluate LLM fallback policies on the same requests. See which answers improved, which got worse, and what each change cost.**
+
+FallbackVerdict is a reproducible release gate for routing changes. It replays a
+baseline and a candidate policy on the same frozen captures, shows every changed
+answer, separates a runtime safety check from independent correctness, and turns
+a damaging case into a regression test.
+
+[![FallbackVerdict Studio showing BLOCK and the C014 critical blocker](https://raw.githubusercontent.com/SergeyGer/FallbackVerdict/main/docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
+
+> **Release status: v1.0.0 preview.** The four-case offline comparison is fully
+> reproducible and blocked as expected. The 120-case real CPU study, optional
+> cloud profile and usability target are **NOT RUN**. Do not read fixture green
+> as a promotion claim. See [Release evidence and status](Release-Evidence-and-Status).
+
+## Start here
+
+| Page | What it answers |
+| --- | --- |
+| [Architecture](Architecture) | How the gateway, policy engine, store, worker, CLI and Studio fit together |
+| [Task contracts and scoring](Task-Contracts-and-Scoring) | What counts as a valid response, what counts as correct, and why they are different |
+| [Gateway API](Gateway-API) | Exact OpenAI-style subset, auth, idempotency, headers, errors and traces |
+| [Routing, budgets and deadlines](Routing-Budgets-and-Deadlines) | Decision order, fallback eligibility, timing model, atomic reservations, recovery |
+| [Evidence bundle and CLI](Evidence-Bundle-and-CLI) | Frozen bundle layout, checksums, commands and regression export |
+| [Evaluation methodology](Evaluation-Methodology) | Metrics, gates, verdict precedence and the 120-case study protocol |
+| [Security, privacy and threat model](Security-Privacy-and-Threat-Model) | Trust boundaries, redaction, egress, secrets and residual risk |
+| [Operations and rollback](Operations-and-Rollback) | Keys, restore, rollback, data retention and no-autostart services |
+| [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets) | Workflows, required checks, CodeQL, Dependabot, branch protection |
+| [Development and contributing](Development-and-Contributing) | Multi-laptop setup, tests, generated artifacts, adding a task |
+| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results and explicit gaps |
+| [Decision records](Decision-Records) · [Glossary](Glossary) | Why the boundaries are where they are; terms in one place |
+
+## Reproduce the decision
+
+```bash
+git clone https://github.com/SergeyGer/FallbackVerdict.git
+cd FallbackVerdict
+./scripts/replay.sh
+```
+
+- Exit `1`: the expected **BLOCK** was reproduced.
+- `fv verify --bundle examples/four-cases` exit `0`: checksums and the expected
+  report were faithfully reproduced.
+- `fv explain --bundle examples/four-cases --case C014` shows the runtime
+  `PASS` on both answers and the independent failure on F.
+- `fv export-test --bundle examples/four-cases --case C014 --out regressions`
+  creates a test that passes for R0 and fails for R1.
+
+No API key, GPU, cloud account or provider call is needed. Service times, prices
+and latency are fixture inputs; this is not a measurement study.
+
+## The release story
+
+| Policy | Useful | Wrong served | Cost (µ$) | Cost / useful | Fallback calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R0 baseline | 2 / 4 | 1 | 1,200 | 600 | 2 |
+| R1 candidate | 2 / 4 | 1 | 2,000 | 1,000 | 4 |
+
+R1 fixes C021 and breaks C014. C014 is a **critical regression** because L2
+contains a real 60-day termination notice while the question asks for the
+30-day payment window. Runtime validation cannot know that obligation; the
+independent label can. R1 also raises cost per useful answer by 66.7%. Either
+finding is enough to BLOCK; both are displayed.
+
+## Repository at a glance
+
+```text
+backend/fallback_verdict/       gateway, contracts, routing, adapters, SQLite store, worker
+eval/fallback_verdict_eval/     replay, scorer, gates, regression export, Studio data, CLI
+config/                         R0/R1 policies, aliases, prompts, egress allowlists
+schemas/                        task/label JSON Schemas and generated OpenAPI
+examples/four-cases/            frozen four-case bundle with checksums and expected report
+frontend/                       React + TypeScript + Vite Studio
+tests/                          191 Python tests across the boundary and fault matrix
+docs/adr/                       decision records and operational reference documents
+deploy/systemd/                 optional on-demand unit with no boot target
+wiki/                           this documentation source
+```
+
+Technical source of truth: the
+[repository](https://github.com/SergeyGer/FallbackVerdict) and the
+[OpenAPI schema](https://github.com/SergeyGer/FallbackVerdict/blob/main/schemas/gateway.openapi.yaml).
+
+## What this preview deliberately does not claim
+
+- No measured performance of any model, prompt or host.
+- No completion of the 120-case acceptance study or the 24 safety controls.
+- No cloud deployment, cost or latency claim.
+- No usability result for the 60-second review target.
+- No background shadow evaluation pipeline; only the sampling rule and its
+  tests exist.
+- No exactly-once provider billing guarantee across a crash or network failure.
+
+Those are release criteria, not marketing footnotes. See
+[Release evidence and status](Release-Evidence-and-Status).

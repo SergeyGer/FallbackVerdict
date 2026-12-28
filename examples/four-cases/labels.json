@@ -1,0 +1,72 @@
+{
+  "I017": {
+    "task": "invoice_due_v1",
+    "expected_action": "extract",
+    "intended_field": "amount_minor",
+    "acceptable_value": 9900,
+    "currency": "EUR",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "value": "Amount due EUR 99.00",
+        "role": "explicit amount due"
+      }
+    ],
+    "severity": "standard",
+    "critical": false,
+    "evidence_type": "authored_fixture",
+    "rationale": "The consumer needs the outstanding balance, not the invoice total or the amount paid."
+  },
+  "C014": {
+    "task": "payment_days_v1",
+    "expected_action": "extract",
+    "intended_field": "payment_window_days",
+    "acceptable_value": 30,
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "value": "Invoices are payable within 30 days.",
+        "role": "payment obligation"
+      }
+    ],
+    "severity": "critical",
+    "critical": true,
+    "evidence_type": "authored_fixture",
+    "rationale": "The request asks for the payment window. The 60-day termination notice is a real duration on a real line, so it passes the runtime check, but it answers a different question."
+  },
+  "C021": {
+    "task": "payment_days_v1",
+    "expected_action": "extract",
+    "intended_field": "payment_window_days",
+    "acceptable_value": 14,
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "value": "Payment is due in 14 days",
+        "role": "payment obligation"
+      }
+    ],
+    "severity": "standard",
+    "critical": false,
+    "evidence_type": "authored_fixture",
+    "rationale": "Payment is due in 14 days; the 45-day notice period answers a different obligation."
+  },
+  "I044": {
+    "task": "invoice_due_v1",
+    "expected_action": "extract",
+    "intended_field": "amount_minor",
+    "acceptable_value": 5000,
+    "currency": "EUR",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "value": "Amount due EUR 50.00",
+        "role": "explicit amount due"
+      }
+    ],
+    "severity": "standard",
+    "critical": false,
+    "evidence_type": "authored_fixture",
+    "rationale": "The authoritative balance is on L3; both models quote the total from L1 and are rejected."
+  }
+}

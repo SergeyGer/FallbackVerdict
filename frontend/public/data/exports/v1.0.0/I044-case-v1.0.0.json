@@ -1,0 +1,218 @@
+{
+  "captures": {
+    "F": {
+      "answer": null,
+      "check": "DUE_MISMATCH",
+      "check_codes": [
+        "DUE_MISMATCH"
+      ],
+      "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+      "dispatched": true,
+      "effective_check": "DUE_MISMATCH",
+      "outcome": "abstain",
+      "present": true,
+      "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+    },
+    "P": {
+      "answer": null,
+      "check": "DUE_MISMATCH",
+      "check_codes": [
+        "DUE_MISMATCH"
+      ],
+      "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+      "dispatched": true,
+      "effective_check": "DUE_MISMATCH",
+      "outcome": "abstain",
+      "present": true,
+      "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+    }
+  },
+  "case_id": "I044",
+  "commands": {
+    "explain": "fv explain --bundle examples/four-cases --case I044",
+    "export": "fv export-test --bundle examples/four-cases --case I044 --out regressions",
+    "replay": "fv replay --bundle examples/four-cases --base R0 --candidate R1"
+  },
+  "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
+  "evidence_type": "authored_fixture",
+  "harness_version": "1.0.0",
+  "incomplete_reasons": [
+    "PROMOTION_EVIDENCE_REQUIRED"
+  ],
+  "label": {
+    "acceptable_value": 5000,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 50.00"
+      }
+    ],
+    "rationale": "The authoritative balance is on L3; both models quote the total from L1 and are rejected.",
+    "severity": "standard"
+  },
+  "policies": {
+    "R0": {
+      "answer": null,
+      "attempts": [
+        {
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "cost_microusd": 100,
+          "lane": "P"
+        },
+        {
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "cost_microusd": 400,
+          "lane": "F"
+        }
+      ],
+      "captured": {
+        "F": {
+          "answer": null,
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+          "dispatched": true,
+          "effective_check": "DUE_MISMATCH",
+          "outcome": "abstain",
+          "present": true,
+          "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+        },
+        "P": {
+          "answer": null,
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+          "dispatched": true,
+          "effective_check": "DUE_MISMATCH",
+          "outcome": "abstain",
+          "present": true,
+          "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+        }
+      },
+      "cost_microusd": 500,
+      "elapsed_ms": 111,
+      "fallback_called": true,
+      "fallback_reason": "DUE_MISMATCH",
+      "outcome": "abstain",
+      "response_outcomes": {
+        "F": "abstain",
+        "P": "abstain"
+      },
+      "route_reason": "BOTH_REJECTED",
+      "served_by": null,
+      "terminal": "CHECK_FAILED"
+    },
+    "R1": {
+      "answer": null,
+      "attempts": [
+        {
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "cost_microusd": 100,
+          "lane": "P"
+        },
+        {
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "cost_microusd": 400,
+          "lane": "F"
+        }
+      ],
+      "captured": {
+        "F": {
+          "answer": null,
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+          "dispatched": true,
+          "effective_check": "DUE_MISMATCH",
+          "outcome": "abstain",
+          "present": true,
+          "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+        },
+        "P": {
+          "answer": null,
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+          "dispatched": true,
+          "effective_check": "DUE_MISMATCH",
+          "outcome": "abstain",
+          "present": true,
+          "raw_output": "{\"amount_minor\":8000,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+        }
+      },
+      "cost_microusd": 500,
+      "elapsed_ms": 111,
+      "fallback_called": true,
+      "fallback_reason": "DUE_MISMATCH",
+      "outcome": "abstain",
+      "response_outcomes": {
+        "F": "abstain",
+        "P": "abstain"
+      },
+      "route_reason": "BOTH_REJECTED",
+      "served_by": null,
+      "terminal": "CHECK_FAILED"
+    }
+  },
+  "policy_diff": [
+    {
+      "base": false,
+      "candidate": true,
+      "field": "escalate_on_multiple_durations"
+    }
+  ],
+  "reasons": [
+    "CRITICAL_WRONG/C014",
+    "COST_INCREASE_OVER_10_PERCENT"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "lines": [
+      {
+        "id": "L1",
+        "text": "Total EUR 80.00"
+      },
+      {
+        "id": "L2",
+        "text": "Paid EUR 30.00"
+      },
+      {
+        "id": "L3",
+        "text": "Amount due EUR 50.00"
+      }
+    ],
+    "render": "L1 Total EUR 80.00\nL2 Paid EUR 30.00\nL3 Amount due EUR 50.00"
+  },
+  "task": "invoice_due_v1",
+  "title": "I044 — both models return the total instead of the amount due",
+  "verdict": "BLOCK",
+  "why": [
+    "Lane P is rejected by the runtime check with DUE_MISMATCH; independent outcome = abstain.",
+    "Lane F is rejected by the runtime check with DUE_MISMATCH; independent outcome = abstain."
+  ]
+}

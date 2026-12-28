@@ -1,0 +1,26 @@
+{
+  "I017": {
+    "task": "invoice_due_v1",
+    "title": "I017 — a valid response with the wrong amount",
+    "evidence_type": "authored_fixture",
+    "text": "L1 Total EUR 119.00\nL2 Paid EUR 20.00\nL3 Amount due EUR 99.00"
+  },
+  "C014": {
+    "task": "payment_days_v1",
+    "title": "C014 — two supported values with different meanings",
+    "evidence_type": "authored_fixture",
+    "text": "L1 Invoices are payable within 30 days.\nL2 Either party may terminate with 60 days’ notice."
+  },
+  "C021": {
+    "task": "payment_days_v1",
+    "title": "C021 — a gain that disappears when the extra trigger is disabled",
+    "evidence_type": "authored_fixture",
+    "text": "L1 Payment is due in 14 days\nL2 Notice is 45 days"
+  },
+  "I044": {
+    "task": "invoice_due_v1",
+    "title": "I044 — both models return the total instead of the amount due",
+    "evidence_type": "authored_fixture",
+    "text": "L1 Total EUR 80.00\nL2 Paid EUR 30.00\nL3 Amount due EUR 50.00"
+  }
+}

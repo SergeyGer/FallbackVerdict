@@ -1,0 +1,182 @@
+{
+  "R0": {
+    "id": "R0",
+    "policy": {
+      "version": 1,
+      "id": "R0",
+      "tasks": [
+        "invoice_due_v1",
+        "payment_days_v1"
+      ],
+      "primary": "local_p",
+      "fallback": "local_f",
+      "max_attempts": 2,
+      "deadline_ms": 30000,
+      "attempt_timeout_ms": [
+        12000,
+        16000
+      ],
+      "finalize_reserve_ms": 500,
+      "fallback_min_ms": 2000,
+      "fallback_on": [
+        "TIMEOUT",
+        "HTTP_429",
+        "HTTP_5XX",
+        "CIRCUIT_OPEN",
+        "INVALID_JSON",
+        "SCHEMA_INVALID",
+        "BAD_CITATION",
+        "DUE_MISMATCH"
+      ],
+      "escalate_on_multiple_durations": false,
+      "egress": "local_only",
+      "shadow_basis_points": 0,
+      "external_budget_microusd": 0,
+      "request_budget_microusd": 2000,
+      "daily_budget_microusd": 2000000
+    },
+    "providers": {
+      "local_p": {
+        "type": "fixture",
+        "model": "fixture-primary",
+        "model_revision": "authored-four-cases-v1",
+        "destination": "local",
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "max_input_tokens": 8192,
+        "max_output_tokens": 512,
+        "max_concurrency": 1,
+        "pricing": {
+          "unit": "simulated_microusd",
+          "revision": "four-cases-simulated-v1",
+          "fixed_microusd": 100,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0
+        },
+        "lane": "P",
+        "fixture_bundle": "../examples/four-cases",
+        "base_url": null
+      },
+      "local_f": {
+        "type": "fixture",
+        "model": "fixture-fallback",
+        "model_revision": "authored-four-cases-v1",
+        "destination": "local",
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "max_input_tokens": 8192,
+        "max_output_tokens": 512,
+        "max_concurrency": 1,
+        "pricing": {
+          "unit": "simulated_microusd",
+          "revision": "four-cases-simulated-v1",
+          "fixed_microusd": 400,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0
+        },
+        "lane": "F",
+        "fixture_bundle": "../examples/four-cases",
+        "base_url": null
+      }
+    },
+    "prompt_digests": {
+      "invoice_due_v1": "03f6432c5432659d616d93dfa748eea741c164153db158bcf3e1294ba2e5014e",
+      "payment_days_v1": "7c3534c38674bcf90fef9d936265caadd711da87bb96f73b4328e60fb80f64f6"
+    },
+    "digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9"
+  },
+  "R1": {
+    "id": "R1",
+    "policy": {
+      "version": 1,
+      "id": "R1",
+      "tasks": [
+        "invoice_due_v1",
+        "payment_days_v1"
+      ],
+      "primary": "local_p",
+      "fallback": "local_f",
+      "max_attempts": 2,
+      "deadline_ms": 30000,
+      "attempt_timeout_ms": [
+        12000,
+        16000
+      ],
+      "finalize_reserve_ms": 500,
+      "fallback_min_ms": 2000,
+      "fallback_on": [
+        "TIMEOUT",
+        "HTTP_429",
+        "HTTP_5XX",
+        "CIRCUIT_OPEN",
+        "INVALID_JSON",
+        "SCHEMA_INVALID",
+        "BAD_CITATION",
+        "DUE_MISMATCH"
+      ],
+      "escalate_on_multiple_durations": true,
+      "egress": "local_only",
+      "shadow_basis_points": 0,
+      "external_budget_microusd": 0,
+      "request_budget_microusd": 2000,
+      "daily_budget_microusd": 2000000
+    },
+    "providers": {
+      "local_p": {
+        "type": "fixture",
+        "model": "fixture-primary",
+        "model_revision": "authored-four-cases-v1",
+        "destination": "local",
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "max_input_tokens": 8192,
+        "max_output_tokens": 512,
+        "max_concurrency": 1,
+        "pricing": {
+          "unit": "simulated_microusd",
+          "revision": "four-cases-simulated-v1",
+          "fixed_microusd": 100,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0
+        },
+        "lane": "P",
+        "fixture_bundle": "../examples/four-cases",
+        "base_url": null
+      },
+      "local_f": {
+        "type": "fixture",
+        "model": "fixture-fallback",
+        "model_revision": "authored-four-cases-v1",
+        "destination": "local",
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "max_input_tokens": 8192,
+        "max_output_tokens": 512,
+        "max_concurrency": 1,
+        "pricing": {
+          "unit": "simulated_microusd",
+          "revision": "four-cases-simulated-v1",
+          "fixed_microusd": 400,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0
+        },
+        "lane": "F",
+        "fixture_bundle": "../examples/four-cases",
+        "base_url": null
+      }
+    },
+    "prompt_digests": {
+      "invoice_due_v1": "03f6432c5432659d616d93dfa748eea741c164153db158bcf3e1294ba2e5014e",
+      "payment_days_v1": "7c3534c38674bcf90fef9d936265caadd711da87bb96f73b4328e60fb80f64f6"
+    },
+    "digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef"
+  }
+}

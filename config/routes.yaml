@@ -1,0 +1,128 @@
+# FallbackVerdict reference routing configuration.
+# This default profile is fully offline: fixture adapters read the authored
+# four-case evidence bundle and make no network calls.
+version: 1
+active_policy: R0
+synthetic_catalogue: ../examples/four-cases
+
+tasks:
+  - invoice_due_v1
+  - payment_days_v1
+
+# One-hop or chained aliases are allowed. Canonical task names always resolve
+# to themselves. Unknown aliases, remapped canonical names and cycles fail
+# startup validation.
+model_aliases:
+  invoice: invoice_due_v1
+  invoice_due: invoice_due_v1
+  payment: payment_days_v1
+  payment_days: payment_days_v1
+
+egress:
+  profile: local_only
+  allowlist: []
+  local_hosts: [127.0.0.1, localhost, "::1", ollama, host.docker.internal]
+
+gateway:
+  queue_limit: 8
+  idempotency_ttl_hours: 24
+  trace_retention_days: 7
+  event_retention_days: 7
+
+prompts:
+  invoice_due_v1: prompts/invoice_due_v1.txt
+  payment_days_v1: prompts/payment_days_v1.txt
+
+# R0 is the incumbent. R1 changes exactly one setting:
+# escalate_on_multiple_durations: true.
+policies:
+  R0:
+    version: 1
+    id: R0
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 2
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000, 16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on:
+      - TIMEOUT
+      - HTTP_429
+      - HTTP_5XX
+      - CIRCUIT_OPEN
+      - INVALID_JSON
+      - SCHEMA_INVALID
+      - BAD_CITATION
+      - DUE_MISMATCH
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+  R1:
+    version: 1
+    id: R1
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 2
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000, 16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on:
+      - TIMEOUT
+      - HTTP_429
+      - HTTP_5XX
+      - CIRCUIT_OPEN
+      - INVALID_JSON
+      - SCHEMA_INVALID
+      - BAD_CITATION
+      - DUE_MISMATCH
+    escalate_on_multiple_durations: true
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+providers:
+  local_p:
+    type: fixture
+    model: fixture-primary
+    model_revision: authored-four-cases-v1
+    destination: local
+    tasks: [invoice_due_v1, payment_days_v1]
+    lane: P
+    fixture_bundle: ../examples/four-cases
+    max_input_tokens: 8192
+    max_output_tokens: 512
+    max_concurrency: 1
+    pricing:
+      unit: simulated_microusd
+      revision: four-cases-simulated-v1
+      fixed_microusd: 100
+      input_microusd_per_million: 0
+      output_microusd_per_million: 0
+
+  local_f:
+    type: fixture
+    model: fixture-fallback
+    model_revision: authored-four-cases-v1
+    destination: local
+    tasks: [invoice_due_v1, payment_days_v1]
+    lane: F
+    fixture_bundle: ../examples/four-cases
+    max_input_tokens: 8192
+    max_output_tokens: 512
+    max_concurrency: 1
+    pricing:
+      unit: simulated_microusd
+      revision: four-cases-simulated-v1
+      fixed_microusd: 400
+      input_microusd_per_million: 0
+      output_microusd_per_million: 0

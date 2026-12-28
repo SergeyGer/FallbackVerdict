@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "four-cases",
+  "title": "Four authored pairs that define FallbackVerdict",
+  "description": "Two models return HTTP 200 and schema-valid JSON for every case. Equal aggregate scores hide a critical regression and a cost increase.",
+  "evidence_type": "authored_fixture",
+  "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
+  "spec_version": "1.0",
+  "harness_version": "1.0.0",
+  "license": "Apache-2.0",
+  "provenance": "Authored for FallbackVerdict specification v1.0 sections 01 and 09. Not a measured holdout; no model inference is implied.",
+  "review_status": "Authored teaching fixture; not an independently reviewed holdout.",
+  "promotion_evidence": false,
+  "case_order": [
+    "I017",
+    "C014",
+    "C021",
+    "I044"
+  ],
+  "base_policy": "R0",
+  "candidate_policy": "R1",
+  "price_card": {
+    "unit": "simulated_microusd",
+    "revision": "four-cases-simulated-v1",
+    "per_attempt_microusd": {
+      "local_p": 100,
+      "local_f": 400
+    }
+  },
+  "timing": {
+    "clock_model": "offline_additive_v1",
+    "fixed_gateway_overhead_ms": 4,
+    "validation_ms_per_attempt": 1,
+    "notes": "Recorded service times plus the fixed gateway overhead model the offline clock. These are fixture values, not measured latency."
+  },
+  "expected_verdict": "BLOCK",
+  "expected_reasons": [
+    "CRITICAL_WRONG/C014",
+    "COST_INCREASE_OVER_10_PERCENT"
+  ],
+  "expected_missing": []
+}

@@ -1,0 +1,230 @@
+{
+  "captures": {
+    "F": {
+      "answer": {
+        "days": 14,
+        "evidence_id": "L1"
+      },
+      "check": "PASS",
+      "check_codes": [
+        "MULTIPLE_DURATIONS"
+      ],
+      "check_detail": "",
+      "dispatched": false,
+      "effective_check": "PASS",
+      "outcome": "useful",
+      "present": true,
+      "raw_output": "{\"days\":14,\"evidence_id\":\"L1\"}"
+    },
+    "P": {
+      "answer": {
+        "days": 45,
+        "evidence_id": "L2"
+      },
+      "check": "PASS",
+      "check_codes": [
+        "MULTIPLE_DURATIONS"
+      ],
+      "check_detail": "",
+      "dispatched": true,
+      "effective_check": "PASS",
+      "outcome": "wrong",
+      "present": true,
+      "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}"
+    }
+  },
+  "case_id": "C021",
+  "commands": {
+    "explain": "fv explain --bundle examples/four-cases --case C021",
+    "export": "fv export-test --bundle examples/four-cases --case C021 --out regressions",
+    "replay": "fv replay --bundle examples/four-cases --base R0 --candidate R1"
+  },
+  "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
+  "evidence_type": "authored_fixture",
+  "harness_version": "1.0.0",
+  "incomplete_reasons": [
+    "PROMOTION_EVIDENCE_REQUIRED"
+  ],
+  "label": {
+    "acceptable_value": 14,
+    "critical": false,
+    "currency": null,
+    "expected_action": "extract",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Payment is due in 14 days"
+      }
+    ],
+    "rationale": "Payment is due in 14 days; the 45-day notice period answers a different obligation.",
+    "severity": "standard"
+  },
+  "policies": {
+    "R0": {
+      "answer": {
+        "days": 45,
+        "evidence_id": "L2"
+      },
+      "attempts": [
+        {
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "cost_microusd": 100,
+          "lane": "P"
+        }
+      ],
+      "captured": {
+        "F": {
+          "answer": {
+            "days": 14,
+            "evidence_id": "L1"
+          },
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "check_detail": "",
+          "dispatched": false,
+          "effective_check": "PASS",
+          "outcome": "useful",
+          "present": true,
+          "raw_output": "{\"days\":14,\"evidence_id\":\"L1\"}"
+        },
+        "P": {
+          "answer": {
+            "days": 45,
+            "evidence_id": "L2"
+          },
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "check_detail": "",
+          "dispatched": true,
+          "effective_check": "PASS",
+          "outcome": "wrong",
+          "present": true,
+          "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}"
+        }
+      },
+      "cost_microusd": 100,
+      "elapsed_ms": 45,
+      "fallback_called": false,
+      "fallback_reason": null,
+      "outcome": "wrong",
+      "response_outcomes": {
+        "F": "useful",
+        "P": "wrong"
+      },
+      "route_reason": "PRIMARY_ACCEPTED",
+      "served_by": "P",
+      "terminal": "ANSWER"
+    },
+    "R1": {
+      "answer": {
+        "days": 14,
+        "evidence_id": "L1"
+      },
+      "attempts": [
+        {
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "cost_microusd": 100,
+          "lane": "P"
+        },
+        {
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "cost_microusd": 400,
+          "lane": "F"
+        }
+      ],
+      "captured": {
+        "F": {
+          "answer": {
+            "days": 14,
+            "evidence_id": "L1"
+          },
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "check_detail": "",
+          "dispatched": true,
+          "effective_check": "PASS",
+          "outcome": "useful",
+          "present": true,
+          "raw_output": "{\"days\":14,\"evidence_id\":\"L1\"}"
+        },
+        "P": {
+          "answer": {
+            "days": 45,
+            "evidence_id": "L2"
+          },
+          "check": "PASS",
+          "check_codes": [
+            "MULTIPLE_DURATIONS"
+          ],
+          "check_detail": "",
+          "dispatched": true,
+          "effective_check": "PASS",
+          "outcome": "wrong",
+          "present": true,
+          "raw_output": "{\"days\":45,\"evidence_id\":\"L2\"}"
+        }
+      },
+      "cost_microusd": 500,
+      "elapsed_ms": 111,
+      "fallback_called": true,
+      "fallback_reason": "SOFT_TRIGGER_MULTIPLE_DURATIONS",
+      "outcome": "useful",
+      "response_outcomes": {
+        "F": "useful",
+        "P": "wrong"
+      },
+      "route_reason": "FALLBACK_ACCEPTED",
+      "served_by": "F",
+      "terminal": "ANSWER"
+    }
+  },
+  "policy_diff": [
+    {
+      "base": false,
+      "candidate": true,
+      "field": "escalate_on_multiple_durations"
+    }
+  ],
+  "reasons": [
+    "CRITICAL_WRONG/C014",
+    "COST_INCREASE_OVER_10_PERCENT"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "lines": [
+      {
+        "id": "L1",
+        "text": "Payment is due in 14 days"
+      },
+      {
+        "id": "L2",
+        "text": "Notice is 45 days"
+      }
+    ],
+    "render": "L1 Payment is due in 14 days\nL2 Notice is 45 days"
+  },
+  "task": "payment_days_v1",
+  "title": "C021 — a gain that disappears when the extra trigger is disabled",
+  "verdict": "BLOCK",
+  "why": [
+    "Lane P passes the runtime check but fails the independent label: runtime check = PASS, independent outcome = wrong. The runtime check cannot know which obligation the question asked about.",
+    "Lane F passes the runtime check and matches the independent label."
+  ]
+}

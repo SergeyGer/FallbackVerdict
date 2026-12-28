@@ -1,0 +1,26 @@
+# Optional on-demand systemd unit for a single-host deployment.
+#
+# This unit intentionally has NO [Install] section. It cannot be enabled with
+# `systemctl enable`, so it never starts on boot. Operators start it explicitly
+# with `systemctl start fallback-verdict.service`. Stop it with
+# `systemctl stop fallback-verdict.service` before maintenance.
+#
+# The containers also use `restart: "no"` in docker-compose.yml, so a Docker
+# daemon restart or server reboot does not bring them back automatically.
+[Unit]
+Description=FallbackVerdict gateway (on-demand, never enabled at boot)
+Documentation=https://github.com/SergeyGer/FallbackVerdict/wiki/Operations
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/FallbackVerdict
+EnvironmentFile=-/opt/FallbackVerdict/.env
+ExecStart=/usr/bin/docker compose up -d --remove-orphans
+ExecStop=/usr/bin/docker compose down
+ExecReload=/usr/bin/docker compose restart gateway
+TimeoutStartSec=180
+Restart=no

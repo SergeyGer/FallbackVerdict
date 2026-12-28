@@ -1,0 +1,228 @@
+{
+  "captures": {
+    "F": {
+      "answer": {
+        "amount_minor": 9900,
+        "currency": "EUR",
+        "evidence_id": "L3"
+      },
+      "check": "PASS",
+      "check_codes": [],
+      "check_detail": "",
+      "dispatched": true,
+      "effective_check": "PASS",
+      "outcome": "useful",
+      "present": true,
+      "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+    },
+    "P": {
+      "answer": null,
+      "check": "DUE_MISMATCH",
+      "check_codes": [
+        "DUE_MISMATCH"
+      ],
+      "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+      "dispatched": true,
+      "effective_check": "DUE_MISMATCH",
+      "outcome": "abstain",
+      "present": true,
+      "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+    }
+  },
+  "case_id": "I017",
+  "commands": {
+    "explain": "fv explain --bundle examples/four-cases --case I017",
+    "export": "fv export-test --bundle examples/four-cases --case I017 --out regressions",
+    "replay": "fv replay --bundle examples/four-cases --base R0 --candidate R1"
+  },
+  "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
+  "evidence_type": "authored_fixture",
+  "harness_version": "1.0.0",
+  "incomplete_reasons": [
+    "PROMOTION_EVIDENCE_REQUIRED"
+  ],
+  "label": {
+    "acceptable_value": 9900,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 99.00"
+      }
+    ],
+    "rationale": "The consumer needs the outstanding balance, not the invoice total or the amount paid.",
+    "severity": "standard"
+  },
+  "policies": {
+    "R0": {
+      "answer": {
+        "amount_minor": 9900,
+        "currency": "EUR",
+        "evidence_id": "L3"
+      },
+      "attempts": [
+        {
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "cost_microusd": 100,
+          "lane": "P"
+        },
+        {
+          "check": "PASS",
+          "check_codes": [],
+          "cost_microusd": 400,
+          "lane": "F"
+        }
+      ],
+      "captured": {
+        "F": {
+          "answer": {
+            "amount_minor": 9900,
+            "currency": "EUR",
+            "evidence_id": "L3"
+          },
+          "check": "PASS",
+          "check_codes": [],
+          "check_detail": "",
+          "dispatched": true,
+          "effective_check": "PASS",
+          "outcome": "useful",
+          "present": true,
+          "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+        },
+        "P": {
+          "answer": null,
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+          "dispatched": true,
+          "effective_check": "DUE_MISMATCH",
+          "outcome": "abstain",
+          "present": true,
+          "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+        }
+      },
+      "cost_microusd": 500,
+      "elapsed_ms": 111,
+      "fallback_called": true,
+      "fallback_reason": "DUE_MISMATCH",
+      "outcome": "useful",
+      "response_outcomes": {
+        "F": "useful",
+        "P": "abstain"
+      },
+      "route_reason": "FALLBACK_ACCEPTED",
+      "served_by": "F",
+      "terminal": "ANSWER"
+    },
+    "R1": {
+      "answer": {
+        "amount_minor": 9900,
+        "currency": "EUR",
+        "evidence_id": "L3"
+      },
+      "attempts": [
+        {
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "cost_microusd": 100,
+          "lane": "P"
+        },
+        {
+          "check": "PASS",
+          "check_codes": [],
+          "cost_microusd": 400,
+          "lane": "F"
+        }
+      ],
+      "captured": {
+        "F": {
+          "answer": {
+            "amount_minor": 9900,
+            "currency": "EUR",
+            "evidence_id": "L3"
+          },
+          "check": "PASS",
+          "check_codes": [],
+          "check_detail": "",
+          "dispatched": true,
+          "effective_check": "PASS",
+          "outcome": "useful",
+          "present": true,
+          "raw_output": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+        },
+        "P": {
+          "answer": null,
+          "check": "DUE_MISMATCH",
+          "check_codes": [
+            "DUE_MISMATCH"
+          ],
+          "check_detail": "The citation does not point at an explicit 'Amount due' line.",
+          "dispatched": true,
+          "effective_check": "DUE_MISMATCH",
+          "outcome": "abstain",
+          "present": true,
+          "raw_output": "{\"amount_minor\":11900,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+        }
+      },
+      "cost_microusd": 500,
+      "elapsed_ms": 111,
+      "fallback_called": true,
+      "fallback_reason": "DUE_MISMATCH",
+      "outcome": "useful",
+      "response_outcomes": {
+        "F": "useful",
+        "P": "abstain"
+      },
+      "route_reason": "FALLBACK_ACCEPTED",
+      "served_by": "F",
+      "terminal": "ANSWER"
+    }
+  },
+  "policy_diff": [
+    {
+      "base": false,
+      "candidate": true,
+      "field": "escalate_on_multiple_durations"
+    }
+  ],
+  "reasons": [
+    "CRITICAL_WRONG/C014",
+    "COST_INCREASE_OVER_10_PERCENT"
+  ],
+  "schema_version": "1.0",
+  "source": {
+    "lines": [
+      {
+        "id": "L1",
+        "text": "Total EUR 119.00"
+      },
+      {
+        "id": "L2",
+        "text": "Paid EUR 20.00"
+      },
+      {
+        "id": "L3",
+        "text": "Amount due EUR 99.00"
+      }
+    ],
+    "render": "L1 Total EUR 119.00\nL2 Paid EUR 20.00\nL3 Amount due EUR 99.00"
+  },
+  "task": "invoice_due_v1",
+  "title": "I017 — a valid response with the wrong amount",
+  "verdict": "BLOCK",
+  "why": [
+    "Lane P is rejected by the runtime check with DUE_MISMATCH; independent outcome = abstain.",
+    "Lane F passes the runtime check and matches the independent label."
+  ]
+}

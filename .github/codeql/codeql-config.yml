@@ -1,0 +1,9 @@
+name: FallbackVerdict CodeQL configuration
+
+paths-ignore:
+  - examples
+  - frontend/public/data
+  - frontend/dist
+  - regressions
+  - docs
+  - wiki
