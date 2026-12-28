@@ -36,3 +36,8 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # The base image tracks the minimum supported runtime line, not the
+      # newest Python major. Upgrade deliberately with CI evidence.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major"]

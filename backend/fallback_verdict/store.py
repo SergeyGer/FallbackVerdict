@@ -868,8 +868,10 @@ class SQLiteStore:
             if not os.access(self.db_path.parent, os.W_OK):
                 return False, "local data directory is not writable"
             return True, "ok"
-        except (sqlite3.Error, StoreError) as exc:
-            return False, f"local storage unavailable: {exc}"
+        except (sqlite3.Error, StoreError):
+            # Never return raw exception text to a readiness reader: it can
+            # expose filesystem paths or SQLite internals.
+            return False, "local storage unavailable"
 
     def close(self) -> None:
         with self._lock:
