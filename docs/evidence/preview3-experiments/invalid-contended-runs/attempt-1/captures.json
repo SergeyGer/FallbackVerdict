@@ -1,0 +1,26 @@
+{
+  "INV-DEV-SIMPLE-00": {
+    "F": {
+      "error_code": "TIMEOUT",
+      "finish_reason": "error",
+      "http_status": 504,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "service_ms": 60063
+    },
+    "P": {
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 16398,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  }
+}

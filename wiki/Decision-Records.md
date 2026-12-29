@@ -17,6 +17,7 @@ This page is the index.
 | [0009](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0009-protected-base-trusted-promotion.md) | Protected-base Compare, candidate config as data, sensitive owner attestation | Candidate code cannot edit the evaluator or evidence that gates it |
 | [0010](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0010-response-trace-and-outbox-lifecycle.md) | Deadline includes persistence; 24 h bodies; durable outbox with quarantine/requeue | Late commits return 504; traces and events survive request deletion |
 | [0011](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0011-windows-parity-and-version-mapping.md) | Windows 3.11/3.12 CI and explicit preview version mapping | Linux-only green was insufficient; tag and package versions must agree |
+| [0012](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0012-preview3-obligation-precheck-metrics-and-sampling.md) | Obligation-aware precheck, decision-only metrics, run provenance and independent acceptance templates | Safety is decided before models; late/unmeasured answers cannot inflate benefit; final sampling is independent at template level |
 
 ## Related normative documents
 

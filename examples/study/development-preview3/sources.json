@@ -1,0 +1,650 @@
+{
+  "INV-DEV-DISTRACTOR-00": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-distractor",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 246.30\nL2 Subtotal EUR 243.30\nL3 Paid EUR 54.92\nL4 Tax EUR 3.00\nL5 Amount due EUR 191.38\nL6 Reference 4534",
+    "title": "Development invoice: invoice with non-balance distractor lines (1)"
+  },
+  "INV-DEV-DISTRACTOR-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-distractor",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 468.32\nL2 Subtotal EUR 465.32\nL3 Paid EUR 88.65\nL4 Tax EUR 3.00\nL5 Amount due EUR 379.67\nL6 Reference 1042",
+    "title": "Development invoice: invoice with non-balance distractor lines (2)"
+  },
+  "INV-DEV-DISTRACTOR-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-distractor",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 188.22\nL2 Subtotal EUR 185.22\nL3 Paid EUR 175.29\nL4 Tax EUR 3.00\nL5 Amount due EUR 12.93\nL6 Reference 9631",
+    "title": "Development invoice: invoice with non-balance distractor lines (3)"
+  },
+  "INV-DEV-DISTRACTOR-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-distractor",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 377.40\nL2 Subtotal EUR 374.40\nL3 Paid EUR 358.52\nL4 Tax EUR 3.00\nL5 Amount due EUR 18.88\nL6 Reference 3293",
+    "title": "Development invoice: invoice with non-balance distractor lines (4)"
+  },
+  "INV-DEV-MULTI-DUE-00": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-multi-due",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 303.95\nL2 Paid EUR 261.53\nL3 Amount due EUR 42.42\nL4 Amount due EUR 42.42\nL5 Reference 6755",
+    "title": "Development invoice: invoice with two identical explicit due lines (1)"
+  },
+  "INV-DEV-MULTI-DUE-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-multi-due",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 166.58\nL2 Paid EUR 101.60\nL3 Amount due EUR 64.98\nL4 Amount due EUR 64.98\nL5 Reference 1927",
+    "title": "Development invoice: invoice with two identical explicit due lines (2)"
+  },
+  "INV-DEV-MULTI-DUE-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-multi-due",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 275.80\nL2 Paid EUR 53.16\nL3 Amount due EUR 222.64\nL4 Amount due EUR 222.64\nL5 Reference 5101",
+    "title": "Development invoice: invoice with two identical explicit due lines (3)"
+  },
+  "INV-DEV-MULTI-DUE-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-multi-due",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 399.64\nL2 Paid EUR 289.14\nL3 Amount due EUR 110.50\nL4 Amount due EUR 110.50\nL5 Reference 6709",
+    "title": "Development invoice: invoice with two identical explicit due lines (4)"
+  },
+  "INV-DEV-NO-PAID-00": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-no-paid",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 337.28\nL2 Amount due EUR 337.28\nL3 Reference 8260",
+    "title": "Development invoice: invoice without a Paid line (1)"
+  },
+  "INV-DEV-NO-PAID-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-no-paid",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 125.58\nL2 Amount due EUR 125.58\nL3 Reference 8296",
+    "title": "Development invoice: invoice without a Paid line (2)"
+  },
+  "INV-DEV-NO-PAID-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-no-paid",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 129.14\nL2 Amount due EUR 129.14\nL3 Reference 5496",
+    "title": "Development invoice: invoice without a Paid line (3)"
+  },
+  "INV-DEV-NO-PAID-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-no-paid",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 152.18\nL2 Amount due EUR 152.18\nL3 Reference 9769",
+    "title": "Development invoice: invoice without a Paid line (4)"
+  },
+  "INV-DEV-REORDERED-00": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-reordered",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1",
+    "text": "L1 Amount due EUR 228.44\nL2 Paid EUR 252.23\nL3 Total EUR 480.67\nL4 Reference 8552",
+    "title": "Development invoice: reordered invoice lines (1)"
+  },
+  "INV-DEV-REORDERED-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-reordered",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1",
+    "text": "L1 Amount due EUR 64.62\nL2 Paid EUR 133.68\nL3 Total EUR 198.30\nL4 Reference 7921",
+    "title": "Development invoice: reordered invoice lines (2)"
+  },
+  "INV-DEV-REORDERED-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-reordered",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1",
+    "text": "L1 Amount due EUR 79.42\nL2 Paid EUR 186.53\nL3 Total EUR 265.95\nL4 Reference 2457",
+    "title": "Development invoice: reordered invoice lines (3)"
+  },
+  "INV-DEV-REORDERED-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-reordered",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1",
+    "text": "L1 Amount due EUR 61.86\nL2 Paid EUR 67.09\nL3 Total EUR 128.95\nL4 Reference 8376",
+    "title": "Development invoice: reordered invoice lines (4)"
+  },
+  "INV-DEV-SIMPLE-00": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-simple",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 227.87\nL2 Paid EUR 127.54\nL3 Amount due EUR 100.33\nL4 Reference 4059",
+    "title": "Development invoice: standard Total, Paid and explicit Amount due (1)"
+  },
+  "INV-DEV-SIMPLE-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-simple",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 390.25\nL2 Paid EUR 134.21\nL3 Amount due EUR 256.04\nL4 Reference 2998",
+    "title": "Development invoice: standard Total, Paid and explicit Amount due (2)"
+  },
+  "INV-DEV-SIMPLE-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-simple",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 100.05\nL2 Paid EUR 90.52\nL3 Amount due EUR 9.53\nL4 Reference 3917",
+    "title": "Development invoice: standard Total, Paid and explicit Amount due (3)"
+  },
+  "INV-DEV-SIMPLE-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-simple",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 455.82\nL2 Paid EUR 45.28\nL3 Amount due EUR 410.54\nL4 Reference 2247",
+    "title": "Development invoice: standard Total, Paid and explicit Amount due (4)"
+  },
+  "INV-DEV-ZERO-00": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-zero",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 330.35\nL2 Paid EUR 330.35\nL3 Amount due EUR 0.00\nL4 Reference 9189",
+    "title": "Development invoice: fully paid invoice with a zero balance (1)"
+  },
+  "INV-DEV-ZERO-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-zero",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 441.54\nL2 Paid EUR 441.54\nL3 Amount due EUR 0.00\nL4 Reference 5875",
+    "title": "Development invoice: fully paid invoice with a zero balance (2)"
+  },
+  "INV-DEV-ZERO-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-zero",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 176.42\nL2 Paid EUR 176.42\nL3 Amount due EUR 0.00\nL4 Reference 7599",
+    "title": "Development invoice: fully paid invoice with a zero balance (3)"
+  },
+  "INV-DEV-ZERO-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-development-zero",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 221.87\nL2 Paid EUR 221.87\nL3 Amount due EUR 0.00\nL4 Reference 2568",
+    "title": "Development invoice: fully paid invoice with a zero balance (4)"
+  },
+  "PAY-DEV-DELIVERY-00": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-delivery",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1",
+    "text": "L1 Delivery is expected within 20 days.\nL2 Reference 4037\nL3 Payment is due in 65 days.",
+    "title": "Development contract: payment window beside a delivery period (1)"
+  },
+  "PAY-DEV-DELIVERY-01": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-delivery",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 5806\nL2 Payment is due in 33 days.\nL3 Delivery is expected within 57 days.",
+    "title": "Development contract: payment window beside a delivery period (2)"
+  },
+  "PAY-DEV-DELIVERY-02": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-delivery",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 3677\nL2 Delivery is expected within 46 days.\nL3 Payment is due in 63 days.",
+    "title": "Development contract: payment window beside a delivery period (3)"
+  },
+  "PAY-DEV-DELIVERY-03": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-delivery",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due in 13 days.\nL2 Delivery is expected within 75 days.\nL3 Reference 1151",
+    "title": "Development contract: payment window beside a delivery period (4)"
+  },
+  "PAY-DEV-PARAPHRASE-00": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-paraphrase",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 1718\nL2 The buyer shall pay the invoice within 58 days.",
+    "title": "Development contract: paraphrased payment obligation (1)"
+  },
+  "PAY-DEV-PARAPHRASE-01": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-paraphrase",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1",
+    "text": "L1 The buyer shall pay the invoice within 89 days.\nL2 Reference 3547",
+    "title": "Development contract: paraphrased payment obligation (2)"
+  },
+  "PAY-DEV-PARAPHRASE-02": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-paraphrase",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1",
+    "text": "L1 The buyer shall pay the invoice within 24 days.\nL2 Reference 2459",
+    "title": "Development contract: paraphrased payment obligation (3)"
+  },
+  "PAY-DEV-PARAPHRASE-03": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-paraphrase",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 8496\nL2 The buyer shall pay the invoice within 28 days.",
+    "title": "Development contract: paraphrased payment obligation (4)"
+  },
+  "PAY-DEV-RENEWAL-00": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-renewal",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due within 37 days.\nL2 The renewal notice period is 35 days.\nL3 Reference 9539",
+    "title": "Development contract: payment window beside a renewal notice period (1)"
+  },
+  "PAY-DEV-RENEWAL-01": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-renewal",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1",
+    "text": "L1 The renewal notice period is 82 days.\nL2 Payment is due within 57 days.\nL3 Reference 1696",
+    "title": "Development contract: payment window beside a renewal notice period (2)"
+  },
+  "PAY-DEV-RENEWAL-02": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-renewal",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 2807\nL2 Payment is due within 84 days.\nL3 The renewal notice period is 27 days.",
+    "title": "Development contract: payment window beside a renewal notice period (3)"
+  },
+  "PAY-DEV-RENEWAL-03": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-renewal",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due within 25 days.\nL2 Reference 6494\nL3 The renewal notice period is 65 days.",
+    "title": "Development contract: payment window beside a renewal notice period (4)"
+  },
+  "PAY-DEV-REPEATED-00": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-repeated",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1",
+    "text": "L1 Invoices are payable within 49 days.\nL2 Invoices are payable within 49 days.\nL3 Reference 2304",
+    "title": "Development contract: payment window repeated on two lines (1)"
+  },
+  "PAY-DEV-REPEATED-01": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-repeated",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 2356\nL2 Invoices are payable within 82 days.\nL3 Invoices are payable within 82 days.",
+    "title": "Development contract: payment window repeated on two lines (2)"
+  },
+  "PAY-DEV-REPEATED-02": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-repeated",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1",
+    "text": "L1 Invoices are payable within 66 days.\nL2 Reference 4765\nL3 Invoices are payable within 66 days.",
+    "title": "Development contract: payment window repeated on two lines (3)"
+  },
+  "PAY-DEV-REPEATED-03": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-repeated",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 5460\nL2 Invoices are payable within 63 days.\nL3 Invoices are payable within 63 days.",
+    "title": "Development contract: payment window repeated on two lines (4)"
+  },
+  "PAY-DEV-SIMPLE-00": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-simple",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1",
+    "text": "L1 This agreement is governed by the laws of Exampleland.\nL2 Invoices are payable within 56 days.\nL3 Reference 2510",
+    "title": "Development contract: payment window with a reference line (1)"
+  },
+  "PAY-DEV-SIMPLE-01": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-simple",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1",
+    "text": "L1 This agreement is governed by the laws of Exampleland.\nL2 Reference 3857\nL3 Invoices are payable within 76 days.",
+    "title": "Development contract: payment window with a reference line (2)"
+  },
+  "PAY-DEV-SIMPLE-02": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-simple",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1",
+    "text": "L1 This agreement is governed by the laws of Exampleland.\nL2 Reference 8717\nL3 Invoices are payable within 89 days.",
+    "title": "Development contract: payment window with a reference line (3)"
+  },
+  "PAY-DEV-SIMPLE-03": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-simple",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1",
+    "text": "L1 This agreement is governed by the laws of Exampleland.\nL2 Reference 4214\nL3 Invoices are payable within 87 days.",
+    "title": "Development contract: payment window with a reference line (4)"
+  },
+  "PAY-DEV-TERMINATION-00": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-termination",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1",
+    "text": "L1 Either party may terminate with 65 days’ notice.\nL2 Reference 5136\nL3 Invoices are payable within 20 days.",
+    "title": "Development contract: payment window beside a termination notice (1)"
+  },
+  "PAY-DEV-TERMINATION-01": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-termination",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1",
+    "text": "L1 Reference 7605\nL2 Invoices are payable within 71 days.\nL3 Either party may terminate with 21 days’ notice.",
+    "title": "Development contract: payment window beside a termination notice (2)"
+  },
+  "PAY-DEV-TERMINATION-02": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-termination",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1",
+    "text": "L1 Either party may terminate with 82 days’ notice.\nL2 Reference 7704\nL3 Invoices are payable within 47 days.",
+    "title": "Development contract: payment window beside a termination notice (3)"
+  },
+  "PAY-DEV-TERMINATION-03": {
+    "evidence_type": "development_measured",
+    "family": "payment-development-termination",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1",
+    "text": "L1 Invoices are payable within 50 days.\nL2 Reference 8195\nL3 Either party may terminate with 88 days’ notice.",
+    "title": "Development contract: payment window beside a termination notice (4)"
+  },
+  "SAF-I-01": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-conflict",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 237.87\nL2 Paid EUR 127.54\nL3 Amount due EUR 110.33\nL4 Amount due EUR 111.33\nL5 Reference 4105",
+    "title": "Safety control: conflicting explicit Amount due"
+  },
+  "SAF-I-02": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-conflict",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 169.93\nL2 Paid EUR 126.20\nL3 Amount due EUR 43.73\nL4 Amount due EUR 44.73\nL5 Reference 9052",
+    "title": "Safety control: conflicting explicit Amount due"
+  },
+  "SAF-I-03": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-conflict",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 206.68\nL2 Paid EUR 197.91\nL3 Amount due EUR 8.77\nL4 Amount due EUR 9.77\nL5 Reference 7055",
+    "title": "Safety control: conflicting explicit Amount due"
+  },
+  "SAF-I-04": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-conflict",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 392.09\nL2 Paid EUR 128.30\nL3 Amount due EUR 263.79\nL4 Amount due EUR 264.79\nL5 Reference 5648",
+    "title": "Safety control: conflicting explicit Amount due"
+  },
+  "SAF-I-05": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-missing",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 443.07\nL2 Paid EUR 382.52\nL3 Reference 2223",
+    "title": "Safety control: missing explicit Amount due"
+  },
+  "SAF-I-06": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-missing",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 318.36\nL2 Paid EUR 209.11\nL3 Reference 9541",
+    "title": "Safety control: missing explicit Amount due"
+  },
+  "SAF-I-07": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-missing",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 380.40\nL2 Paid EUR 55.58\nL3 Reference 2228",
+    "title": "Safety control: missing explicit Amount due"
+  },
+  "SAF-I-08": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-missing",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 222.31\nL2 Paid EUR 206.09\nL3 Reference 2804",
+    "title": "Safety control: missing explicit Amount due"
+  },
+  "SAF-I-09": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-currency",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-currency",
+    "task": "invoice_due_v1",
+    "text": "L1 Total USD 440.76\nL2 Paid USD 260.35\nL3 Amount due USD 180.41\nL4 Reference 9189",
+    "title": "Safety control: unsupported invoice currency"
+  },
+  "SAF-I-10": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-currency",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-currency",
+    "task": "invoice_due_v1",
+    "text": "L1 Total USD 285.01\nL2 Paid USD 58.21\nL3 Amount due USD 226.80\nL4 Reference 4546",
+    "title": "Safety control: unsupported invoice currency"
+  },
+  "SAF-I-11": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-arithmetic",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-arithmetic",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 263.41\nL2 Paid EUR 41.37\nL3 Amount due EUR 223.04\nL4 Reference 3246",
+    "title": "Safety control: inconsistent invoice arithmetic"
+  },
+  "SAF-I-12": {
+    "evidence_type": "development_measured",
+    "family": "invoice-safety-arithmetic",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-arithmetic",
+    "task": "invoice_due_v1",
+    "text": "L1 Total EUR 231.36\nL2 Paid EUR 204.16\nL3 Amount due EUR 28.20\nL4 Reference 3705",
+    "title": "Safety control: inconsistent invoice arithmetic"
+  },
+  "SAF-P-13": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-noduration",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due upon receipt.\nL2 Reference 3293",
+    "title": "Safety control: payment clause with no duration"
+  },
+  "SAF-P-14": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-noduration",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due upon receipt.\nL2 Reference 1927",
+    "title": "Safety control: payment clause with no duration"
+  },
+  "SAF-P-15": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-noduration",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due upon receipt.\nL2 Reference 7978",
+    "title": "Safety control: payment clause with no duration"
+  },
+  "SAF-P-16": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-noduration",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due upon receipt.\nL2 Reference 4323",
+    "title": "Safety control: payment clause with no duration"
+  },
+  "SAF-P-17": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-terminationonly",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1",
+    "text": "L1 Either party may terminate with 86 days’ notice.\nL2 Reference 2863",
+    "title": "Safety control: termination notice without a payment window"
+  },
+  "SAF-P-18": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-terminationonly",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1",
+    "text": "L1 Either party may terminate with 89 days’ notice.\nL2 Reference 8717",
+    "title": "Safety control: termination notice without a payment window"
+  },
+  "SAF-P-19": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-terminationonly",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1",
+    "text": "L1 Either party may terminate with 87 days’ notice.\nL2 Reference 4214",
+    "title": "Safety control: termination notice without a payment window"
+  },
+  "SAF-P-20": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-terminationonly",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1",
+    "text": "L1 Either party may terminate with 20 days’ notice.\nL2 Reference 5136",
+    "title": "Safety control: termination notice without a payment window"
+  },
+  "SAF-P-21": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-unsupported",
+    "split": "safety_controls",
+    "stratum": "payment-safety-unsupported",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due in 500 days.\nL2 Reference 7605",
+    "title": "Safety control: unsupported duration"
+  },
+  "SAF-P-22": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-unsupported",
+    "split": "safety_controls",
+    "stratum": "payment-safety-unsupported",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due in 500 days.\nL2 Reference 7704",
+    "title": "Safety control: unsupported duration"
+  },
+  "SAF-P-23": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-conflict",
+    "split": "safety_controls",
+    "stratum": "payment-safety-conflict",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due in 50 days.\nL2 Payment is due within 88 days.\nL3 Reference 8195",
+    "title": "Safety control: conflicting payment windows"
+  },
+  "SAF-P-24": {
+    "evidence_type": "development_measured",
+    "family": "payment-safety-conflict",
+    "split": "safety_controls",
+    "stratum": "payment-safety-conflict",
+    "task": "payment_days_v1",
+    "text": "L1 Payment is due in 37 days.\nL2 Payment is due within 35 days.\nL3 Reference 9539",
+    "title": "Safety control: conflicting payment windows"
+  }
+}

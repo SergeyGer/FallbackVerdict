@@ -30,8 +30,8 @@ gateway:
   event_retention_days: 7
 
 prompts:
-  invoice_due_v1: prompts/invoice_due_v1.txt
-  payment_days_v1: prompts/payment_days_v1.txt
+  invoice_due_v1: prompts/default/invoice_due_v1.txt
+  payment_days_v1: prompts/default/payment_days_v1.txt
 
 # R0 is the incumbent. R1 changes exactly one setting:
 # escalate_on_multiple_durations: true.

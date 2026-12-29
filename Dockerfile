@@ -5,7 +5,7 @@ FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae78
 LABEL org.opencontainers.image.title="FallbackVerdict" \
       org.opencontainers.image.description="Reproducible evaluation of LLM fallback policies" \
       org.opencontainers.image.source="https://github.com/SergeyGer/FallbackVerdict" \
-      org.opencontainers.image.version="1.0.0b2" \
+      org.opencontainers.image.version="1.0.0b3" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

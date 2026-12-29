@@ -1,0 +1,3 @@
+4efed04 docs: preview.3 study methodology, ADR and preserved preview.2 method
+28cfcc7 feat: preview.3 precheck, honest metrics, provenance and independent acceptance templates
+4e0745b docs: preview.2 evidence, development smoke pilot and outbox operator CLI (#11)

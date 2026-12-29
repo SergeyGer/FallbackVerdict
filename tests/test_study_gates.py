@@ -11,7 +11,7 @@ from fallback_verdict_eval.evidence import REQUIRED_PAYLOAD_FILES, load_bundle, 
 from fallback_verdict_eval.replay import compare_bundle
 from fallback_verdict_eval.study import StudyError, analyse_study, live_gate_checks
 
-from tests.study_support import build_pass_control
+from tests.study_support import SPECIAL_CASE, build_pass_control
 
 
 @pytest.fixture()
@@ -38,13 +38,13 @@ def test_synthetic_acceptance_control_passes_all_gates(pass_control) -> None:
     assert report["incomplete_reasons"] == []
     assert report["R0"]["useful"] == 119
     assert report["R1"]["useful"] == 120
-    assert report["gains"] == ["PAY-ACC-TERMINATION-01"]
+    assert report["gains"] == [SPECIAL_CASE]
     assert report["losses"] == []
     assert report["study"]["live_complete"] is True
     assert report["study"]["base"]["useful"] == 119
     assert report["study"]["candidate"]["useful"] == 120
-    assert report["study"]["base"]["cpu_ms_total"] == 120024
-    assert report["study"]["candidate"]["cpu_ms_total"] == 132024
+    assert report["study"]["base"]["cpu_ms_total"] == 120000
+    assert report["study"]["candidate"]["cpu_ms_total"] == 132000
     assert report["study"]["base"]["latency_ms"]["p95"] == 2000
     assert report["study"]["candidate"]["latency_ms"]["p95"] == 2100
     # Expected report, checksums and the CLI verdict are all reproducible.

@@ -27,11 +27,16 @@ def test_reference_policies_differ_only_in_the_soft_trigger(registry: PolicyRegi
     assert set(r0["tasks"]) == set(TASKS)
 
 
-def test_ollama_profile_keeps_the_same_policies(registry: PolicyRegistry) -> None:
+def test_ollama_profile_keeps_the_same_policies_but_uses_study_prompts(registry: PolicyRegistry) -> None:
     ollama = PolicyRegistry(ROOT / "config" / "routes.ollama.yaml")
     for policy_id in ("R0", "R1"):
         assert registry.snapshot(policy_id).policy == ollama.snapshot(policy_id).policy
-    assert ollama.snapshot("R0").prompt_digests == registry.snapshot("R0").prompt_digests
+    # The default active prompts stay the protected preview.2 v1 set until the
+    # final acceptance promotes the v2 study profile.  The Ollama study profile
+    # uses the frozen v2 prompts.
+    assert ollama.snapshot("R0").prompt_digests != registry.snapshot("R0").prompt_digests
+    assert ollama.snapshot("R0").prompt_digests["invoice_due_v1"] == "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde"
+    assert registry.snapshot("R0").prompt_digests["invoice_due_v1"] != "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde"
 
 
 def test_bundle_policy_snapshots_match_the_reference_config(registry: PolicyRegistry, bundle) -> None:
@@ -106,7 +111,7 @@ def test_unknown_provider_is_rejected(tmp_path: Path) -> None:
 
 def test_missing_prompt_file_fails_startup(tmp_path: Path) -> None:
     path = _copy_config(tmp_path)
-    (path.parent / "prompts" / "payment_days_v1.txt").unlink()
+    (path.parent / "prompts" / "default" / "payment_days_v1.txt").unlink()
     with pytest.raises(ConfigError, match="Cannot read prompt"):
         PolicyRegistry(path)
 

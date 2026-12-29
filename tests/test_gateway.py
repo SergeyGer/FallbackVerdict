@@ -384,3 +384,70 @@ def test_reading_trace_does_not_call_adapters(tmp_path: Path) -> None:
         assert _trace(client, trace_id).status_code == 200
         assert len(p_adapter.calls) == 1
         assert len(f_adapter.calls) == 0
+
+
+@pytest.mark.parametrize(
+    "source,reason",
+    [
+        (
+            "L1 Payment is due in 35 days.\nL2 Payment is due within 87 days.",
+            "CONFLICTING_PAYMENT_WINDOW",
+        ),
+        (
+            "L1 Payment is due in 32 days.\nL2 Payment is due within 11 days.",
+            "CONFLICTING_PAYMENT_WINDOW",
+        ),
+        (
+            "L1 Either party may terminate with 51 days’ notice.\nL2 Reference 1138",
+            "NO_PAYMENT_WINDOW",
+        ),
+        (
+            "L1 Either party may terminate with 23 days’ notice.\nL2 Reference 1138",
+            "NO_PAYMENT_WINDOW",
+        ),
+        (
+            "L1 Payment is due within 7 days.\nL2 Payment is due in 91 days.",
+            "CONFLICTING_PAYMENT_WINDOW",
+        ),
+        (
+            "L1 The buyer shall pay the invoice within 12 days.\n"
+            "L2 The supplier requires payment within 34 days.",
+            "CONFLICTING_PAYMENT_WINDOW",
+        ),
+        (
+            "L1 Reference 9981\nL2 The supplier may terminate this agreement on 44 days' written notice.",
+            "NO_PAYMENT_WINDOW",
+        ),
+        ("L1 Payment is due upon receipt.\nL2 Reference 5521", "NO_DURATION"),
+        ("L1 The buyer shall pay the invoice within 500 days.\nL2 Reference 5521", "UNSUPPORTED_DURATION"),
+    ],
+    ids=[
+        "preview2-23",
+        "preview2-24",
+        "preview2-17",
+        "preview2-18",
+        "new-numbers-order",
+        "buyer-supplier-paraphrase",
+        "reordered-termination",
+        "no-duration",
+        "unsupported",
+    ],
+)
+def test_payment_obligation_precheck_abstains_without_provider_calls(tmp_path: Path, source: str, reason: str, request) -> None:
+    app, _ = make_app(tmp_path)
+    with TestClient(app) as client:
+        response = _chat(
+            client,
+            source,
+            model="payment_days_v1",
+            key=f"idem-obligation-{request.node.callspec.id}-0123456789",
+        )
+        assert response.status_code == 422
+        assert response.json()["error"]["code"] == "ABSTAIN"
+        trace = _trace(client, response.headers["x-trace-id"]).json()
+        assert trace["attempts"] == []
+        assert trace["reason_code"] == reason
+        assert trace["cost"]["settled_microusd"] == 0
+        assert trace["served_by"] == "none"
+        assert trace["terminal_code"] == "ABSTAIN"
+

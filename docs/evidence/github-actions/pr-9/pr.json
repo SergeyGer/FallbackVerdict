@@ -1,0 +1,19 @@
+{
+  "base_ref": "main",
+  "base_sha": "24e717481949b8dfdefe047f85a1d6b93933a0d4",
+  "body": "This is an evidence-only demonstration PR; **do not merge**. It stays open with both commits and their check runs.\n\n## One PR: R1 blocks, R0 reruns green\n\n1. **Commit 1** `5a70141` changes only `config/routes.yaml` from active R0 to active R1 ([commit](https://github.com/SergeyGer/FallbackVerdict/commit/5a70141)).\n   - Protected-base **Compare** failed: verdict **BLOCK**, reasons `CRITICAL_WRONG/C014` and `COST_INCREASE_OVER_10_PERCENT`, `PROMOTION_EVIDENCE_REQUIRED`; report artifact from [Trusted gate run 52529630312](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52529630312).\n   - **All other required checks passed**: Validate, Refresh, Frontend, CodeQL, Sensitive, Windows (3.11), Windows (3.12); [CI run 52529635001](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52529635001).\n   - The earlier test-pin attempt failed Validate on `test_same_id_content_change_cannot_reuse_stale_evidence`; that test assumed R0 was active. PR #10 pins it to R0, after which only Compare fails. This is the P1-04 observation fixed.\n2. **Commit 2** `f281d86` reverts active policy to R0 ([commit](https://github.com/SergeyGer/FallbackVerdict/commit/f281d86)).\n   - All eight required checks pass, including [Compare](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530095511), [CI](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530099004), and [CodeQL](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530099031).\n\nThe PR head is the green R0 state and the net diff is empty. R1 was never promoted. The protected-base Compare, not Validate, is the gate that blocked the policy change. No stable v1.0.0 release is created.\n",
+  "closed_at": null,
+  "created_at": "2026-12-29T13:17:30Z",
+  "head_ref": "demo/promotion-block-then-green",
+  "head_sha": "f281d8659acbebd654dcb4d2eb4b57953d1eb4d6",
+  "html_url": "https://github.com/SergeyGer/FallbackVerdict/pull/9",
+  "merge_commit_sha": "9429dd43454f742da9c0e0b0af39d2c5f36dc7ed",
+  "merged": false,
+  "merged_at": null,
+  "merged_by": null,
+  "number": 9,
+  "state": "open",
+  "title": "demo: R1 promotion is blocked by the protected-base gate, then green after revert",
+  "updated_at": "2026-12-29T13:26:50Z",
+  "user": "SergeyGer"
+}

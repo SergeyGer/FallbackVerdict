@@ -88,13 +88,13 @@ policies:
 providers:
   local_p:
     type: ollama
-    model: ${FV_PRIMARY_MODEL:-qwen2.5:3b-instruct}
-    model_revision: ${FV_PRIMARY_MODEL_REVISION:-qwen2.5:3b-instruct}
+    model: ${FV_PRIMARY_MODEL:-qwen2.5:1.5b-instruct}
+    model_revision: ${FV_PRIMARY_MODEL_REVISION:-qwen2.5:1.5b-instruct}
     destination: local
     tasks: [invoice_due_v1, payment_days_v1]
     base_url: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434}
     max_input_tokens: 8192
-    max_output_tokens: 512
+    max_output_tokens: 128
     max_concurrency: 1
     pricing:
       unit: microusd
@@ -105,13 +105,13 @@ providers:
 
   local_f:
     type: ollama
-    model: ${FV_FALLBACK_MODEL:-llama3.2:3b-instruct}
-    model_revision: ${FV_FALLBACK_MODEL_REVISION:-llama3.2:3b-instruct}
+    model: ${FV_FALLBACK_MODEL:-qwen2.5:3b-instruct-q4_K_M}
+    model_revision: ${FV_FALLBACK_MODEL_REVISION:-qwen2.5:3b-instruct-q4_K_M}
     destination: local
     tasks: [invoice_due_v1, payment_days_v1]
     base_url: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434}
     max_input_tokens: 8192
-    max_output_tokens: 512
+    max_output_tokens: 128
     max_concurrency: 1
     pricing:
       unit: microusd

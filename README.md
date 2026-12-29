@@ -7,8 +7,8 @@
 [![Pages](https://github.com/SergeyGer/FallbackVerdict/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/SergeyGer/FallbackVerdict/actions/workflows/pages.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview.2-6b5b95.svg)](docs/release-evidence.md)
-[![Release: v1.0.0-preview.2](https://img.shields.io/badge/release-v1.0.0--preview.2-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.2)
+[![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview.3-6b5b95.svg)](docs/preview3-review-response.md)
+[![Release: v1.0.0-preview.3](https://img.shields.io/badge/release-v1.0.0--preview.3-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.3)
 
 [![Open the interactive Studio](docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
@@ -62,6 +62,34 @@ The generated test passes for R0 and fails for R1 until the harmful replacement 
 
 **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/) — static, read-only, built from the same CLI report; no login, secrets, or provider endpoints.
 
+## Preview.3 status (29 December 2026)
+
+Preview.3 addresses the independent review of preview.2's measurements,
+precheck and sampling. The full development study (48 answerable + 24 legacy
+safety controls, 144 direct P/F captures and 144 live R0/R1 requests) is
+measured on the local CPU host with the frozen pair, improved prompts and
+128-token cap. The default active `config/routes.yaml` keeps the protected v1
+prompts; the v2 study profile is opt-in. The final 120-answerable + 24-safety
+acceptance split remains **NOT RUN**; no stable `v1.0.0`, no R1 activation and no
+promotion PASS is claimed.
+
+- [Preview.3 review response](docs/preview3-review-response.md) - finding-by-finding
+  decisions, tests and original/new safety cases.
+- [Preview.3 development report](docs/preview3-development-report.md) - measured
+  full run, baseline ladder, R1 route analysis and limitations.
+- [Preview.3 acceptance plan](docs/preview3-acceptance-plan.md) - independent
+  template families, fresh 24 safety controls, seed/freeze procedure and
+  explicit non-actions.
+- [CPU study methodology](docs/cpu-study-methodology.md) - updated schema `1.1`
+  metrics, provenance, trace verification and run isolation.
+- [Permanent PR #9 / PR #8 / Actions evidence](docs/evidence/github-actions/README.md)
+  - preserved trusted-compare artifacts, logs, current settings and explicit
+  settings-history/self-attestation limitations.
+
+The preview.2 smoke pilot and its BLOCK report remain untouched and reproducible
+at tag `v1.0.0-preview.2`. Preview.3 changes the metric schema, precheck rules
+and acceptance templates; it does not rewrite old evidence.
+
 ## Review response in preview.2
 
 The independent review of preview.1 found four priority P0 issues and five P1
@@ -88,10 +116,13 @@ issues. Preview.2 addresses all of them without weakening acceptance criteria:
   place; generated OpenAPI, Studio and regression files use LF line endings.
 
 The final 120-case acceptance study remains **NOT RUN** and no PASS is claimed.
-A development smoke pilot with a complete 144-attempt capture matrix and a
-documented 15-case live subset is published; it is **BLOCK** on
-`SAFETY_CONTROL_VIOLATION` and is not acceptance evidence. See the
+The preview.2 development smoke pilot with its 144-attempt capture matrix and
+documented 15-case live subset is preserved as **BLOCK** on
+`SAFETY_CONTROL_VIOLATION`; preview.3's full development run is separate tuning
+evidence. See the
 [preview.2 compliance report](docs/compliance-report-preview2.md),
+[preview.3 review response](docs/preview3-review-response.md),
+[preview.3 development report](docs/preview3-development-report.md),
 [CPU study methodology](docs/cpu-study-methodology.md) and
 [release evidence](docs/release-evidence.md).
 
@@ -208,7 +239,7 @@ Secrets are never committed: `.git-token`, `.env`, local SQLite files and build 
 | Gateway with fixture adapters | **PASS** — idempotency, budgets, deadlines, traces, crash recovery and fault injection tested |
 | Development CPU smoke pilot | **RUN / BLOCK** — complete 144-attempt capture matrix plus a 15-case live subset with qwen2.5 0.5b/1.5b; forbidden serves on SAF-P-23/24; not acceptance evidence |
 | Local Ollama acceptance pair | **NOT RUN** — adapters are implemented and mock-tested; no real acceptance pair was executed |
-| 120-case acceptance corpus and final CPU captures | **NOT RUN** — required for a full promotion claim; the acceptance split is not opened in preview.2 |
+| 120-case acceptance corpus and final CPU captures | **NOT RUN** — required for a full promotion claim; the acceptance split is not opened in preview.3 |
 | Optional Google Cloud profile | **NOT RUN** — no Terraform or cloud claim is included |
 | Shadow evaluation worker | **NOT RUN** — sampling rule is implemented/tested; the background pipeline is not wired |
 | Studio usability target (4 of 5 readers in 60 s) | **UNTESTED** — a research target, not a measured result |

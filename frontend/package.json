@@ -1,6 +1,6 @@
 {
   "name": "fallback-verdict-frontend",
-  "version": "1.0.0-preview.2",
+  "version": "1.0.0-preview.3",
   "private": true,
   "type": "module",
   "description": "Static evidence review for the FallbackVerdict fallback-policy studio.",

@@ -93,7 +93,7 @@ def test_modified_rule_with_same_policy_id_is_blocked(tmp_path: Path) -> None:
 
 def test_stale_prompt_is_blocked(tmp_path: Path) -> None:
     candidate = _config_variant(tmp_path / "candidate", _set_active("R0"))
-    prompt = candidate / "config" / "prompts" / "invoice_due_v1.txt"
+    prompt = candidate / "config" / "prompts" / "default" / "invoice_due_v1.txt"
     prompt.write_text(prompt.read_text(encoding="utf-8") + "\nExtra instruction.\n", encoding="utf-8")
     result = evaluate_promotion(_pinned_base(tmp_path), candidate, base_ref="base", candidate_ref="head")
     promotion = result["promotion"]

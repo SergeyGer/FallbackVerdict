@@ -1,0 +1,24 @@
+{
+  "code_commit": "2a51268730f0121980c97261805099ae50d4db52",
+  "code_dirty": false,
+  "conditions_digest": "49ef97cf85db72486e65cb2cfec27b209a03589ecec65733475dc6d9d2805245",
+  "config_profile": "config/routes.baselines.yaml",
+  "config_sha256": "5cfc75b8c1284e549264fd24f04c41d031141a73622a5a6cee95b384c0097bd3",
+  "corpus_sha256": "0bbd103ba24d242628639cad04b252ed5513538ee4852098b925081c42353b94",
+  "model_revisions": {
+    "F": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "P": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "policy_digests": {
+    "F_ONLY": "74d90f682002673f65e3c7697c4c49c4fcda269c5f020fe3fa527978d7a779e3",
+    "P_ONLY": "5768cb3fa1418a32673402fea57dc9c120c94d31614d6e5f2af0141085e1ab6a",
+    "R0": "264a7af8f7a65c5b407b6f693077c4db85baf6585bc6fd245f75ce0690bff096",
+    "R1": "1f4eda8240c728f8fe977a61aaf4d5c100bb168cf775ec2b265a07352472bfbc",
+    "TRANSPORT_ONLY": "11a8a58e41bbea84b9449b31212b3cbd2568aadec296ebc41daeff49896a6593",
+    "TRANSPORT_SCHEMA": "66d29d776536841db3e8daf1615581ce6a56506615a508d78b73f0224f575eb4"
+  },
+  "run_id": "preview3-baselines-20261229",
+  "source_bundle": "/root/projects/FallbackVerdict/examples/study/development-preview3",
+  "source_study_sha256": "955320021ce91a1b34369b1321ff5aab29831f403cb4b3ed1ac9d67adf048a01",
+  "started_at": "2026-12-29T17:09:34.037601Z"
+}

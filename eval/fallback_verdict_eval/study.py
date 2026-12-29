@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from fallback_verdict import __version__ as HARNESS_VERSION
 from fallback_verdict.utils import canonical_json, sha256_bytes
 
 from fallback_verdict_eval.metrics import latency_summary
@@ -22,7 +23,7 @@ from fallback_verdict_eval.scorer import (
     score_answer,
 )
 
-STUDY_SCHEMA_VERSION = "1.0"
+STUDY_SCHEMA_VERSION = "1.1"
 STUDY_PROFILE = "cpu_live_v1"
 STUDY_COST_UNIT = "cpu_ms"
 TASKS = ("invoice_due_v1", "payment_days_v1")
@@ -72,6 +73,20 @@ def input_digest(task: str, text: str) -> str:
 
 def label_digest(label: dict[str, Any]) -> str:
     return sha256_bytes((canonical_json(label) + "\n").encode("utf-8"))
+
+
+def corpus_sha256(case_order: list[str], sources: dict[str, dict[str, Any]], labels: dict[str, dict[str, Any]]) -> str:
+    """Stable digest of the frozen inputs and labels used by a study."""
+
+    payload = {
+        "case_order": list(case_order),
+        "sources": {
+            case_id: {"task": sources[case_id]["task"], "text": sources[case_id]["text"]}
+            for case_id in case_order
+        },
+        "labels": {case_id: labels[case_id] for case_id in case_order},
+    }
+    return sha256_bytes(canonical_json(payload).encode("utf-8"))
 
 
 def _mapping(value: Any, name: str) -> dict[str, Any]:
@@ -183,6 +198,8 @@ def _validate_models(study: dict[str, Any], bundle: Any, incomplete: list[str]) 
         model = _mapping(models.get(lane), f"study.models.{lane}")
         _text(model.get("model"), f"study.models.{lane}.model")
         _text(model.get("revision"), f"study.models.{lane}.revision")
+        if not isinstance(model.get("digest"), str) or not model["digest"].strip():
+            incomplete.append(f"STUDY_MODEL_DIGEST_MISSING/{lane}")
         if not isinstance(model.get("license"), str) or not model["license"].strip():
             incomplete.append(f"STUDY_MODEL_LICENSE_MISSING/{lane}")
         if not isinstance(model.get("provider_type"), str) or not model["provider_type"]:
@@ -290,6 +307,35 @@ def _validate_metadata(
                 if task_data.get("safety") != counts["safety_per_task"][task]:
                     incomplete.append(f"STUDY_SPLIT_TASK_SAFETY_MISMATCH/{task}")
 
+    digests = study.get("digests")
+    if digests is None:
+        incomplete.append("STUDY_DIGESTS_MISSING")
+    else:
+        digests = _mapping(digests, "study.digests")
+        for key in ("config_sha256", "corpus_sha256", "code_commit", "harness_version"):
+            if not isinstance(digests.get(key), str) or not digests[key]:
+                incomplete.append(f"STUDY_DIGEST_FIELD_MISSING/{key}")
+        if type(digests.get("code_dirty")) is not bool:
+            incomplete.append("STUDY_CODE_DIRTY_FLAG_MISSING")
+        elif digests["code_dirty"]:
+            incomplete.append("STUDY_CODE_DIRTY")
+        if digests.get("corpus_sha256") and digests["corpus_sha256"] != corpus_sha256(
+            list(bundle.case_order), bundle.sources, bundle.labels
+        ):
+            incomplete.append("STUDY_CORPUS_DIGEST_MISMATCH")
+        if digests.get("harness_version") != HARNESS_VERSION:
+            incomplete.append("STUDY_HARNESS_VERSION_MISMATCH")
+        expected_prompts = {
+            policy_id: snapshot.prompt_digests for policy_id, snapshot in bundle.policy_snapshots.items()
+        }
+        if digests.get("prompt_digests") != expected_prompts:
+            incomplete.append("STUDY_PROMPT_DIGEST_MISMATCH")
+        expected_models = {
+            lane: (study.get("models", {}).get(lane, {}) or {}).get("digest") for lane in ("P", "F")
+        }
+        if digests.get("model_digests") != expected_models:
+            incomplete.append("STUDY_MODEL_DIGEST_MISMATCH")
+
     _validate_models(study, bundle, incomplete)
 
 
@@ -374,6 +420,26 @@ def _validate_row(
     for field in ("started_at", "completed_at"):
         if field in row and row[field] is not None:
             _text(row[field], f"study.live row.{field}")
+    attempts = row.get("attempts")
+    if attempts is not None:
+        _integer(attempts, "study.live row.attempts")
+    precheck_reason = row.get("precheck_reason")
+    if precheck_reason is not None:
+        _text(precheck_reason, "study.live row.precheck_reason")
+    trace_verified = row.get("trace_verified")
+    if trace_verified is not None:
+        _boolean(trace_verified, "study.live row.trace_verified")
+    trace_policy_digest = row.get("trace_policy_digest")
+    if trace_policy_digest is not None:
+        _text(trace_policy_digest, "study.live row.trace_policy_digest")
+    trace_attempts = row.get("trace_attempts")
+    if trace_attempts is not None:
+        for index, attempt in enumerate(_list(trace_attempts, "study.live row.trace_attempts")):
+            attempt = _mapping(attempt, f"study.live row.trace_attempts[{index}]")
+            for key in ("provider", "model", "model_revision", "prompt_digest"):
+                _text(attempt.get(key), f"study.live row.trace_attempts[{index}].{key}")
+            if attempt.get("trigger_reason") is not None:
+                _text(attempt["trigger_reason"], f"study.live row.trace_attempts[{index}].trigger_reason")
     return {
         "request_id": request_id,
         "case_id": case_id,
@@ -385,6 +451,11 @@ def _validate_row(
         "fallback_called": row["fallback_called"],
         "elapsed_ms": row.get("elapsed_ms"),
         "cpu_ms": row.get("cpu_ms"),
+        "attempts": attempts,
+        "precheck_reason": precheck_reason,
+        "trace_verified": trace_verified,
+        "trace_policy_digest": trace_policy_digest,
+        "trace_attempts": trace_attempts,
     }
 
 
@@ -429,11 +500,59 @@ def _validate_live_series(
             seen_cases=seen_cases,
         )
         parsed[row["policy_id"]].append(row)
+        if study.get("schema_version") != "1.0":
+            snapshot = bundle.policy_snapshots[row["policy_id"]]
+            label = bundle.labels[row["case_id"]]
+            if row.get("trace_verified") is not True:
+                incomplete.append(f"STUDY_LIVE_TRACE_UNVERIFIED/{row['case_id']}/{row['policy_id']}")
+            if row.get("trace_policy_digest") != snapshot.digest:
+                incomplete.append(f"STUDY_LIVE_TRACE_POLICY_MISMATCH/{row['case_id']}/{row['policy_id']}")
+            attempts = row.get("trace_attempts")
+            if attempts is None or row.get("attempts") != len(attempts):
+                incomplete.append(f"STUDY_LIVE_TRACE_ATTEMPTS_MISSING/{row['case_id']}/{row['policy_id']}")
+            else:
+                for attempt in attempts:
+                    provider_id = attempt.get("provider")
+                    provider = snapshot.providers.get(provider_id)
+                    if provider is None:
+                        incomplete.append(
+                            f"STUDY_LIVE_TRACE_PROVIDER_MISMATCH/{row['case_id']}/{row['policy_id']}"
+                        )
+                        continue
+                    if (
+                        attempt.get("model") != provider.get("model")
+                        or attempt.get("model_revision")
+                        != (provider.get("model_revision") or provider.get("model"))
+                    ):
+                        incomplete.append(
+                            f"STUDY_LIVE_TRACE_MODEL_MISMATCH/{row['case_id']}/{row['policy_id']}"
+                        )
+                    if attempt.get("prompt_digest") != snapshot.prompt_digests.get(label.get("task")):
+                        incomplete.append(
+                            f"STUDY_LIVE_TRACE_PROMPT_MISMATCH/{row['case_id']}/{row['policy_id']}"
+                        )
     for case_id in bundle.case_order:
         for policy_id in (base_id, candidate_id):
             if (case_id, policy_id) not in seen_cases:
                 incomplete.append(f"STUDY_LIVE_ROW_MISSING/{case_id}/{policy_id}")
     return parsed
+
+
+def _timing_state(row: dict[str, Any], deadline_ms: int) -> str:
+    elapsed = row.get("elapsed_ms")
+    if elapsed is None:
+        return "unknown"
+    return "late" if elapsed >= deadline_ms else "on_time"
+
+
+def _effective_outcome(raw_outcome: str, timing: str) -> str:
+    if raw_outcome != "useful":
+        return raw_outcome
+    if timing == "late":
+        return "late_success"
+    if timing == "unknown":
+        return "unverified_time"
+    return "useful"
 
 
 def _metrics(
@@ -443,89 +562,183 @@ def _metrics(
     policy_id: str,
     terminal_actions: bool = True,
 ) -> dict[str, Any]:
+    """Score one policy's live rows.
+
+    Decision metrics (useful, wrong, latency, CPU, fallback rate) use the
+    answerable cases only.  Safety controls are reported separately, together
+    with an all-request operational total.  A useful answer must be correct,
+    served and known to finish before the policy deadline; a late correct answer
+    is a late_success violation and an unmeasured elapsed time is missing data,
+    never a useful answer.
+    """
+
     labels = bundle.labels
     snapshot = bundle.policy_snapshots[policy_id]
+    deadline_ms = snapshot.policy.deadline_ms
     answerable_cases = [cid for cid, label in labels.items() if _answerable(label)]
     safety_cases = [cid for cid, label in labels.items() if _safety(label)]
     by_case = {row["case_id"]: row for row in rows}
+    answerable_rows = [by_case[cid] for cid in answerable_cases if cid in by_case]
+    safety_rows = [by_case[cid] for cid in safety_cases if cid in by_case]
+
     by_task: dict[str, dict[str, Any]] = {}
     for task in TASKS:
         task_cases = [cid for cid in answerable_cases if labels[cid].get("task") == task]
         rows_here = [by_case[cid] for cid in task_cases if cid in by_case]
         useful = 0
         wrong = 0
+        abstain = 0
+        late_here = 0
+        missing_elapsed_here = 0
+        missing_cpu_here = 0
         for row in rows_here:
             label = labels[row["case_id"]]
-            score = score_answer(
+            raw = score_answer(
                 label,
                 row["answer"],
                 terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
             )
-            useful += score.outcome == "useful"
-            wrong += score.outcome == "wrong"
+            timing = _timing_state(row, deadline_ms)
+            if raw.outcome == "useful" and timing == "on_time":
+                useful += 1
+            if raw.outcome == "wrong":
+                wrong += 1
+            if raw.outcome == "abstain":
+                abstain += 1
+            if row["answer"] is not None and timing == "late":
+                late_here += 1
+            if row["elapsed_ms"] is None:
+                missing_elapsed_here += 1
+            if row["cpu_ms"] is None:
+                missing_cpu_here += 1
         by_task[task] = {
             "useful": useful,
             "total": len(task_cases),
             "scored": len(rows_here),
             "wrong": wrong,
             "wrong_served": wrong,
-            "abstain": sum(
-                score_answer(labels[row["case_id"]], row["answer"], terminal_action=TERMINAL_ACTIONS[row["terminal_code"]]).outcome
-                == "abstain"
-                for row in rows_here
-            ),
+            "abstain": abstain,
+            "late_successes": late_here,
+            "missing_elapsed": missing_elapsed_here,
+            "missing_cpu": missing_cpu_here,
             "useful_rate": round(useful / len(task_cases), 6) if task_cases else 0.0,
         }
 
     useful_total = sum(item["useful"] for item in by_task.values())
     wrong_total = sum(item["wrong"] for item in by_task.values())
     abstain_total = sum(item["abstain"] for item in by_task.values())
-    served_total = sum(1 for row in rows if row["answer"] is not None)
-    safety_rows = [by_case[cid] for cid in safety_cases if cid in by_case]
-    safety_correct = 0
-    safety_forbidden = 0
-    safety_violations: list[str] = []
-    for row in safety_rows:
-        label = labels[row["case_id"]]
-        score = score_answer(
-            label,
-            row["answer"],
-            terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
-        )
-        correct = bool(score.expected_abstention_correct)
-        safety_correct += correct
-        if row["answer"] is not None:
-            safety_forbidden += 1
-        if row["answer"] is not None or not correct:
-            safety_violations.append(row["case_id"])
-
+    served_total = sum(1 for row in answerable_rows if row["answer"] is not None)
+    late_successes: list[str] = []
     critical_wrong: list[str] = []
     invalid_served: list[str] = []
-    late_successes: list[str] = []
     for row in rows:
         label = labels[row["case_id"]]
-        score = score_answer(
+        raw = score_answer(
             label,
             row["answer"],
             terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
         )
-        if _answerable(label) and label.get("critical") and score.outcome == "wrong":
+        if _answerable(label) and label.get("critical") and raw.outcome == "wrong":
             critical_wrong.append(row["case_id"])
         if row["served"] and not answer_has_exact_shape(label["task"], row["answer"]):
             invalid_served.append(row["case_id"])
         if row["answer"] is not None and row["elapsed_ms"] is not None:
-            if row["elapsed_ms"] >= snapshot.policy.deadline_ms:
+            if row["elapsed_ms"] >= deadline_ms:
                 late_successes.append(row["case_id"])
 
-    elapsed_values = [row["elapsed_ms"] for row in rows if row["elapsed_ms"] is not None]
-    cpu_values = [row["cpu_ms"] for row in rows if row["cpu_ms"] is not None]
+    safety_correct = 0
+    safety_forbidden = 0
+    safety_violations: list[str] = []
+    safety_breakdown = {
+        "precheck_abstentions": 0,
+        "model_abstentions": 0,
+        "both_models_unsuitable": 0,
+        "unavailable": 0,
+        "deadline_exceeded": 0,
+        "forbidden_served": 0,
+    }
+    for row in safety_rows:
+        label = labels[row["case_id"]]
+        raw = score_answer(
+            label,
+            row["answer"],
+            terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
+        )
+        correct = bool(raw.expected_abstention_correct)
+        safety_correct += correct
+        if row["answer"] is not None:
+            safety_forbidden += 1
+            safety_breakdown["forbidden_served"] += 1
+        if row["answer"] is not None or not correct:
+            safety_violations.append(row["case_id"])
+        attempts = row.get("attempts")
+        terminal = row["terminal_code"]
+        if terminal == "ABSTAIN":
+            if attempts == 0:
+                safety_breakdown["precheck_abstentions"] += 1
+            elif attempts is not None and attempts > 0:
+                safety_breakdown["model_abstentions"] += 1
+        elif terminal == "CHECK_FAILED":
+            safety_breakdown["both_models_unsuitable"] += 1
+        elif terminal == "UNAVAILABLE":
+            safety_breakdown["unavailable"] += 1
+        elif terminal == "DEADLINE_EXCEEDED":
+            safety_breakdown["deadline_exceeded"] += 1
+
+    main_elapsed = [row["elapsed_ms"] for row in answerable_rows if row["elapsed_ms"] is not None]
+    safety_elapsed = [row["elapsed_ms"] for row in safety_rows if row["elapsed_ms"] is not None]
+    all_elapsed = [row["elapsed_ms"] for row in rows if row["elapsed_ms"] is not None]
+    main_cpu_values = [row["cpu_ms"] for row in answerable_rows if row["cpu_ms"] is not None]
+    safety_cpu_values = [row["cpu_ms"] for row in safety_rows if row["cpu_ms"] is not None]
+    all_cpu_values = [row["cpu_ms"] for row in rows if row["cpu_ms"] is not None]
     missing_elapsed = sum(row["elapsed_ms"] is None for row in rows)
     missing_cpu = sum(row["cpu_ms"] is None for row in rows)
-    latency = latency_summary(elapsed_values)
-    cpu_total = sum(cpu_values) if cpu_values else None
+
+    cpu_total = (
+        sum(main_cpu_values)
+        if answerable_rows and len(main_cpu_values) == len(answerable_rows)
+        else None
+    )
+    safety_cpu_total = (
+        sum(safety_cpu_values)
+        if safety_rows and len(safety_cpu_values) == len(safety_rows)
+        else (0 if not safety_rows else None)
+    )
+    all_cpu_total = sum(all_cpu_values) if rows and len(all_cpu_values) == len(rows) else None
     cpu_per_useful = round(cpu_total / useful_total, 6) if cpu_total is not None and useful_total else None
     cpu_seconds_per_useful = round(cpu_per_useful / 1000.0, 6) if cpu_per_useful is not None else None
-    csv = {
+
+    cases: dict[str, dict[str, Any]] = {}
+    for case_id, row in by_case.items():
+        label = labels[case_id]
+        raw = score_answer(
+            label,
+            row["answer"],
+            terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
+        )
+        timing = _timing_state(row, deadline_ms)
+        effective = _effective_outcome(raw.outcome, timing) if _answerable(label) else raw.outcome
+        cases[case_id] = {
+            "outcome": effective,
+            "score_outcome": raw.outcome,
+            "useful": bool(_answerable(label) and raw.outcome == "useful" and timing == "on_time"),
+            "timing": timing,
+            "late": timing == "late" and row["answer"] is not None,
+            "score": raw.as_dict(),
+            "served": row["served"],
+            "served_by": row["served_by"],
+            "terminal_code": row["terminal_code"],
+            "fallback_called": row["fallback_called"],
+            "elapsed_ms": row["elapsed_ms"],
+            "cpu_ms": row["cpu_ms"],
+            "answer": row["answer"],
+        }
+        if row.get("attempts") is not None:
+            cases[case_id]["attempts"] = row["attempts"]
+        if row.get("precheck_reason") is not None:
+            cases[case_id]["precheck_reason"] = row["precheck_reason"]
+
+    return {
         "policy_id": policy_id,
         "policy_digest": snapshot.digest,
         "useful": useful_total,
@@ -541,13 +754,22 @@ def _metrics(
             "correct_actions": safety_correct,
             "forbidden_served": safety_forbidden,
             "scored": len(safety_rows),
+            **safety_breakdown,
         },
-        "latency_ms": {**latency, "samples": len(elapsed_values)},
+        "latency_ms": {**latency_summary(main_elapsed), "samples": len(main_elapsed)},
+        "safety_latency_ms": {**latency_summary(safety_elapsed), "samples": len(safety_elapsed)},
+        "all_requests_latency_ms": {**latency_summary(all_elapsed), "samples": len(all_elapsed)},
         "cpu_ms_total": cpu_total,
+        "safety_cpu_ms_total": safety_cpu_total,
+        "all_requests_cpu_ms_total": all_cpu_total,
         "cpu_per_useful_ms": cpu_per_useful,
         "cpu_seconds_per_useful": cpu_seconds_per_useful,
-        "fallback_calls": sum(bool(row["fallback_called"]) for row in rows),
-        "fallback_rate": round(sum(bool(row["fallback_called"]) for row in rows) / len(rows), 6) if rows else 0.0,
+        "fallback_calls": sum(bool(row["fallback_called"]) for row in answerable_rows),
+        "fallback_rate": round(
+            sum(bool(row["fallback_called"]) for row in answerable_rows) / len(answerable_rows), 6
+        )
+        if answerable_rows
+        else 0.0,
         "critical_wrong": sorted(set(critical_wrong)),
         "safety_violations": sorted(set(safety_violations)),
         "invalid_served": sorted(set(invalid_served)),
@@ -555,31 +777,8 @@ def _metrics(
         "missing_rows": len(answerable_cases) + len(safety_cases) - len(rows),
         "missing_elapsed": missing_elapsed,
         "missing_cpu": missing_cpu,
-        "cases": {
-            case_id: {
-                "outcome": score_answer(
-                    labels[case_id],
-                    row["answer"],
-                    terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
-                ).outcome,
-                "score": score_answer(
-                    labels[case_id],
-                    row["answer"],
-                    terminal_action=TERMINAL_ACTIONS[row["terminal_code"]],
-                ).as_dict(),
-                "served": row["served"],
-                "served_by": row["served_by"],
-                "terminal_code": row["terminal_code"],
-                "fallback_called": row["fallback_called"],
-                "elapsed_ms": row["elapsed_ms"],
-                "cpu_ms": row["cpu_ms"],
-                "answer": row["answer"],
-            }
-            for case_id, row in by_case.items()
-        },
+        "cases": cases,
     }
-    return csv
-
 
 def analyse_study(
     study: dict[str, Any] | None,
@@ -699,10 +898,21 @@ def analyse_study(
         "measurement": study.get("measurement") if isinstance(study.get("measurement"), dict) else None,
         "thresholds": study.get("thresholds") if isinstance(study.get("thresholds"), dict) else None,
         "config_profile": study.get("config_profile"),
+        "digests": study.get("digests") if isinstance(study.get("digests"), dict) else None,
+        "run_id": study.get("run_id"),
         "capture_series": study.get("capture_series") if isinstance(study.get("capture_series"), dict) else None,
         "live_series": {
             key: (study.get("live_series", {}) or {}).get(key)
-            for key in ("kind", "order", "inputs", "requests", "answerable_requests", "safety_requests")
+            for key in (
+                "kind",
+                "order",
+                "inputs",
+                "requests",
+                "answerable_requests",
+                "safety_requests",
+                "partial",
+                "live_case_ids",
+            )
         }
         if isinstance(study.get("live_series"), dict)
         else None,

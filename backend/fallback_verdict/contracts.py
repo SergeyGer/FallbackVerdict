@@ -27,6 +27,20 @@ LINE_PATTERN = re.compile(r"^(L[1-9][0-9]*) (.+)$")
 URL_PATTERN = re.compile(r"(?i)(?:https?://|ftp://|file://|data:|www\.)")
 INVOICE_AMOUNT_PATTERN = re.compile(r"^(Total|Paid|Amount due) ([A-Z]{3}) ([0-9]+)\.([0-9]{2})$")
 DURATION_PATTERN = re.compile(r"(?<![\d.])(\d+)\s+days\b", re.IGNORECASE)
+# Obligation keywords are used only to classify durations already written in the
+# source.  They never encode a task answer, label, criticality or case identity.
+PAYMENT_KEYWORDS = re.compile(
+    r"\b(?:payments?|payable|pay|paid|invoices?|buyer|remit|remittance|amount\s+due|balance)\b",
+    re.IGNORECASE,
+)
+NOTICE_KEYWORDS = re.compile(
+    r"\b(?:terminate|terminated|termination|notice|renewal|renew)\b",
+    re.IGNORECASE,
+)
+DELIVERY_KEYWORDS = re.compile(
+    r"\b(?:delivery|deliver|delivered|dispatch|shipment|shipping)\b",
+    re.IGNORECASE,
+)
 FORBIDDEN_CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 MULTIPLE_DURATIONS = "MULTIPLE_DURATIONS"
@@ -102,6 +116,9 @@ class Precheck:
     invoice: InvoiceFacts | None = None
     durations: tuple[int, ...] = ()
     multiple_durations: bool = False
+    payment_durations: tuple[int, ...] = ()
+    notice_durations: tuple[int, ...] = ()
+    delivery_durations: tuple[int, ...] = ()
     detail: str = ""
 
     @property
@@ -198,6 +215,51 @@ def _amount_to_minor(euros: str, cents: str) -> int:
     return 100 * int(euros) + int(cents)
 
 
+def _duration_obligation(clause: str, match: re.Match[str]) -> str:
+    """Classify one duration by the nearest obligation keyword in its clause.
+
+    A duration in "Payment is due in 30 days and notice is 45 days" takes the
+    nearest keyword before it; if no keyword precedes it, the nearest following
+    keyword is used.  Unknown/other durations never become a payment window.
+    """
+
+    before = clause[: match.start()]
+    after = clause[match.end() :]
+    patterns = (
+        ("payment", PAYMENT_KEYWORDS),
+        ("notice", NOTICE_KEYWORDS),
+        ("delivery", DELIVERY_KEYWORDS),
+    )
+    best_kind: str | None = None
+    best_position = -1
+    for kind, pattern in patterns:
+        for keyword in pattern.finditer(before):
+            if keyword.end() > best_position:
+                best_position = keyword.end()
+                best_kind = kind
+    if best_kind is not None:
+        return best_kind
+    best_position = len(clause) + 1
+    for kind, pattern in patterns:
+        keyword = pattern.search(after)
+        if keyword is not None and keyword.start() < best_position:
+            best_position = keyword.start()
+            best_kind = kind
+    return best_kind or "other"
+
+
+def _obligation_durations(source: SourceDocument) -> tuple[list[int], dict[str, list[int]]]:
+    durations: list[int] = []
+    by_kind: dict[str, list[int]] = {"payment": [], "notice": [], "delivery": [], "other": []}
+    for line in source.lines.values():
+        for clause in re.split(r"[.;]", line):
+            for match in DURATION_PATTERN.finditer(clause):
+                value = int(match.group(1))
+                durations.append(value)
+                by_kind[_duration_obligation(clause, match)].append(value)
+    return durations, by_kind
+
+
 def precheck_source(source: SourceDocument) -> Precheck:
     """Run non-recoverable input checks *before* any provider dispatch."""
 
@@ -251,18 +313,55 @@ def precheck_source(source: SourceDocument) -> Precheck:
         )
         return Precheck("proceed", "OK", invoice=facts)
 
-    durations: list[int] = []
-    for text in source.lines.values():
-        durations.extend(int(value) for value in DURATION_PATTERN.findall(text))
+    durations, obligations = _obligation_durations(source)
     if not durations:
         return Precheck("abstain", "NO_DURATION", detail="No '<number> days' duration was found.")
     if not any(1 <= value <= 365 for value in durations):
         return Precheck("abstain", "UNSUPPORTED_DURATION", detail="No duration is in the supported 1..365 range.")
+
+    payment = tuple(sorted(set(obligations["payment"])))
+    notice = tuple(sorted(set(obligations["notice"])))
+    delivery = tuple(sorted(set(obligations["delivery"])))
+    if not payment:
+        return Precheck(
+            "abstain",
+            "NO_PAYMENT_WINDOW",
+            detail="No duration is attached to a payment obligation; other clauses cannot answer the payment task.",
+            durations=tuple(sorted(set(durations))),
+            multiple_durations=len(set(durations)) > 1,
+            notice_durations=notice,
+            delivery_durations=delivery,
+        )
+    if any(not 1 <= value <= 365 for value in payment):
+        return Precheck(
+            "abstain",
+            "UNSUPPORTED_DURATION",
+            detail="A payment duration is outside the supported 1..365 range.",
+            durations=tuple(sorted(set(durations))),
+            multiple_durations=len(set(durations)) > 1,
+            payment_durations=payment,
+            notice_durations=notice,
+            delivery_durations=delivery,
+        )
+    if len(payment) > 1:
+        return Precheck(
+            "abstain",
+            "CONFLICTING_PAYMENT_WINDOW",
+            detail=f"Conflicting payment windows were stated: {', '.join(str(value) for value in payment)} days.",
+            durations=tuple(sorted(set(durations))),
+            multiple_durations=len(set(durations)) > 1,
+            payment_durations=payment,
+            notice_durations=notice,
+            delivery_durations=delivery,
+        )
     return Precheck(
         "proceed",
         "OK",
         durations=tuple(sorted(set(durations))),
         multiple_durations=len(set(durations)) > 1,
+        payment_durations=payment,
+        notice_durations=notice,
+        delivery_durations=delivery,
     )
 
 

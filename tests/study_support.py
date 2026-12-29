@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 from pathlib import Path
@@ -13,7 +14,16 @@ from fallback_verdict_eval.study_bundle import build_study_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 DURATION = re.compile(r"(?<![\d.])(\d+)\s+days\b", re.IGNORECASE)
-SPECIAL_CASE = "PAY-ACC-TERMINATION-01"
+TEST_ACCEPTANCE_SEED = 90_270_101
+_TEST_ACCEPTANCE = generate_corpus("acceptance", seed=TEST_ACCEPTANCE_SEED)
+SPECIAL_CASE = next(
+    case_id
+    for case_id in _TEST_ACCEPTANCE["case_order"]
+    if _TEST_ACCEPTANCE["labels"][case_id]["task"] == "payment_days_v1"
+    and _TEST_ACCEPTANCE["labels"][case_id]["expected_action"] == "extract"
+    and _TEST_ACCEPTANCE["labels"][case_id]["family"].endswith("acc-termination")
+    and not _TEST_ACCEPTANCE["labels"][case_id]["critical"]
+)
 
 
 def test_registry(tmp_path: Path) -> PolicyRegistry:
@@ -40,12 +50,14 @@ def study_models(registry: PolicyRegistry) -> dict[str, dict[str, str]]:
         "P": {
             "model": primary["model"],
             "revision": primary.get("model_revision") or primary["model"],
+            "digest": "test-primary-digest",
             "provider_type": "ollama",
             "license": "test-license",
         },
         "F": {
             "model": fallback["model"],
             "revision": fallback.get("model_revision") or fallback["model"],
+            "digest": "test-fallback-digest",
             "provider_type": "ollama",
             "license": "test-license",
         },
@@ -83,7 +95,7 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
     """
 
     registry = test_registry(out)
-    corpus = generate_corpus("acceptance")
+    corpus = generate_corpus("acceptance", seed=TEST_ACCEPTANCE_SEED)
     models = study_models(registry)
     policies = {pid: registry.snapshot(pid).to_dict() for pid in ("R0", "R1")}
     labels = corpus["labels"]
@@ -119,6 +131,23 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
             },
         }
 
+    def trace_attempts(policy_id: str, task: str, lanes: tuple[str, ...]) -> list[dict[str, str]]:
+        snapshot = policies[policy_id]
+        attempts: list[dict[str, str]] = []
+        for lane in lanes:
+            provider_id = snapshot["policy"]["primary" if lane == "P" else "fallback"]
+            provider = snapshot["providers"][provider_id]
+            attempts.append(
+                {
+                    "provider": provider_id,
+                    "model": provider["model"],
+                    "model_revision": provider.get("model_revision") or provider["model"],
+                    "prompt_digest": snapshot["prompt_digests"][task],
+                    "trigger_reason": "SYNTHETIC_SOFT_TRIGGER" if lane == "F" and len(lanes) > 1 else None,
+                }
+            )
+        return attempts
+
     rows: list[dict[str, Any]] = []
     for case_id in corpus["case_order"]:
         label = labels[case_id]
@@ -141,7 +170,16 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
                         "served_by": "fallback" if fallback else "primary",
                         "fallback_called": fallback,
                         "elapsed_ms": 2000 if policy_id == "R0" else 2100,
-                        "cpu_ms": (1000 if policy_id == "R0" else 1000 + (400 if fallback else 0)),
+                        "cpu_ms": (1000 if policy_id == "R0" else 1000 + (300 if fallback else 0)),
+                        "attempts": 2 if fallback else 1,
+                        "precheck_reason": "SYNTHETIC_PRECHECK",
+                        "trace_policy_digest": policies[policy_id]["digest"],
+                        "trace_attempts": trace_attempts(
+                            policy_id,
+                            label["task"],
+                            ("P", "F") if fallback else ("P",),
+                        ),
+                        "trace_verified": True,
                     }
                 )
             else:
@@ -158,6 +196,11 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
                         "fallback_called": False,
                         "elapsed_ms": 10,
                         "cpu_ms": 1,
+                        "attempts": 0,
+                        "precheck_reason": "SYNTHETIC_PRECHECK",
+                        "trace_policy_digest": policies[policy_id]["digest"],
+                        "trace_attempts": [],
+                        "trace_verified": True,
                     }
                 )
     if missing_cpu:
@@ -217,5 +260,11 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
         capture_series_meta={"order": "alternating_pf_per_case"},
         live_series_meta={"order": "alternating_r0_r1_per_case"},
         config_profile="ollama-config/routes.yaml",
+        digests={
+            "config_sha256": hashlib.sha256(registry.config_path.read_bytes()).hexdigest(),
+            "code_commit": "synthetic-control",
+            "code_dirty": False,
+        },
+        run_id="synthetic-pass-control",
     )
     return out, report

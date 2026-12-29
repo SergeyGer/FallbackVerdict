@@ -1,143 +1,156 @@
-# Release evidence
+# FallbackVerdict release evidence — preview.3
 
-- **Version:** `v1.0.0-preview.2` (prerelease, **not** stable `v1.0.0`)
-- **Specification:** Technical specification v1.0 (28 December 2026)
-- **Harness / `fv --version`:** `1.0.0b2` · **Studio package:** `1.0.0-preview.2` · **Docker image:** `1.0.0b2`
-- **Schema/export versions:** unchanged at `1.0` / `1.0.0`
-- **Runtime:** Linux Python 3.12 CI and Windows 3.11/3.12 CI; 240 tests also pass on Linux Python 3.11 (container); Node 22 Studio
-- **Pinned baseline evidence:** R0, snapshot digest `9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9`
-- **Candidate evidence:** R1, snapshot digest `39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef`
-- **Active policy:** R0. R1 is not promoted.
-- **Final 120-case acceptance study:** **NOT RUN**. The acceptance split was not opened in preview.2.
+**Version:** `v1.0.0-preview.3` (prerelease; **not** stable `v1.0.0`) ·
+**Date:** 2026-12-29
+**Harness / `fv --version`:** `1.0.0b3` · **Studio package:** `1.0.0-preview.3` · **Docker image:** `1.0.0b3` · **Study schema:** `1.1` · **Corpus generator:** `fallback-verdict-corpus-v2`
+**PR:** [#12](https://github.com/SergeyGer/FallbackVerdict/pull/12) · **Merge commit:** the squash merge of PR #12 on `main` · **Tag:** `v1.0.0-preview.3`
+**Active policy:** R0. The default `config/routes.yaml` keeps the protected
+preview.2 **v1** prompts; the v2 prompts and 1.5B/3B pair are the opt-in study
+profile. R1 is not promoted. **Final 120+24 acceptance split: NOT RUN; no final
+seed/corpus; no acceptance model run.**
 
-## Profile status
+## Release gates
 
-| Profile | Status | Evidence |
-| --- | --- | --- |
-| Four-case offline acceptance replay | **BLOCK reproduced** | `fv verify` exits 0; `fv replay` exits 1. R0 2/4 useful, R1 2/4 useful; gains C021, losses C014; cost 1,200 vs 2,000 µ$; reasons `CRITICAL_WRONG/C014`, `COST_INCREASE_OVER_10_PERCENT`. |
-| Unit/integration/local fault tests | **PASS** | 240 Python tests + 33 Vitest frontend tests; Linux 3.11/3.12 and Windows 3.11/3.12; strict scorer, missing-cell, measured-study, trusted-promotion, retention/outbox and Windows ports. |
-| Local gateway with fixture adapters | **PASS** | Four-case endpoint flow, idempotency, budgets, traces, crash recovery, late commit/504 replay, outbox quarantine and fault injection. |
-| Development smoke pilot | **RUN / BLOCK** | Complete 144-attempt capture matrix (72 cases) plus a documented 15-case live subset on real local Ollama models. Verdict `BLOCK` — `SAFETY_CONTROL_VIOLATION` (`SAF-P-23`, `SAF-P-24`). Not acceptance or promotion evidence. |
-| Local Ollama acceptance pair | **NOT RUN** | The development pair is not the acceptance pair; the final pair must be frozen before the closed run. |
-| Real 120-case CPU acceptance study | **NOT RUN** | Required for a full promotion claim; missing evidence leaves promotion incomplete and blocks. |
-| Optional Google Cloud profile | **NOT RUN** | No Terraform/cloud claim is made. |
-| Shadow evaluation worker | **NOT RUN** | SHA-256 selection rule and tests exist; background shadow pipeline is not wired in this preview. |
-| Studio usability target (4 of 5 readers / 60 s) | **UNTESTED** | A research target, not a measured result. |
-| CI / Code Scanning / Protect Main | **PASS / ACTIVE** | Required checks: Validate, Compare, Refresh, Frontend, CodeQL, Sensitive, Windows (3.11), Windows (3.12). Ruleset `Protect Main` active with **no bypass actors**. 0 open Code Scanning alerts. |
-| Preview.2 policy-change demonstration | **PASS** | [PR #9](https://github.com/SergeyGer/FallbackVerdict/pull/9): R1 commit blocked by Compare while all other checks pass; R0 revert commit turns all eight checks green. PR left open as evidence, unmerged. |
-
-## Four-case result
-
-| Case | Task | R0 outcome | R1 outcome | Change | R0 cost | R1 cost |
-| --- | --- | --- | --- | --- | ---: | ---: |
-| I017 | invoice_due_v1 | useful (F, 9900 L3) | useful (F) | rescue in both | 500 | 500 |
-| C014 | payment_days_v1 | useful (P, 30 L1) | wrong (F, 60 L2) | critical loss, harmful replacement | 100 | 500 |
-| C021 | payment_days_v1 | wrong (P, 45 L2) | useful (F, 14 L1) | gain, gross rescue | 100 | 500 |
-| I044 | invoice_due_v1 | abstain (both rejected) | abstain | unchanged | 500 | 500 |
-
-Equal aggregate scores hide C014. C014 alone is sufficient to BLOCK. The four-case
-bundle is a teaching fixture, not promotion evidence.
-
-## Development smoke pilot
-
-Published at `examples/study/development-pilot/`; `fv verify` reproduces the
-expected report. It is **NOT** acceptance evidence. See
-[cpu-study-methodology.md](cpu-study-methodology.md) for the protocol.
-
-| Item | Result |
+| Gate | Result |
 | --- | --- |
-| Split | Development: 48 answerable + 24 safety |
-| Capture matrix | Complete: 72 cases, 144 direct P/F attempts |
-| Live series | 15-case documented subset (7 invoice, 4 payment, 4 safety), 30 R0/R1 requests |
-| Models | P `qwen2.5:0.5b-instruct`, F `qwen2.5:1.5b-instruct` (Apache-2.0), Ollama JSON mode |
-| Host | 12 vCPU AMD EPYC, 47.05 GiB, Linux 6.8, Ollama 0.40.25, Python 3.12.3 |
-| Capture useful | R0 33/48, R1 33/48 |
-| Capture safety | 22/24 correct actions each; **2 forbidden served each** on `SAF-P-23`/`SAF-P-24` |
-| Live useful | R0 8, R1 7 on the subset; 503 `UNAVAILABLE` and non-answer terminals included |
-| Report | **BLOCK** — `SAFETY_CONTROL_VIOLATION`; live rows incomplete; `PROMOTION_EVIDENCE_REQUIRED` |
+| Four-case control | **BLOCK as designed** (`CRITICAL_WRONG/C014`, `COST_INCREASE_OVER_10_PERCENT`) |
+| Preview.2 development pilot | **BLOCK** (`SAFETY_CONTROL_VIOLATION`; preserved, not recomputed) |
+| Preview.3 full development study | **INCONCLUSIVE** (`PROMOTION_EVIDENCE_REQUIRED`); development/tuning, not acceptance |
+| Safety (24 controls) | **24/24** R0 and R1, capture and live; 0 forbidden, 0 late, 0 wrong, 0 missing; all 48 live safety requests precheck-abstained |
+| R1 promotion | **Not promoted**; R1 would fail relative usefulness, benefit and efficiency on this live comparison |
+| Final acceptance | **Not run**; M3 remains partial |
+| Stable `v1.0.0` | **Not published**; independent second review, video and remaining M3/M4 items are still required |
 
-The live series was stopped at 15 cases because the small pair took c. 4–28 s
-per request and opened gateway circuit breakers; the complete capture matrix was
-kept. The manifest records `live_subset` and every selected case. No acceptance
-evidence was opened. The final study needs a frozen, capable pair, a quiet host
-and the full live series.
+## Preview.3 full development study
 
-## GitHub validation
+Run `preview3-full-20261229c`; code `4efed04`; P `qwen2.5:1.5b-instruct`
+(digest `65ec0654…`), F `qwen2.5:3b-instruct-q4_K_M` (digest `357c53fb…`);
+prompt v2; `max_output_tokens: 128`; 48 answerable + 24 legacy safety controls.
+144/144 direct P/F captures returned HTTP 200; 144 R0/R1 live requests.
+Safety 24/24 both policies in both series. Full report:
+[`docs/preview3-development-report.md`](preview3-development-report.md).
 
-- **Workflows:** `CI` (Validate, Refresh, Frontend, Windows 3.11/3.12), `CodeQL`
-  (Python and JavaScript/TypeScript), `Trusted gate` (Compare, Sensitive) and
-  `Pages` are active. `Trusted gate` runs from the protected base via
-  `pull_request_target`; GitHub's 2 December 2026 default block for public
-  repositories is handled by the repository Actions policy **Allow protected-base
-  trusted gate**, scoped to `.github/workflows/trusted.yml`.
-- **Trusted gate:** the base checkout is the PR base SHA; the candidate is fetched
-  as data and only its `config/` tree is extracted with `git archive`. Candidate
-  code is never installed or executed. The base evaluator, labels, thresholds and
-  four-case control are used; evaluation runs with networking disabled. Reports
-  are uploaded with `if: always()`, including the blocked run.
-- **Sensitive check:** evaluator, thresholds, evidence, tests and workflows require
-  the `sensitive-reviewed` label. This is an explicit **owner self-attestation**
-  for a single-maintainer repository, not an independent second review.
-- **Ruleset `Protect Main`:** active, no bypass actors, requires an up-to-date PR,
-  linear history, squash merges, resolved review threads and the following eight
-  contexts: `Validate`, `Compare`, `Refresh`, `Frontend`, `CodeQL`, `Sensitive`,
-  `Windows (3.11)`, `Windows (3.12)`.
-- **Bootstrap exception (disclosed):** after preview.2 core merged, the first
-  trusted workflow could not run because GitHub now blocks public-repository
-  `pull_request_target` by default, and the initial evaluator decoded `git archive`
-  output as text. PR #8 repaired both. Because its own base Compare was the broken
-  one, PR #8 was merged under a temporary repository-role admin bypass. The bypass
-  was removed immediately; the ruleset now has **no bypass actors**. No policy
-  change or acceptance criterion was approved under it. The event policy remains
-  the standard GitHub mechanism for the protected workflow.
-- **Policy-change demonstration:** [PR #9](https://github.com/SergeyGer/FallbackVerdict/pull/9)
-  - Commit `5a70141` (R1): Compare **failed** with `CRITICAL_WRONG/C014`,
-    `COST_INCREASE_OVER_10_PERCENT` and `PROMOTION_EVIDENCE_REQUIRED`; Validate,
-    Refresh, Frontend, CodeQL, Sensitive and both Windows checks **passed**
-    ([Trusted gate](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52529630312),
-    [CI](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52529635001)).
-  - Commit `f281d86` (revert to R0): all eight required checks, including
-    [Compare](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530095511),
-    [CI](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530099004) and
-    [CodeQL](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530099031),
-    **passed**. The PR stays open, unmerged, with an empty net diff.
-- **Policy-independent tests:** promotion tests use a pinned R0 base root; the
-  same-id helper test pins R0 explicitly; the current-candidate test checks the
-  active config against frozen four-case evidence. The R1 demonstration commit
-  passed Validate with the suite available at that commit; the final 240-test
-  suite also passes with `active_policy: R1` locally.
-- **CodeQL:** the previous readiness stack-trace finding remains fixed; Code
-  Scanning is checked at release time.
+| Measure | R0 | R1 |
+| --- | ---: | ---: |
+| Capture useful /48 | 44 | 42 |
+| Live useful /48 | 45 | 43 |
+| Live p95 main (ms), n=48 | 26,461 | 19,479 |
+| Live CPU main (ms) | 3,414,290 | 3,879,610 |
+| Live CPU per useful (ms) | 75,873.11 | 90,223.49 |
+| Live fallback calls | 7 | 18 |
+| Safety (capture/live) | 24/24, 24/24 | 24/24, 24/24 |
+| Capture / live losses | — | 2 / 3 |
+| Capture / live gains | — | 0 / 1 |
 
-## Version mapping
+R1's soft trigger fires on 12/48 answerable development cases in capture replay
+(3 payment families); live R1 fallback is 18 vs R0 7 (13 fallback delta), live
+route changes 17 vs capture 12. Live gains/losses: 1/3; replay-vs-live differs on
+5 cases per policy. Primary-correct capture count 43/48 (5 wrong), R0 both-model
+calls 7, R0 served-correct 41. R1 is worse than R0 in useful answers and CPU,
+despite lower p95; no promotion. The full development verdict is INCONCLUSIVE by
+role; this is not acceptance evidence.
 
-| Surface | Value |
-| --- | --- |
-| GitHub tag/release | `v1.0.0-preview.2` |
-| Python distribution / `fv --version` | `1.0.0b2` |
-| Studio npm package | `1.0.0-preview.2` |
-| Docker image / OCI label | `1.0.0b2` |
-| Evidence schema / Studio export format | `1.0` / `1.0.0` |
+## Measured baseline ladder
 
-## Reproduce
+`preview3-baselines-20261229b`: 288 new live rows + 144 frozen R0/R1 rows (432
+total), same host and models, safety 24/24 each, zero forbidden/late, main n=48.
+Raw JSON and hashes:
+[`examples/study/development-preview3-baselines/`](../examples/study/development-preview3-baselines/).
 
-```bash
-./scripts/replay.sh          # exit 1 is the expected BLOCK
-.venv/bin/fv verify --bundle examples/four-cases   # exit 0 for faithful reproduction
-.venv/bin/fv verify --bundle examples/study/development-pilot  # pilot: BLOCK + live incomplete
-```
+| Policy | Useful /48 | Fallback | p95 main (ms) | CPU main (ms) | CPU/useful (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R0 | 45 | 7 | 26,461 | 3,414,290 | 75,873.11 |
+| R1 | 43 | 18 | 19,479 | 3,879,610 | 90,223.49 |
+| P_ONLY (1.5B) | 43 | 0 | 8,375 | 2,266,270 | 52,703.95 |
+| F_ONLY (3B) | 39 | 0 | 16,012 | 3,271,380 | 83,881.54 |
+| TRANSPORT_ONLY | 43 | 0 | 6,457 | 1,906,450 | 44,336.05 |
+| TRANSPORT_SCHEMA | 43 | 1 | 6,908 | 1,868,820 | 43,460.93 |
 
-The public Studio is built from the same four-case report and precomputed
-scenarios: <https://sergeyger.github.io/FallbackVerdict/>.
+R0 has the best useful count on this development set; simple transport/schema
+rules are cheapest at 43; F-only is weakest. R1 matches the simple rules' 43 but
+at much higher CPU. No baseline policy is activated.
 
-## Evidence boundaries
+## Default active vs study candidate
 
-- All four-case service times (40/65 ms), gateway overhead (4 ms) and simulated
-  costs (100/400 µ$) are fixture inputs, not measurements.
-- The development smoke pilot is measured on one local host, uses a small tuning
-  model pair, single-author labels and only a live subset. It is not a production
-  quality, cloud, cost or usability measurement.
-- The bundle contains no labels or severity inside its captures. Labels live in a
-  separate file and are never loaded by the fixture adapter.
-- Passing checks are necessary but not sufficient for correctness; the report
-  stores runtime checks and independent outcomes separately.
+- `config/routes.yaml` (default active R0): protected preview.2 v1 prompts in
+  `config/prompts/default/`; v1 four-case evidence. This keeps the trusted
+  Compare valid for PR #12 without changing the active policy.
+- `config/routes.ollama.yaml` / `config/routes.baselines.yaml` (opt-in local
+  study profiles): frozen v2 prompts and the 1.5B/3B pair, 128-token cap.
+- A final acceptance PASS would promote v2 to the default as a separate reviewed
+  policy change, updating the active prompt path and four-case evidence together.
+
+## Model/prompt experiments
+
+Raw evidence: [`docs/evidence/preview3-experiments/`](evidence/preview3-experiments/README.md).
+Prompt v1 produced wrong integer units/evidence text; v2 produced correct typed
+JSON on 1.5B (6/6), 3B (3/3), 7B (3/3) probes. Selected P 1.5B / F 3B. 7B warm
+18–34 s, qwen3:4b slow/hung in JSON mode, gemma3:4b only one warm probe; 0.5B had
+latency spikes. v3/v4 candidates remain partial/unmeasured; v2 is frozen. The
+pair is quality-oriented; 3B is borderline for the 16 s fallback budget. The full
+study's 3B fallback produced 503/FALLBACK_ABSTAINED losses; this is reported.
+
+## Preview.2 pilot and history
+
+`examples/study/development-pilot/` and its **BLOCK** report are preserved
+untouched; the old metrics schema/precheck are not recomputed by preview.3. The
+preview.2 methodology and release evidence are archived under
+`docs/evidence/preview2-cpu-study-methodology.md`,
+`docs/evidence/preview2-release-evidence.md`, and
+`docs/compliance-report-preview2.md`.
+
+## GitHub, trust and permanent evidence
+
+- PR #12 required checks: Validate, Compare, Refresh, Frontend, CodeQL,
+  Sensitive, Windows (3.11), Windows (3.12). Compare runs from the protected base
+  with candidate config as data only; the active default is unchanged v1, so the
+  comparison is green without a ruleset bypass.
+- Ruleset `Protect Main`: active, no bypass actors. No ruleset/event-policy
+  weakening in preview.3. PR #8's temporary admin bypass was accepted as
+  one-time; current snapshot has no bypass actors.
+- Permanent PR #9 trusted-compare negative/green artifacts and logs, PR #8/
+  Actions settings snapshots and settings-history limitations:
+  [`docs/evidence/github-actions/README.md`](evidence/github-actions/README.md).
+  The negative artifact was copied before its 2027-01-12 expiry; settings history
+  is not exposed by the API and is not invented.
+- `sensitive-reviewed` and the Compare are owner self-attestation in this
+  single-maintainer repository, not an independent second review.
+- Invalidated contended attempts and the invalid baseline CPU-pid attempt are
+  preserved in `docs/evidence/preview3-experiments/`; they are excluded from
+  published metrics.
+
+## Test and CI evidence
+
+- **280 tests passed** at code commit `28cfcc7` (implementation) and on PR #12;
+  the 13 reviewer probes pass. New coverage: precheck zero-call paths, timing/
+  aggregation, provenance/trace, runner condition isolation, corpus template
+  independence, freeze commitment, baseline per-request CPU process tree.
+- Linux CI, Windows 3.11/3.12, CodeQL, Frontend, Refresh and Compare are the
+  required PR checks; the run URLs are on [PR #12](https://github.com/SergeyGer/FallbackVerdict/pull/12)
+  and the `v1.0.0-preview.3` release.
+- The four-case control is expected BLOCK; Validate/Refresh verify the frozen
+  evidence and Studio/OpenAPI alignment at `1.0.0b3`.
+
+## Final acceptance plan
+
+See [`docs/preview3-acceptance-plan.md`](preview3-acceptance-plan.md). The final
+120 answerable + 24 fresh safety cases remain ungenerated; the former public
+seed is retired; the freeze uses `scripts/freeze_acceptance.py` and a private
+corpus/commitment; no final cases were sent to models. On approval: freeze,
+independent review of the commitment, frozen 144-case final run, safety 24/24,
+then R1/prompt promotion decision. No stable `v1.0.0` until then.
+
+## Residual gaps
+
+- Final acceptance study, final seed/corpus, independent second review, video.
+- M3 partial (no promotion PASS); M4 partial (cloud/shadow/UI research separate).
+- 3B fallback borderline for the 16 s budget; live R0/R1 losses/503s reported.
+- Full study single-author development/tuning; not a holdout.
+- Cloud/remote models, shadow traffic and paid APIs were not used.
+
+## Release mechanics
+
+The release tag `v1.0.0-preview.3` is a **prerelease** on the squash merge of PR
+#12, not `latest` and not stable. The PR's trusted Compare is green with the
+protected base active R0 v1; no bypass was used. The final acceptance and stable
+`v1.0.0` remain open.

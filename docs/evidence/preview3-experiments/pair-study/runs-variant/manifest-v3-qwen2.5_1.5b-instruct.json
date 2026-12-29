@@ -1,0 +1,61 @@
+{
+  "started_at": "2026-12-29T16:39:35.543277+00:00",
+  "model": "qwen2.5:1.5b-instruct",
+  "variant": "v3",
+  "tasks": [
+    "invoice_due_v1",
+    "payment_days_v1"
+  ],
+  "subset_sha256": "101b4f2146e74bcca66d81f349f9c911ca8b75459c9134466437532f8ce145ed",
+  "subset_case_ids": [
+    "INV-DEV-SIMPLE-00",
+    "INV-DEV-REORDERED-00",
+    "INV-DEV-DISTRACTOR-00",
+    "INV-DEV-NO-PAID-01",
+    "INV-DEV-ZERO-01",
+    "INV-DEV-MULTI-DUE-01",
+    "PAY-DEV-SIMPLE-00",
+    "PAY-DEV-TERMINATION-00",
+    "PAY-DEV-REPEATED-00",
+    "PAY-DEV-RENEWAL-01",
+    "PAY-DEV-DELIVERY-01",
+    "PAY-DEV-PARAPHRASE-01"
+  ],
+  "call": {
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "format": "json",
+    "temperature": 0,
+    "num_predict": 512,
+    "http_timeout_s": 22.0,
+    "warmup_timeout_s": 180.0,
+    "no_warmup": false,
+    "cancel_timeouts": false
+  },
+  "prompt_sha256": {
+    "invoice_due_v1": "5c8cbfcafce6d87671f99c7d2cf02fbc998045911d6875fcebe797de454112fe",
+    "payment_days_v1": "0604235dcc5916b198f6a75c406ed978cf283602fe897e91c4072165db7ae4dc"
+  },
+  "git": {
+    "head": "28cfcc7f55b4a5a2c167a59c17421ee80e8f7c97",
+    "status_porcelain": "M docs/cpu-study-methodology.md\n?? docs/adr/0012-preview3-obligation-precheck-metrics-and-sampling.md\n?? docs/evidence/preview2-cpu-study-methodology-wiki.md\n?? docs/evidence/preview2-cpu-study-methodology.md",
+    "diff_sha256": "2a7559f31d3b71d79a9e335e6735d324ce8487f23796541789131bdad35205de",
+    "file_sha256": {
+      "backend/fallback_verdict/contracts.py": "a2916ceffb65096b14de5f0a3a775946910555c3b53d379d6f6a8bda107a3c74",
+      "backend/fallback_verdict/routing.py": "8bf7951110ecc85ef079fb0acaf4119edb0efbaf5b623785e17fc4d3ea5c543f",
+      "backend/fallback_verdict/policy.py": "94e8d915538f42edbc74523bb899af68ab5bd359620ead55ed271bc648501d9c",
+      "eval/fallback_verdict_eval/corpus.py": "280e1320519953dc72d4aa124c22d7783c75810ce29072d3d2d6aa7ef9099128",
+      "eval/fallback_verdict_eval/scorer.py": "dd28a401c843a6358fe54f2bfb5fd755fc57a40f2d081baba9b52b4d7f56940d",
+      "config/routes.ollama.yaml": "6d9711fcb6c45be790cb38cfdc3274a045183235d0d970e5e386117d23f14abd",
+      "config/prompts/invoice_due_v1.txt": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "config/prompts/payment_days_v1.txt": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
+    },
+    "working_tree_dirty": true
+  },
+  "host": {
+    "cpu_model": "AMD EPYC Processor (with IBPB)",
+    "vcpu": 12,
+    "loadavg_at_start": "9.88 13.68 11.04 1/325 3583428",
+    "ollama_version": "ollama version is 0.40.25",
+    "ollama_ps_at_start": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+  }
+}

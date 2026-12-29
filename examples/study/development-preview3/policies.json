@@ -1,0 +1,182 @@
+{
+  "R0": {
+    "digest": "264a7af8f7a65c5b407b6f693077c4db85baf6585bc6fd245f75ce0690bff096",
+    "id": "R0",
+    "policy": {
+      "attempt_timeout_ms": [
+        12000,
+        16000
+      ],
+      "daily_budget_microusd": 2000000,
+      "deadline_ms": 30000,
+      "egress": "local_only",
+      "escalate_on_multiple_durations": false,
+      "external_budget_microusd": 0,
+      "fallback": "local_f",
+      "fallback_min_ms": 2000,
+      "fallback_on": [
+        "TIMEOUT",
+        "HTTP_429",
+        "HTTP_5XX",
+        "CIRCUIT_OPEN",
+        "INVALID_JSON",
+        "SCHEMA_INVALID",
+        "BAD_CITATION",
+        "DUE_MISMATCH"
+      ],
+      "finalize_reserve_ms": 500,
+      "id": "R0",
+      "max_attempts": 2,
+      "primary": "local_p",
+      "request_budget_microusd": 2000,
+      "shadow_basis_points": 0,
+      "tasks": [
+        "invoice_due_v1",
+        "payment_days_v1"
+      ],
+      "version": 1
+    },
+    "prompt_digests": {
+      "invoice_due_v1": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "payment_days_v1": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
+    },
+    "providers": {
+      "local_f": {
+        "base_url": "http://127.0.0.1:11436",
+        "destination": "local",
+        "fixture_bundle": null,
+        "lane": null,
+        "max_concurrency": 1,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 128,
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "pricing": {
+          "fixed_microusd": 0,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0,
+          "revision": "local-cpu-v1",
+          "unit": "microusd"
+        },
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "type": "ollama"
+      },
+      "local_p": {
+        "base_url": "http://127.0.0.1:11436",
+        "destination": "local",
+        "fixture_bundle": null,
+        "lane": null,
+        "max_concurrency": 1,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 128,
+        "model": "qwen2.5:1.5b-instruct",
+        "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "pricing": {
+          "fixed_microusd": 0,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0,
+          "revision": "local-cpu-v1",
+          "unit": "microusd"
+        },
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "type": "ollama"
+      }
+    }
+  },
+  "R1": {
+    "digest": "1f4eda8240c728f8fe977a61aaf4d5c100bb168cf775ec2b265a07352472bfbc",
+    "id": "R1",
+    "policy": {
+      "attempt_timeout_ms": [
+        12000,
+        16000
+      ],
+      "daily_budget_microusd": 2000000,
+      "deadline_ms": 30000,
+      "egress": "local_only",
+      "escalate_on_multiple_durations": true,
+      "external_budget_microusd": 0,
+      "fallback": "local_f",
+      "fallback_min_ms": 2000,
+      "fallback_on": [
+        "TIMEOUT",
+        "HTTP_429",
+        "HTTP_5XX",
+        "CIRCUIT_OPEN",
+        "INVALID_JSON",
+        "SCHEMA_INVALID",
+        "BAD_CITATION",
+        "DUE_MISMATCH"
+      ],
+      "finalize_reserve_ms": 500,
+      "id": "R1",
+      "max_attempts": 2,
+      "primary": "local_p",
+      "request_budget_microusd": 2000,
+      "shadow_basis_points": 0,
+      "tasks": [
+        "invoice_due_v1",
+        "payment_days_v1"
+      ],
+      "version": 1
+    },
+    "prompt_digests": {
+      "invoice_due_v1": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "payment_days_v1": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
+    },
+    "providers": {
+      "local_f": {
+        "base_url": "http://127.0.0.1:11436",
+        "destination": "local",
+        "fixture_bundle": null,
+        "lane": null,
+        "max_concurrency": 1,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 128,
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "pricing": {
+          "fixed_microusd": 0,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0,
+          "revision": "local-cpu-v1",
+          "unit": "microusd"
+        },
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "type": "ollama"
+      },
+      "local_p": {
+        "base_url": "http://127.0.0.1:11436",
+        "destination": "local",
+        "fixture_bundle": null,
+        "lane": null,
+        "max_concurrency": 1,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 128,
+        "model": "qwen2.5:1.5b-instruct",
+        "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "pricing": {
+          "fixed_microusd": 0,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0,
+          "revision": "local-cpu-v1",
+          "unit": "microusd"
+        },
+        "tasks": [
+          "invoice_due_v1",
+          "payment_days_v1"
+        ],
+        "type": "ollama"
+      }
+    }
+  }
+}

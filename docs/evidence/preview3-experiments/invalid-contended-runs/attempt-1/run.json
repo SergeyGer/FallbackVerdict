@@ -1,0 +1,20 @@
+{
+  "code_commit": "28cfcc7f55b4a5a2c167a59c17421ee80e8f7c97",
+  "code_dirty": false,
+  "conditions_digest": "0250dc1b3b4dce95939edf10a80bb5dc53ed2b685edb114602d2c4e902fd6413",
+  "config_profile": "config/routes.ollama.yaml",
+  "config_sha256": "6d9711fcb6c45be790cb38cfdc3274a045183235d0d970e5e386117d23f14abd",
+  "corpus_sha256": "0bbd103ba24d242628639cad04b252ed5513538ee4852098b925081c42353b94",
+  "harness_version": "1.0.0b3",
+  "model_digests": {
+    "F": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "P": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "policy_digests": {
+    "R0": "84416da4a76c81dc85cf5c7c87ffce04f869451c9d2cc723ff4485f4a8d5ed10",
+    "R1": "0c08568e66d0b1d9ea95a3e6759d1f5994b703005a27024c8ba40b3e5b237c76"
+  },
+  "run_id": "preview3-full-20261229",
+  "runner_revision": "fallback-verdict-runner-v2",
+  "started_at": "2026-12-29T16:31:04.493860Z"
+}
