@@ -15,56 +15,69 @@ def check_policy_promotion(
     bundle: EvidenceBundle,
     *,
     base_active_policy: str | None,
+    base_active_digest: str | None = None,
 ) -> dict[str, Any]:
-    """Block a change of active_policy unless the required acceptance gates PASS.
+    """Fail-closed legacy promotion helper.
 
-    A data-only pull request cannot promote a candidate by editing a fixture:
-    the comparison reads the pinned bundle and requires an actual PASS verdict.
+    The required pull-request gate is the protected-base comparison in
+    ``scripts/trusted_compare.py``.  This helper is retained for callers that
+    already hold a verified base snapshot and a frozen bundle; it refuses an
+    unknown base, a candidate snapshot that is not present in the protected
+    evidence, and stale changed content.  It never treats a missing base as an
+    initial-history skip.
     """
 
-    current_active = registry.active().id
-    if not base_active_policy:
-        return {
-            "ok": True,
-            "skipped": True,
-            "reason": "No protected base revision was supplied; promotion gate skipped for the initial history.",
-            "base_active_policy": None,
-            "current_active_policy": current_active,
-        }
-    if base_active_policy == current_active:
-        return {
-            "ok": True,
-            "skipped": False,
-            "reason": "Active policy is unchanged.",
-            "base_active_policy": base_active_policy,
-            "current_active_policy": current_active,
-            "verdict": None,
-        }
-    for policy_id in (base_active_policy, current_active):
-        if policy_id not in bundle.policy_snapshots:
-            return {
-                "ok": False,
-                "skipped": False,
-                "reason": f"Policy {policy_id!r} is not present in the frozen evidence bundle.",
-                "base_active_policy": base_active_policy,
-                "current_active_policy": current_active,
-                "verdict": None,
-            }
-    report = compare_bundle(bundle, base_policy=base_active_policy, candidate_policy=current_active)
-    verdict = report["verdict"]
-    return {
-        "ok": verdict == "PASS",
+    current = registry.active()
+    base_snapshot = bundle.policy_snapshots.get(base_active_policy) if base_active_policy else None
+    result: dict[str, Any] = {
+        "ok": False,
         "skipped": False,
-        "reason": (
-            f"Active policy would change {base_active_policy} -> {current_active}; "
-            f"required comparison verdict is {verdict}."
-        ),
         "base_active_policy": base_active_policy,
-        "current_active_policy": current_active,
-        "verdict": verdict,
-        "reasons": report["reasons"],
-        "incomplete_reasons": report.get("incomplete_reasons", []),
+        "current_active_policy": current.id,
+        "verdict": None,
     }
+    if not base_active_policy or base_snapshot is None:
+        result["reason"] = "No protected base policy snapshot is available; the promotion gate fails closed."
+        result["error"] = "BASE_REVISION_UNAVAILABLE"
+        return result
+    if base_active_digest is not None and base_active_digest != base_snapshot.digest:
+        result["reason"] = "The protected base snapshot does not match the verified base revision."
+        result["error"] = "BASE_POLICY_DIGEST_MISMATCH"
+        return result
+    current_snapshot = bundle.policy_snapshots.get(current.id)
+    if current_snapshot is None or current_snapshot.digest != current.digest:
+        result["reason"] = "The candidate active policy does not match a protected evidence snapshot."
+        result["error"] = "CANDIDATE_POLICY_NOT_IN_PROTECTED_EVIDENCE"
+        result["verdict"] = "BLOCK"
+        return result
+    if base_active_policy == current.id:
+        if base_active_digest is None:
+            result["reason"] = "An unchanged policy id still requires the verified base snapshot digest."
+            result["error"] = "BASE_POLICY_DIGEST_REQUIRED"
+            return result
+        result["ok"] = True
+        result["reason"] = "Active policy and content are unchanged."
+        result["verdict"] = None
+        result["base_policy_digest"] = base_snapshot.digest
+        result["candidate_policy_digest"] = current.digest
+        return result
+    report = compare_bundle(bundle, base_policy=base_active_policy, candidate_policy=current.id)
+    verdict = report["verdict"]
+    result.update(
+        {
+            "ok": verdict == "PASS",
+            "reason": (
+                f"Active policy would change {base_active_policy} -> {current.id}; "
+                f"required comparison verdict is {verdict}."
+            ),
+            "verdict": verdict,
+            "reasons": report["reasons"],
+            "incomplete_reasons": report.get("incomplete_reasons", []),
+            "base_policy_digest": base_snapshot.digest,
+            "candidate_policy_digest": current.digest,
+        }
+    )
+    return result
 
 
 def check_evidence_freshness(registry: PolicyRegistry, bundle: EvidenceBundle) -> dict[str, Any]:

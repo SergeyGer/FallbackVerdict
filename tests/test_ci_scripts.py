@@ -25,6 +25,7 @@ def test_unchanged_active_policy_passes_promotion_gate(bundle) -> None:
         PolicyRegistry(ROOT / "config" / "routes.yaml", active_policy_override="R0"),
         bundle,
         base_active_policy="R0",
+        base_active_digest=bundle.policy_snapshots["R0"].digest,
     )
     assert result["ok"] is True
     assert result["verdict"] is None
@@ -47,14 +48,33 @@ def test_promoting_r1_on_fixture_evidence_is_blocked(bundle, tmp_path: Path) -> 
     assert "CRITICAL_WRONG/C014" in result["reasons"]
 
 
-def test_initial_history_skips_promotion_gate(bundle) -> None:
+def test_missing_base_fails_closed_instead_of_skipping(bundle) -> None:
     result = check_policy_promotion(
         PolicyRegistry(ROOT / "config" / "routes.yaml", active_policy_override="R0"),
         bundle,
         base_active_policy=None,
     )
-    assert result["ok"] is True
-    assert result["skipped"] is True
+    assert result["ok"] is False
+    assert result["skipped"] is False
+    assert result["error"] == "BASE_REVISION_UNAVAILABLE"
+
+
+def test_same_id_content_change_cannot_reuse_stale_evidence(bundle, tmp_path: Path) -> None:
+    import yaml
+
+    config = yaml.safe_load((ROOT / "config" / "routes.yaml").read_text(encoding="utf-8"))
+    config["policies"]["R0"]["escalate_on_multiple_durations"] = True
+    shutil.copytree(ROOT / "config" / "prompts", tmp_path / "prompts")
+    path = tmp_path / "routes.yaml"
+    path.write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    result = check_policy_promotion(
+        PolicyRegistry(path),
+        bundle,
+        base_active_policy="R0",
+        base_active_digest=bundle.policy_snapshots["R0"].digest,
+    )
+    assert result["ok"] is False
+    assert result["error"] == "CANDIDATE_POLICY_NOT_IN_PROTECTED_EVIDENCE"
 
 
 def test_stale_prompt_digest_is_detected(bundle, tmp_path: Path) -> None:
@@ -96,13 +116,3 @@ def test_ci_scripts_exit_as_documented(root: Path) -> None:
     )
     assert freshness.returncode == 0, freshness.stderr
     assert '"ok": true' in freshness.stdout
-
-    promotion = subprocess.run(
-        [sys.executable, "scripts/check_promotion.py", "--base-ref", "0" * 40],
-        cwd=root,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    assert promotion.returncode == 0, promotion.stderr
-    assert '"skipped": true' in promotion.stdout
