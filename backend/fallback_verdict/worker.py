@@ -55,13 +55,15 @@ class OutboxWorker:
         sink: Callable[[dict[str, Any]], Awaitable[None]] | None = None,
         batch_size: int = 100,
         poll_interval_seconds: float = 1.0,
+        max_delivery_attempts: int = 5,
     ) -> None:
-        if batch_size < 1 or poll_interval_seconds <= 0:
+        if batch_size < 1 or poll_interval_seconds <= 0 or max_delivery_attempts < 1:
             raise ValueError("worker bounds must be positive")
         self.store = store
         self.sink: Callable[[dict[str, Any]], Awaitable[None]] = sink or _log_sink
         self.batch_size = batch_size
         self.poll_interval_seconds = poll_interval_seconds
+        self.max_delivery_attempts = max_delivery_attempts
 
     async def run_once(self) -> int:
         """Deliver one bounded batch. On subscriber failure, stop and keep pending."""
@@ -76,7 +78,31 @@ class OutboxWorker:
             try:
                 await self.sink(event)
             except Exception as exc:  # subscriber loss: leave this and later events pending
-                LOGGER.warning("Outbox subscriber failed; %s event(s) remain pending: %s", len(events) - delivered, type(exc).__name__)
+                try:
+                    failure = self.store.mark_outbox_failed(
+                        event["event_id"],
+                        error=f"{type(exc).__name__}: {exc}",
+                        max_attempts=self.max_delivery_attempts,
+                    )
+                except StoreError as store_exc:
+                    LOGGER.error("Cannot record outbox failure for %s: %s", event["event_id"], store_exc)
+                    break
+                if failure and failure["quarantined"]:
+                    LOGGER.error(
+                        "Outbox event %s quarantined after %s attempts; last error: %s",
+                        event["event_id"],
+                        failure["attempts"],
+                        type(exc).__name__,
+                    )
+                else:
+                    LOGGER.warning(
+                        "Outbox subscriber failed; event %s attempt %s/%s kept pending: %s",
+                        event["event_id"],
+                        failure["attempts"] if failure else "?",
+                        self.max_delivery_attempts,
+                        type(exc).__name__,
+                    )
+                # Preserve ordering for the affected trace and retry on the next poll.
                 break
             try:
                 if self.store.mark_outbox_delivered(event["event_id"]):

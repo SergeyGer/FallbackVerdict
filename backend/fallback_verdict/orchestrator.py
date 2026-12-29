@@ -38,7 +38,7 @@ from fallback_verdict.routing import (
     effective_timeout_ms,
 )
 from fallback_verdict.settings import Caller
-from fallback_verdict.store import SQLiteStore, StoreError
+from fallback_verdict.store import SQLiteStore, StoreError, TerminalRecord
 from fallback_verdict.utils import canonical_json, utc_midnight_epoch
 
 LOGGER = logging.getLogger(__name__)
@@ -891,6 +891,15 @@ class Orchestrator:
             settlement=settlement,
         )
 
+    def _deadline_terminal(self, trace_id: str) -> _Terminal:
+        return _Terminal(
+            status_code=504,
+            body=_error_body("DEADLINE_EXCEEDED", self._message_for("DEADLINE_EXCEEDED"), trace_id),
+            terminal_code="DEADLINE_EXCEEDED",
+            reason_code="DEADLINE_EXCEEDED",
+            served_by="none",
+        )
+
     # ------------------------------------------------------------------ finalization
     def _finalize(
         self,
@@ -907,13 +916,9 @@ class Orchestrator:
     ) -> HttpOutcome:
         del source, precheck
         elapsed = self._elapsed(started)
-        if had_dispatch and elapsed >= policy.policy.deadline_ms:
-            terminal = _Terminal(
-                status_code=504,
-                body=_error_body("DEADLINE_EXCEEDED", self._message_for("DEADLINE_EXCEEDED"), trace_id),
-                terminal_code="DEADLINE_EXCEEDED",
-                reason_code="DEADLINE_EXCEEDED",
-            )
+        late_terminal = self._deadline_terminal(trace_id) if had_dispatch else None
+        if late_terminal is not None and elapsed >= policy.policy.deadline_ms:
+            terminal = late_terminal
         headers = self._headers(
             trace_id=trace_id,
             policy_id=policy.id,
@@ -944,6 +949,28 @@ class Orchestrator:
                 str(terminal.body.get("error", {}).get("message", "The request could not be completed.")),
                 trace_id,
             )
+        late_headers = (
+            self._headers(
+                trace_id=trace_id,
+                policy_id=policy.id,
+                policy_digest=policy.digest,
+                served_by="none",
+            )
+            if late_terminal is not None
+            else None
+        )
+        late_record = (
+            TerminalRecord(
+                http_status=late_terminal.status_code,
+                body=late_terminal.body,
+                headers=late_headers or {},
+                terminal_code=late_terminal.terminal_code,
+                reason_code=late_terminal.reason_code,
+                served_by=late_terminal.served_by,
+            )
+            if late_terminal is not None and late_headers is not None
+            else None
+        )
         try:
             self.store.complete_request(
                 trace_id=trace_id,
@@ -954,7 +981,10 @@ class Orchestrator:
                 reason_code=terminal.reason_code,
                 served_by=terminal.served_by,
                 elapsed_ms=elapsed,
-                now=self.clock.wall_time(),
+                now_fn=lambda: self.clock.wall_time(),
+                deadline_ms=policy.policy.deadline_ms if late_terminal is not None else None,
+                elapsed_fn=(lambda: self._elapsed(started)) if late_terminal is not None else None,
+                late=late_record,
             )
         except StoreError as exc:
             LOGGER.error("Terminal commit failed; withholding success and retaining pending intent: %s", exc)
@@ -972,6 +1002,12 @@ class Orchestrator:
                 served_by="none",
                 stored=False,
             )
+        # The store also enforces this while holding its lock; re-check after
+        # the call so a slow final commit can never be returned as success.
+        if late_terminal is not None and self._elapsed(started) >= policy.policy.deadline_ms:
+            terminal = late_terminal
+            headers = late_headers or headers
+            body = late_terminal.body
         return HttpOutcome(
             status_code=terminal.status_code,
             body=body,

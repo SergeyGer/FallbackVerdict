@@ -8,7 +8,7 @@ import sqlite3
 import threading
 import time
 import uuid
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -17,7 +17,7 @@ from typing import Any, Literal
 
 from fallback_verdict.utils import canonical_json, utc_day
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 
 
 class StoreError(RuntimeError):
@@ -43,6 +43,18 @@ class Admission:
 
 
 @dataclass(frozen=True)
+class TerminalRecord:
+    """A complete terminal response used when persistence time exhausts the deadline."""
+
+    http_status: int
+    body: dict[str, Any]
+    headers: dict[str, str]
+    terminal_code: str
+    reason_code: str
+    served_by: str
+
+
+@dataclass(frozen=True)
 class AttemptStart:
     ok: bool
     reason: str | None = None
@@ -53,6 +65,26 @@ class AttemptStart:
     request_committed_microusd: int = 0
     day_committed_microusd: int = 0
     external_committed_microusd: int = 0
+
+
+OUTBOX_TABLE_SQL = """
+                CREATE TABLE IF NOT EXISTS outbox (
+                    event_id TEXT PRIMARY KEY,
+                    trace_id TEXT NOT NULL,
+                    sequence INTEGER NOT NULL,
+                    kind TEXT NOT NULL,
+                    schema_version TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    created_at REAL NOT NULL,
+                    delivered_at REAL,
+                    delivery_attempts INTEGER NOT NULL DEFAULT 0,
+                    first_failed_at REAL,
+                    last_failed_at REAL,
+                    last_error TEXT,
+                    quarantined_at REAL,
+                    UNIQUE(trace_id, sequence)
+                );
+                """
 
 
 def _iso(timestamp: float | None) -> str | None:
@@ -76,11 +108,13 @@ class SQLiteStore:
         idempotency_ttl_hours: int = 24,
         trace_retention_days: int = 7,
         event_retention_days: int = 7,
+        quarantine_retention_days: int = 30,
     ) -> None:
         self.db_path = Path(db_path)
         self.idempotency_ttl_seconds = idempotency_ttl_hours * 3600
         self.trace_retention_seconds = trace_retention_days * 86400
         self.event_retention_seconds = event_retention_days * 86400
+        self.quarantine_retention_seconds = quarantine_retention_days * 86400
         self._lock = threading.RLock()
         self._closed = False
         self.db_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -222,29 +256,89 @@ class SQLiteStore:
                     ON reservations(day);
                 CREATE TABLE IF NOT EXISTS outbox (
                     event_id TEXT PRIMARY KEY,
-                    trace_id TEXT NOT NULL REFERENCES requests(trace_id) ON DELETE CASCADE,
+                    trace_id TEXT NOT NULL,
                     sequence INTEGER NOT NULL,
                     kind TEXT NOT NULL,
                     schema_version TEXT NOT NULL,
                     payload_json TEXT NOT NULL,
                     created_at REAL NOT NULL,
                     delivered_at REAL,
+                    delivery_attempts INTEGER NOT NULL DEFAULT 0,
+                    first_failed_at REAL,
+                    last_failed_at REAL,
+                    last_error TEXT,
+                    quarantined_at REAL,
                     UNIQUE(trace_id, sequence)
                 );
-                CREATE INDEX IF NOT EXISTS idx_outbox_pending
-                    ON outbox(delivered_at, created_at);
                 """
             )
             existing = conn.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()
-            if existing is not None and existing["value"] != SCHEMA_VERSION:
+            if existing is None:
+                conn.execute(
+                    "INSERT INTO schema_meta(key, value) VALUES('schema_version', ?)",
+                    (SCHEMA_VERSION,),
+                )
+            elif existing["value"] == "1":
+                self._migrate_outbox_v1(conn)
+                conn.execute(
+                    "UPDATE schema_meta SET value = ? WHERE key = 'schema_version'",
+                    (SCHEMA_VERSION,),
+                )
+            elif existing["value"] != SCHEMA_VERSION:
                 raise StoreError(
                     f"unsupported local store schema {existing['value']!r}; expected {SCHEMA_VERSION!r}"
                 )
             conn.execute(
-                "INSERT INTO schema_meta(key, value) VALUES('schema_version', ?) "
-                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-                (SCHEMA_VERSION,),
+                "CREATE INDEX IF NOT EXISTS idx_outbox_delivery "
+                "ON outbox(delivered_at, quarantined_at, created_at)"
             )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_outbox_quarantine ON outbox(quarantined_at)"
+            )
+
+    def _migrate_outbox_v1(self, conn: sqlite3.Connection) -> None:
+        """Decouple old outbox rows from request deletion and add delivery state."""
+
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(outbox)").fetchall()}
+        if "quarantined_at" in columns:
+            return
+        conn.execute("PRAGMA foreign_keys=OFF")
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("DROP INDEX IF EXISTS idx_outbox_pending")
+            conn.execute("ALTER TABLE outbox RENAME TO outbox_v1")
+            conn.execute(OUTBOX_TABLE_SQL)
+            conn.execute(
+                """
+                INSERT INTO outbox(
+                    event_id, trace_id, sequence, kind, schema_version, payload_json,
+                    created_at, delivered_at
+                )
+                SELECT event_id, trace_id, sequence, kind, schema_version, payload_json,
+                       created_at, delivered_at
+                FROM outbox_v1
+                """
+            )
+            conn.execute("DROP TABLE outbox_v1")
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_outbox_delivery "
+                "ON outbox(delivered_at, quarantined_at, created_at)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_outbox_quarantine ON outbox(quarantined_at)"
+            )
+            conn.execute("COMMIT")
+        except sqlite3.Error:
+            try:
+                conn.execute("ROLLBACK")
+            except sqlite3.Error:
+                pass
+            raise
+        finally:
+            try:
+                conn.execute("PRAGMA foreign_keys=ON")
+            except sqlite3.Error:
+                pass
 
     # ------------------------------------------------------------------ admission
     def begin_request(
@@ -540,54 +634,128 @@ class SQLiteStore:
         served_by: str,
         elapsed_ms: int,
         now: float | None = None,
+        now_fn: Callable[[], float] | None = None,
+        deadline_ms: int | None = None,
+        elapsed_fn: Callable[[], int] | None = None,
+        late: TerminalRecord | None = None,
     ) -> str:
-        moment = time.time() if now is None else now
+        """Commit the terminal state and its single outbox event.
+
+        When ``late`` is supplied, persistence time is included in the deadline:
+        the store re-checks elapsed time immediately before writing and again
+        after the commit. If the deadline has been exhausted, the terminal state,
+        stored body and outbox event are all 504 with no completion content.
+        """
+
+        moment = now_fn() if now_fn is not None else (time.time() if now is None else now)
         event_id = "evt_" + uuid.uuid4().hex
-        payload = self._outbox_payload(
-            trace_id=trace_id,
-            http_status=http_status,
-            terminal_code=terminal_code,
-            reason_code=reason_code,
-            served_by=served_by,
-            elapsed_ms=elapsed_ms,
-        )
-        body_json = canonical_json(response)
-        headers_json = canonical_json(headers)
-        with self._transaction() as conn:
-            request = conn.execute("SELECT state FROM requests WHERE trace_id = ?", (trace_id,)).fetchone()
-            if request is None:
-                raise StoreError(f"request {trace_id!r} does not exist")
-            if request["state"] == "completed":
-                raise StoreError(f"request {trace_id!r} is already completed")
-            conn.execute(
-                """
-                UPDATE requests SET state = 'completed', terminal_code = ?, reason_code = ?,
-                    http_status = ?, served_by = ?, response_json = ?, response_headers_json = ?,
-                    elapsed_ms = ?, completed_at = ?
-                WHERE trace_id = ?
-                """,
-                (
-                    terminal_code,
-                    reason_code,
-                    http_status,
-                    served_by,
-                    body_json,
-                    headers_json,
-                    elapsed_ms,
-                    moment,
-                    trace_id,
-                ),
+
+        def deadline_exhausted() -> bool:
+            return (
+                late is not None
+                and deadline_ms is not None
+                and elapsed_fn is not None
+                and elapsed_fn() >= deadline_ms
             )
-            sequence = conn.execute(
-                "SELECT COALESCE(MAX(sequence), 0) + 1 AS next FROM outbox WHERE trace_id = ?", (trace_id,)
-            ).fetchone()["next"]
-            conn.execute(
-                """
-                INSERT INTO outbox(event_id, trace_id, sequence, kind, schema_version, payload_json, created_at)
-                VALUES (?, ?, ?, 'request.completed', '1.0', ?, ?)
-                """,
-                (event_id, trace_id, sequence, canonical_json(payload), moment),
-            )
+
+        with self._lock:
+            late_chosen = deadline_exhausted()
+            if late_chosen and late is not None:
+                commit = late
+                commit_elapsed = elapsed_fn() if elapsed_fn is not None else elapsed_ms
+            else:
+                commit = TerminalRecord(
+                    http_status=http_status,
+                    body=response,
+                    headers=headers,
+                    terminal_code=terminal_code,
+                    reason_code=reason_code,
+                    served_by=served_by,
+                )
+                commit_elapsed = elapsed_ms
+            with self._transaction() as conn:
+                request = conn.execute("SELECT state FROM requests WHERE trace_id = ?", (trace_id,)).fetchone()
+                if request is None:
+                    raise StoreError(f"request {trace_id!r} does not exist")
+                if request["state"] == "completed":
+                    raise StoreError(f"request {trace_id!r} is already completed")
+                conn.execute(
+                    """
+                    UPDATE requests SET state = 'completed', terminal_code = ?, reason_code = ?,
+                        http_status = ?, served_by = ?, response_json = ?, response_headers_json = ?,
+                        elapsed_ms = ?, completed_at = ?
+                    WHERE trace_id = ?
+                    """,
+                    (
+                        commit.terminal_code,
+                        commit.reason_code,
+                        commit.http_status,
+                        commit.served_by,
+                        canonical_json(commit.body),
+                        canonical_json(commit.headers),
+                        commit_elapsed,
+                        moment,
+                        trace_id,
+                    ),
+                )
+                payload = self._outbox_payload(
+                    trace_id=trace_id,
+                    http_status=commit.http_status,
+                    terminal_code=commit.terminal_code,
+                    reason_code=commit.reason_code,
+                    served_by=commit.served_by,
+                    elapsed_ms=commit_elapsed,
+                )
+                sequence = conn.execute(
+                    "SELECT COALESCE(MAX(sequence), 0) + 1 AS next FROM outbox WHERE trace_id = ?", (trace_id,)
+                ).fetchone()["next"]
+                conn.execute(
+                    """
+                    INSERT INTO outbox(event_id, trace_id, sequence, kind, schema_version, payload_json, created_at)
+                    VALUES (?, ?, ?, 'request.completed', '1.0', ?, ?)
+                    """,
+                    (event_id, trace_id, sequence, canonical_json(payload), moment),
+                )
+
+            # The pre-write check catches a slow caller; the post-commit check
+            # catches a slow SQLite commit. A late primary result is corrected
+            # in one transaction with the same event_id, before this method
+            # releases the store lock or returns to the HTTP layer.
+            if not late_chosen and late is not None and deadline_exhausted():
+                correction_elapsed = elapsed_fn() if elapsed_fn is not None else elapsed_ms
+                correction_moment = now_fn() if now_fn is not None else moment
+                with self._transaction() as conn:
+                    conn.execute(
+                        """
+                        UPDATE requests SET terminal_code = ?, reason_code = ?, http_status = ?,
+                            served_by = ?, response_json = ?, response_headers_json = ?,
+                            elapsed_ms = ?, completed_at = ?
+                        WHERE trace_id = ?
+                        """,
+                        (
+                            late.terminal_code,
+                            late.reason_code,
+                            late.http_status,
+                            late.served_by,
+                            canonical_json(late.body),
+                            canonical_json(late.headers),
+                            correction_elapsed,
+                            correction_moment,
+                            trace_id,
+                        ),
+                    )
+                    payload = self._outbox_payload(
+                        trace_id=trace_id,
+                        http_status=late.http_status,
+                        terminal_code=late.terminal_code,
+                        reason_code=late.reason_code,
+                        served_by=late.served_by,
+                        elapsed_ms=correction_elapsed,
+                    )
+                    conn.execute(
+                        "UPDATE outbox SET payload_json = ? WHERE event_id = ?",
+                        (canonical_json(payload), event_id),
+                    )
         return event_id
 
     def _outbox_payload(
@@ -735,7 +903,8 @@ class SQLiteStore:
                 "SELECT * FROM reservations WHERE trace_id = ? ORDER BY created_at", (trace_id,)
             ).fetchall()
             outbox = conn.execute(
-                "SELECT event_id, sequence, kind, schema_version, created_at, delivered_at "
+                "SELECT event_id, sequence, kind, schema_version, created_at, delivered_at, "
+                "delivery_attempts, first_failed_at, last_failed_at, last_error, quarantined_at "
                 "FROM outbox WHERE trace_id = ? ORDER BY sequence",
                 (trace_id,),
             ).fetchall()
@@ -801,6 +970,11 @@ class SQLiteStore:
                     "schema_version": row["schema_version"],
                     "created_at": _iso(row["created_at"]),
                     "delivered_at": _iso(row["delivered_at"]),
+                    "delivery_attempts": row["delivery_attempts"],
+                    "first_failed_at": _iso(row["first_failed_at"]),
+                    "last_failed_at": _iso(row["last_failed_at"]),
+                    "last_error": row["last_error"],
+                    "quarantined_at": _iso(row["quarantined_at"]),
                 }
                 for row in outbox
             ],
@@ -808,37 +982,99 @@ class SQLiteStore:
         }
 
     # ------------------------------------------------------------------ outbox
+    @staticmethod
+    def _outbox_event(row: sqlite3.Row) -> dict[str, Any]:
+        try:
+            payload = json.loads(row["payload_json"])
+        except json.JSONDecodeError:
+            payload = {}
+        return {
+            "event_id": row["event_id"],
+            "trace_id": row["trace_id"],
+            "sequence": row["sequence"],
+            "kind": row["kind"],
+            "schema_version": row["schema_version"],
+            "payload": payload,
+            "created_at": _iso(row["created_at"]),
+            "delivery_attempts": row["delivery_attempts"],
+            "first_failed_at": _iso(row["first_failed_at"]),
+            "last_failed_at": _iso(row["last_failed_at"]),
+            "last_error": row["last_error"],
+            "quarantined_at": _iso(row["quarantined_at"]),
+        }
+
     def pending_outbox(self, *, limit: int = 100) -> list[dict[str, Any]]:
         with self._read() as conn:
             rows = conn.execute(
-                "SELECT event_id, trace_id, sequence, kind, schema_version, payload_json, created_at "
-                "FROM outbox WHERE delivered_at IS NULL ORDER BY created_at, trace_id, sequence LIMIT ?",
+                "SELECT event_id, trace_id, sequence, kind, schema_version, payload_json, created_at, "
+                "delivery_attempts, first_failed_at, last_failed_at, last_error, quarantined_at "
+                "FROM outbox WHERE delivered_at IS NULL AND quarantined_at IS NULL "
+                "ORDER BY created_at, trace_id, sequence LIMIT ?",
                 (limit,),
             ).fetchall()
-        events: list[dict[str, Any]] = []
-        for row in rows:
-            try:
-                payload = json.loads(row["payload_json"])
-            except json.JSONDecodeError:
-                payload = {}
-            events.append(
-                {
-                    "event_id": row["event_id"],
-                    "trace_id": row["trace_id"],
-                    "sequence": row["sequence"],
-                    "kind": row["kind"],
-                    "schema_version": row["schema_version"],
-                    "payload": payload,
-                    "created_at": _iso(row["created_at"]),
-                }
-            )
-        return events
+        return [self._outbox_event(row) for row in rows]
+
+    def quarantined_outbox(self, *, limit: int = 100) -> list[dict[str, Any]]:
+        with self._read() as conn:
+            rows = conn.execute(
+                "SELECT event_id, trace_id, sequence, kind, schema_version, payload_json, created_at, "
+                "delivery_attempts, first_failed_at, last_failed_at, last_error, quarantined_at "
+                "FROM outbox WHERE delivered_at IS NULL AND quarantined_at IS NOT NULL "
+                "ORDER BY quarantined_at, event_id LIMIT ?",
+                (limit,),
+            ).fetchall()
+        return [self._outbox_event(row) for row in rows]
 
     def mark_outbox_delivered(self, event_id: str, *, now: float | None = None) -> bool:
         moment = time.time() if now is None else now
         with self._transaction() as conn:
             cursor = conn.execute(
-                "UPDATE outbox SET delivered_at = ? WHERE event_id = ? AND delivered_at IS NULL",
+                "UPDATE outbox SET delivered_at = ?, last_error = NULL "
+                "WHERE event_id = ? AND delivered_at IS NULL AND quarantined_at IS NULL",
+                (moment, event_id),
+            )
+            return cursor.rowcount > 0
+
+    def mark_outbox_failed(
+        self,
+        event_id: str,
+        *,
+        error: str,
+        max_attempts: int = 5,
+        now: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Record a failed delivery; quarantine after the bounded retry budget."""
+
+        if max_attempts < 1:
+            raise StoreError("outbox retry budget must be positive")
+        moment = time.time() if now is None else now
+        with self._transaction() as conn:
+            row = conn.execute(
+                "SELECT delivery_attempts, delivered_at, quarantined_at, first_failed_at "
+                "FROM outbox WHERE event_id = ?",
+                (event_id,),
+            ).fetchone()
+            if row is None or row["delivered_at"] is not None or row["quarantined_at"] is not None:
+                return None
+            attempts = int(row["delivery_attempts"]) + 1
+            quarantined = attempts >= max_attempts
+            conn.execute(
+                "UPDATE outbox SET delivery_attempts = ?, last_error = ?, "
+                "first_failed_at = COALESCE(first_failed_at, ?), last_failed_at = ?, "
+                "quarantined_at = CASE WHEN ? THEN ? ELSE NULL END WHERE event_id = ?",
+                (attempts, error[:500], moment, moment, int(quarantined), moment, event_id),
+            )
+        return {"event_id": event_id, "attempts": attempts, "quarantined": quarantined}
+
+    def requeue_quarantined(self, event_id: str, *, now: float | None = None) -> bool:
+        """Operator action: give a quarantined event a fresh retry budget."""
+
+        moment = time.time() if now is None else now
+        with self._transaction() as conn:
+            cursor = conn.execute(
+                "UPDATE outbox SET quarantined_at = NULL, delivery_attempts = 0, "
+                "first_failed_at = NULL, last_failed_at = ?, last_error = 'REQUEUED_BY_OPERATOR' "
+                "WHERE event_id = ? AND delivered_at IS NULL AND quarantined_at IS NOT NULL",
                 (moment, event_id),
             )
             return cursor.rowcount > 0
@@ -847,13 +1083,29 @@ class SQLiteStore:
         moment = time.time() if now is None else now
         with self._transaction() as conn:
             idem = conn.execute("DELETE FROM idempotency WHERE expires_at <= ?", (moment,)).rowcount
+            response_cutoff = moment - self.idempotency_ttl_seconds
+            responses = conn.execute(
+                "UPDATE requests SET response_json = NULL, response_headers_json = NULL "
+                "WHERE created_at <= ? AND (response_json IS NOT NULL OR response_headers_json IS NOT NULL)",
+                (response_cutoff,),
+            ).rowcount
             trace_cutoff = moment - self.trace_retention_seconds
             requests = conn.execute("DELETE FROM requests WHERE created_at < ?", (trace_cutoff,)).rowcount
             events = conn.execute(
                 "DELETE FROM outbox WHERE created_at < ? AND delivered_at IS NOT NULL",
                 (moment - self.event_retention_seconds,),
             ).rowcount
-        return {"idempotency": idem, "requests": requests, "outbox": events}
+            quarantined = conn.execute(
+                "DELETE FROM outbox WHERE quarantined_at IS NOT NULL AND quarantined_at < ?",
+                (moment - self.quarantine_retention_seconds,),
+            ).rowcount
+        return {
+            "idempotency": idem,
+            "responses": responses,
+            "requests": requests,
+            "outbox": events,
+            "quarantined": quarantined,
+        }
 
     # ------------------------------------------------------------------ health
     def check_ready(self) -> tuple[bool, str]:
@@ -890,8 +1142,19 @@ class SQLiteStore:
             requests = conn.execute("SELECT COUNT(*) AS n FROM requests").fetchone()["n"]
             attempts = conn.execute("SELECT COUNT(*) AS n FROM attempts").fetchone()["n"]
             reservations = conn.execute("SELECT COUNT(*) AS n FROM reservations").fetchone()["n"]
-            outbox = conn.execute("SELECT COUNT(*) AS n FROM outbox WHERE delivered_at IS NULL").fetchone()["n"]
-        return {"requests": requests, "attempts": attempts, "reservations": reservations, "pending_outbox": outbox}
+            outbox = conn.execute(
+                "SELECT COUNT(*) AS n FROM outbox WHERE delivered_at IS NULL AND quarantined_at IS NULL"
+            ).fetchone()["n"]
+            quarantine = conn.execute(
+                "SELECT COUNT(*) AS n FROM outbox WHERE delivered_at IS NULL AND quarantined_at IS NOT NULL"
+            ).fetchone()["n"]
+        return {
+            "requests": requests,
+            "attempts": attempts,
+            "reservations": reservations,
+            "pending_outbox": outbox,
+            "quarantined_outbox": quarantine,
+        }
 
 
 def provider_or_attempt(attempt: sqlite3.Row) -> str:
