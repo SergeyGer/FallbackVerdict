@@ -68,9 +68,10 @@ Preview.3 addresses the independent review of preview.2's measurements,
 precheck and sampling. The full development study (48 answerable + 24 legacy
 safety controls, 144 direct P/F captures and 144 live R0/R1 requests) is
 measured on the local CPU host with the frozen pair, improved prompts and
-128-token cap. The final 120-answerable + 24-safety acceptance split remains
-**NOT RUN**; no stable `v1.0.0`, no R1 activation and no promotion PASS is
-claimed.
+128-token cap. The default active `config/routes.yaml` keeps the protected v1
+prompts; the v2 study profile is opt-in. The final 120-answerable + 24-safety
+acceptance split remains **NOT RUN**; no stable `v1.0.0`, no R1 activation and no
+promotion PASS is claimed.
 
 - [Preview.3 review response](docs/preview3-review-response.md) - finding-by-finding
   decisions, tests and original/new safety cases.

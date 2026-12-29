@@ -161,7 +161,6 @@ def _run_policy(
             "providers": snapshot.providers,
             "prompt_digests": snapshot.prompt_digests,
         }
-        pids = [process.pid, ollama_pid, *runner._process_tree(ollama_pid)]
         with httpx.Client(timeout=70.0, trust_env=False) as client:
             for warm_task, warm_text in runner.WARMUP_EXAMPLES:
                 key = f"basewarm-{run_id}-{policy_id}-{warm_task}-{secrets.token_hex(4)}"
@@ -173,6 +172,9 @@ def _run_policy(
             for index, case_id in enumerate(corpus["case_order"]):
                 if (case_id, policy_id) in done:
                     continue
+                # Recompute the process tree per request: a cold model runner may
+                # start after the gateway warm-up, and must be included in CPU.
+                pids = [process.pid, ollama_pid, *runner._process_tree(ollama_pid)]
                 before = runner._cpu_snapshot(pids)
                 request_id = f"base-{run_id}-{policy_id}-{index:04d}-{case_id}"
                 key = f"base-{run_id}-{index:04d}-{case_id}-{policy_id}"

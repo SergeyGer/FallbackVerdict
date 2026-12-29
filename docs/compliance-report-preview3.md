@@ -5,7 +5,9 @@
 experiments, the full development run, the baseline ladder, the R1 route analysis
 and the independent acceptance-sampling plan.
 **Release:** `v1.0.0-preview.3` (prerelease). **No stable `v1.0.0` is published.**
-**Active policy:** R0. R1 is not promoted; the baseline ladder is not active.
+**Active policy:** R0. The default active `config/routes.yaml` keeps the
+protected v1 prompts and v1 four-case evidence; the v2 prompts/1.5B-3B pair are
+the opt-in study profile. R1 is not promoted; the baseline ladder is not active.
 **Final acceptance study:** **NOT RUN**; no final seed/corpus; no acceptance case
 sent to a model.
 

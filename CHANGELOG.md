@@ -52,8 +52,10 @@ this project uses preview releases while the full model study is outstanding.
 - GitHub release tag `v1.0.0-preview.3`; Python distribution and `fv --version`
   are `1.0.0b3`; Studio package is `1.0.0-preview.3`; Docker image is `1.0.0b3`;
   study schema is `1.1`; corpus generator is `fallback-verdict-corpus-v2`.
-- Prompts v2 are frozen; local configs use `max_output_tokens: 128` and the
-  frozen 1.5B/3B pair defaults.
+- Prompts v2 are frozen for the opt-in study/baseline profiles; the default
+  active `config/routes.yaml` keeps the protected v1 prompts and v1 four-case
+  evidence. Local study profiles use `max_output_tokens: 128` and the frozen
+  1.5B/3B pair defaults. A final acceptance PASS would promote v2 separately.
 - The final 120-answerable + 24-safety acceptance corpus is **not generated or
   run**; no final seed is chosen; no stable `v1.0.0` or R1 activation.
 

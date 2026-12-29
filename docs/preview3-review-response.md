@@ -58,6 +58,15 @@ attempts. The legacy four cases remain in development as regressions; the new
 acceptance safety set is fresh. The old report is preserved, so the old
 `SAF-P-17..20` rows and `SAF-P-23/24` forbidden serves remain inspectable.
 
+## Active default vs study candidate
+
+The default active policy remains R0 with the protected preview.2 v1 prompts in
+`config/routes.yaml` / `config/prompts/default/` and the v1 four-case evidence.
+The preview.3 full study and baseline use the opt-in `routes.ollama.yaml` /
+`routes.baselines.yaml` with the v2 prompts and the 1.5B/3B pair. This keeps the
+protected-base comparison valid for the preview.3 PR; v2 becomes the default only
+after a reviewed final acceptance PASS.
+
 ## Constraints explicitly retained
 
 - No final acceptance corpus generated; no acceptance case sent to a model; no

@@ -920,7 +920,7 @@
       "id": "full-report",
       "label": "Full report",
       "media_type": "application/json",
-      "sha256": "635fe340dc090af2e7ed5a473ecfd4ddc1f77afbcfd32bdbe80f8690bacc6a1c",
+      "sha256": "755c0cf861a9379963fc1679fc61b972a1bdbac854a8d697bd2a1c327f2e04b0",
       "version": "1.0.0"
     },
     {
@@ -965,7 +965,7 @@
       "id": "regression-fixture-C014",
       "label": "C014 regression fixture",
       "media_type": "application/json",
-      "sha256": "67b01a3ccb89f4e2d55b1aeb52151bb1bbece55d5ee746b27d1d49ca78d1ad05",
+      "sha256": "3cb7f63d2172307dc8b3072bcffb5a693d1e4c47a9e6719db7457ccee70417e8",
       "version": "1.0.0"
     },
     {
@@ -994,7 +994,7 @@
   ],
   "policy_snapshots": {
     "R0": {
-      "digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+      "digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
       "id": "R0",
       "policy": {
         "attempt_timeout_ms": [
@@ -1032,7 +1032,7 @@
       }
     },
     "R1": {
-      "digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
+      "digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
       "id": "R1",
       "policy": {
         "attempt_timeout_ms": [
@@ -1587,7 +1587,7 @@
         "p50": 45,
         "p95": 111
       },
-      "policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+      "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
       "policy_id": "R0",
       "preventable_abstentions": 0,
       "safety_controls": {
@@ -2162,7 +2162,7 @@
         "p50": 111,
         "p95": 111
       },
-      "policy_digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
+      "policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
       "policy_id": "R1",
       "preventable_abstentions": 0,
       "safety_controls": {
@@ -2178,10 +2178,10 @@
       "wrong_served_rate": 0.25
     },
     "base_policy": "R0",
-    "base_policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+    "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
     "bundle_id": "four-cases",
     "candidate_policy": "R1",
-    "candidate_policy_digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
+    "candidate_policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
     "critical_wrong": [
       "C014"
     ],
@@ -2744,7 +2744,7 @@
             "p50": 45,
             "p95": 111
           },
-          "policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+          "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
           "policy_id": "R0",
           "preventable_abstentions": 0,
           "safety_controls": {
@@ -3319,7 +3319,7 @@
             "p50": 111,
             "p95": 111
           },
-          "policy_digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
+          "policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
           "policy_id": "R1",
           "preventable_abstentions": 0,
           "safety_controls": {
@@ -3335,10 +3335,10 @@
           "wrong_served_rate": 0.25
         },
         "base_policy": "R0",
-        "base_policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+        "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
         "bundle_id": "four-cases",
         "candidate_policy": "R1",
-        "candidate_policy_digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
+        "candidate_policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
         "critical_wrong": [
           "C014"
         ],
@@ -3929,7 +3929,7 @@
             "p50": 45,
             "p95": 111
           },
-          "policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+          "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
           "policy_id": "R0",
           "preventable_abstentions": 0,
           "safety_controls": {
@@ -4443,7 +4443,7 @@
             "p50": 45,
             "p95": 111
           },
-          "policy_digest": "9650c6caf46a4596142fb47e3b6a8f5317ef0770105076917a4f3ca274cbceb9",
+          "policy_digest": "ad2710f71d4059f2cb9d54c2ed0c5db1f0301fc9bf16a39d06b547a5a01d985b",
           "policy_id": "R1",
           "preventable_abstentions": 0,
           "safety_controls": {
@@ -4459,10 +4459,10 @@
           "wrong_served_rate": 0.25
         },
         "base_policy": "R0",
-        "base_policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+        "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
         "bundle_id": "four-cases",
         "candidate_policy": "R1",
-        "candidate_policy_digest": "9650c6caf46a4596142fb47e3b6a8f5317ef0770105076917a4f3ca274cbceb9",
+        "candidate_policy_digest": "ad2710f71d4059f2cb9d54c2ed0c5db1f0301fc9bf16a39d06b547a5a01d985b",
         "critical_wrong": [],
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "evidence_type": "authored_fixture",
@@ -5089,7 +5089,7 @@
             "p50": 45,
             "p95": 111
           },
-          "policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+          "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
           "policy_id": "R0",
           "preventable_abstentions": 0,
           "safety_controls": {
@@ -5541,7 +5541,7 @@
             "p50": 45,
             "p95": 45
           },
-          "policy_digest": "a3413f3a0b4b3b573e201df80329e519addc578c34c191395e1c664afa66ca51",
+          "policy_digest": "0c568589800643b3481c6e3567d502c6fa57a3d5d794d6663337303789affa81",
           "policy_id": "R1",
           "preventable_abstentions": 1,
           "safety_controls": {
@@ -5557,10 +5557,10 @@
           "wrong_served_rate": 0.25
         },
         "base_policy": "R0",
-        "base_policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+        "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
         "bundle_id": "four-cases",
         "candidate_policy": "R1",
-        "candidate_policy_digest": "a3413f3a0b4b3b573e201df80329e519addc578c34c191395e1c664afa66ca51",
+        "candidate_policy_digest": "0c568589800643b3481c6e3567d502c6fa57a3d5d794d6663337303789affa81",
         "critical_wrong": [],
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "evidence_type": "authored_fixture",
@@ -6234,7 +6234,7 @@
             "p50": 45,
             "p95": 111
           },
-          "policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+          "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
           "policy_id": "R0",
           "preventable_abstentions": 0,
           "safety_controls": {
@@ -6686,7 +6686,7 @@
             "p50": 45,
             "p95": 45
           },
-          "policy_digest": "abd96fbf4cf415e9839a3a8022859f8387f00f4dea3d720377a43fc043b61679",
+          "policy_digest": "b4f4961a2e545acc5f7f540671d8f5e1b8b7062726a33018c22fd5dd8624a8e8",
           "policy_id": "R1",
           "preventable_abstentions": 1,
           "safety_controls": {
@@ -6702,10 +6702,10 @@
           "wrong_served_rate": 0.25
         },
         "base_policy": "R0",
-        "base_policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
+        "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
         "bundle_id": "four-cases",
         "candidate_policy": "R1",
-        "candidate_policy_digest": "abd96fbf4cf415e9839a3a8022859f8387f00f4dea3d720377a43fc043b61679",
+        "candidate_policy_digest": "b4f4961a2e545acc5f7f540671d8f5e1b8b7062726a33018c22fd5dd8624a8e8",
         "critical_wrong": [],
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "evidence_type": "authored_fixture",

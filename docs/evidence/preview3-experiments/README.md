@@ -13,6 +13,10 @@ copy. No acceptance data was generated or sent to a model.
   in `pair-study/README.md`.
 - `lead/` — small lead probes of prompt v2 on 0.5B/1.5B/3B/7B (six development
   cases) with exact model outputs and timings.
+- `invalid-baseline-pids-20261229/` — the first baseline-ladder attempt, stopped
+  because its CPU process list was computed once per policy and missed a cold 3B
+  runner; preserved as an invalid measurement. The rerun recomputes the process
+  tree per request.
 - `invalid-contended-runs/` — two earlier full-study attempts that were
   invalidated by concurrent local experiments and preserved rather than
   published: `captures.json`, `run.json`, `run.log`. The valid frozen run is

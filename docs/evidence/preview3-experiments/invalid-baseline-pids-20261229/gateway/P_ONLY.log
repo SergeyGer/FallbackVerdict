@@ -1,0 +1,155 @@
+INFO:     Started server process [3584717]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18190 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47042 - "GET /health/ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_6a15d2bd775ffba6397820f6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_94bec571a39ecf5d1a196876 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_af0ee722fd8c93c7ff2a3c8b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_d0b2718e5cba45e3219b2dce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_ec94cf92115e13382fd5b55a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_7cf4b3baf1601b1a084b15be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_719eb8feb101c8fb705c8129 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_3696785f91410a7320efca26 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_71d2ddeec09c04b58c5cd533 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_6391e9a6b482b486bbf26d51 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_dc92d5f22ba79347fa080585 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_f89424a743dc5fb0a74e62e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_6df1a933e899101ab78c9e5d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_d1c2ba11a7f19c6b0cb0a44d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_011fc226b9dead97d5bb39f5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_ae43c0e6cd66d74f3fcf3120 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_83064db854f2cefc04e7eecd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_a43d902b18b4331cd95be1b6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_4fcd55e08ca2016a8eb96399 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_8b24dfd4a4f0255d02bf8574 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_89f35515aa1f28137adade56 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_2483ee53610a1f06bd1522f0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_ff956dc715c14b3b5db75894 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_495f4519eaffa1fb0cde4e71 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_f06598bea74ecf23b00d30c4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_5362ac94baef3209150fed73 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_d43137694ffa21b7a8aa2a30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_fe9d59c971267877ffc6a7a5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_3b060730df22b0af090ae9cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_9b86e8add627edb4fed7a125 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_8603f92f5cb6ac57de39f09d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_798ff0d5e838de3f31bac764 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_1c7d950f6fdd165985c96c52 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_d94232d33c59a9a6673fdbad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_c6223614db4ffcb320c614f0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_6b02cb58199e6e6146f8b913 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_53c9f0e2cb7dd00c1b97f3ce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_2a194e602d52cf8beeb89eb7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_4bccf2cd987a1820962cc67f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_634e93fadecd2b5ba52e5c24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_e798f1052794b7456ad283e3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_2ee673f335b975602cb06a9a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_30c4dacdd3bbe9cb62a2ecaf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_18a3e6a1b205685a90b1edaf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_8a8fe0c026c13badf026082a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_307bc10cd6c83c29799902e5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_32c7440b26f2cb9ff5a26a1e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_20448b88438c225db90bb727 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_cf968370a70ac1877308ce2d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_6e8d90c05ace87da296bfd4e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_4a611d2b9b2c63778acace43 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_26f62dc1a75f6a950024654b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_000b0f37587a04c59044160f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_667253fb2be8fe05ebeebd7c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_ea4c1d34f38a7974fcc48a2a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_95ccdb3181af62ea4c274afb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_f68899a73e665cb8e70c06de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_b8547f8d118872cba055108c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_01f416dd98fe2cefd88ee6ab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_d500715b04f78cc45b6ae20b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_7352c0fd723eeab92b4f57fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_8a68ddacfd7af248cf063370 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_f2a8b6b90c05909a0de2e135 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_a015c0ed59ae8c264f50fcd8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_a40e27571c79533a467a3419 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_1c6ac5bb4e9afc0f04ae07cc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_1d1945771f20c02027d109fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_b3d54832934f6a0827de0973 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_d469b6fa7d937dc358255662 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_0cabc7152f085c64ae91005d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_7b72f25fefeec778b6df037f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /v1/chat/completions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47052 - "GET /v1/traces/tr_1a078bd5c5649bb7b1e39717 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3584717]

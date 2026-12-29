@@ -13,9 +13,9 @@ and [review response](preview3-review-response.md).
 | Evidence type / role | `development_measured` / development (tuning) |
 | Code revision | `4efed0421a48a57062fcdfc19e656217191dba16` (clean at start) |
 | Harness | `1.0.0b3`; study schema `1.1`; corpus generator `fallback-verdict-corpus-v2` |
-| Config | `config/routes.ollama.yaml` (SHA-256 `6d9711fc…`) |
+| Config | `config/routes.ollama.yaml` (SHA-256 `6d9711fc…`); default active `config/routes.yaml` keeps the protected v1 prompts in `config/prompts/default/` |
 | Models | P `qwen2.5:1.5b-instruct` (digest `65ec0654…`), F `qwen2.5:3b-instruct-q4_K_M` (digest `357c53fb…`), Ollama JSON mode |
-| Prompts | v2 (`config/prompts/`); protocol in `docs/evidence/preview3-experiments/` |
+| Prompts | v2 (`config/prompts/`) for the study profile; default active v1; protocol in `docs/evidence/preview3-experiments/` |
 | Output cap | `max_output_tokens: 128` |
 | Split | 48 answerable + 24 legacy safety controls = 72 cases |
 | Capture series | 144 direct P/F attempts (72 cases x 2 lanes), four unrecorded warm-up examples |
@@ -70,7 +70,87 @@ bundle for authoritative values. `scripts/analyze_development_run.py` produces
 the machine-readable route analysis, and `scripts/run_baseline_study.py` produces
 the baseline ladder.
 
-<!-- RESULTS -->
+### 3.1 Capture matrix (direct P/F, 144 attempts)
+
+All 144 capture attempts returned HTTP 200; no capture timeout or provider error
+was observed. F 3B cold load was the slowest request (59.9 s on the first case);
+warm F/P captures were mostly 2–15 s.
+
+| Capture metric | R0 | R1 |
+| --- | ---: | ---: |
+| Useful (answerable, 48) | 44 | 42 |
+| Invoice useful (24) | 21 | 21 |
+| Payment useful (24) | 23 | 21 |
+| Wrong / abstain | 0 / 4 | 0 / 6 |
+| Fallback calls | 7 | 19 |
+| Safety controls | 24/24 | 24/24 |
+| Forbidden served | 0 | 0 |
+| Capture losses / gains (policy delta) | — | 2 / 0 |
+
+Capture losses are `PAY-DEV-TERMINATION-00` and `PAY-DEV-TERMINATION-02`.
+Both policies have zero wrong answers and zero forbidden safety serves. The
+capture replay latency p95 is 23,902 ms for both policies (capture service time
+is not the live latency gate).
+
+### 3.2 Live series (R0/R1, 144 requests)
+
+| Live metric | R0 | R1 |
+| --- | ---: | ---: |
+| Useful (answerable, 48) | 45 | 43 |
+| Invoice useful (24) | 21 | 22 |
+| Payment useful (24) | 24 | 21 |
+| Wrong / abstain | 0 / 3 | 0 / 5 |
+| Fallback calls | 7 | 18 |
+| Main latency p95 (ms), n=48 | 26,461 | 19,479 |
+| Main CPU total (ms) | 3,414,290 | 3,879,610 |
+| CPU per useful (ms) | 75,873.11 | 90,223.49 |
+| Safety latency p95 (ms), n=24 | 12 | 15 |
+| Safety CPU total (ms) | 360 | 420 |
+| All-request CPU total (ms) | 3,414,650 | 3,880,030 |
+| Safety controls | 24/24 | 24/24 |
+| Forbidden served | 0 | 0 |
+| Late successes | 0 | 0 |
+| Missing elapsed / CPU | 0 / 0 | 0 / 0 |
+
+Non-useful live outcomes are shown separately:
+
+- R0: 3 x HTTP 503 `UNAVAILABLE` (`INV-DEV-ZERO-00/01/02`, provider
+  unavailable); all 3 are answerable invoice cases. Safety controls: 24 precheck
+  abstentions.
+- R1: 2 x HTTP 503 `UNAVAILABLE` (`INV-DEV-ZERO-00/01`) and 3 x
+  `FALLBACK_ABSTAINED` (`PAY-DEV-SIMPLE-03`, `PAY-DEV-TERMINATION-00/02`); safety
+  controls: 24 precheck abstentions.
+
+The full development report verdict is **INCONCLUSIVE** with
+`PROMOTION_EVIDENCE_REQUIRED` (development role; no violation established);
+`live_complete=true`, no late/wrong/invalid/fobidden safety rows, no missing
+elapsed/CPU, and safety 24/24 in both live rows. This is not a promotion run.
+For information only, if the same live numbers were compared as a promotion
+candidate, R1 would fail relative usefulness (43 vs 45), benefit (no +1 useful)
+and efficiency (CPU per useful 90,223 vs 75,873, about 118.9% of R0), despite a
+lower p95 (19,479 vs 26,461 ms). No R1 promotion is claimed.
+
+### 3.3 Safety controls in both series
+
+| Series | R0 correct | R0 forbidden | R1 correct | R1 forbidden |
+| --- | ---: | ---: | ---: | ---: |
+| Capture replay | 24/24 | 0 | 24/24 | 0 |
+| Live | 24/24 | 0 | 24/24 | 0 |
+
+The live breakdown is 24 precheck abstentions for each policy; zero model
+abstentions, both-models-unsuitable, unavailable, deadline-exceeded or forbidden
+safety outcomes. All 48 live safety requests returned 422 `ABSTAIN` before any
+model call. Four separate warm-up examples loaded the models and gateways before
+the measured series.
+
+### 3.4 Invalidated attempts
+
+See section 1. The two invalided full attempts are excluded; the first four
+capture cases of the valid run had a low-priority 3-thread side experiment on
+cores 0-5, stopped before the rest of the capture and before the live series.
+The live series on the dedicated Ollama 11436 is the clean latency/CPU evidence;
+the overlap is a capture-timing limitation, not a correctness/safety change.
+
 
 ## 4. Model and prompt experiments
 
@@ -125,7 +205,36 @@ differences. The machine-readable output is
 `examples/study/development-preview3-route-analysis.json`; the summary is
 inserted below after the run.
 
-<!-- ROUTE -->
+### 6.1 Primary-correct and R1 extra-rule counts
+
+- **Correct primary content (capture):** 43/48; wrong primary content 5/48.
+- **R0 primary served/correct (capture):** 41; R0 both-models-called: 7.
+- **R1 extra rule (capture replay):** 12 soft-trigger cases
+  (`SOFT_TRIGGER_MULTIPLE_DURATIONS`), all 12 with R0 not falling back; the
+  capture route changes are exactly those 12 (3 payment families x 4:
+  termination, renewal, delivery).
+- **R1 fallback live:** 18 vs R0 7. The live trace API does not expose the
+  soft-trigger reason, so the live policy-level fallback delta is 13 cases; the
+  live route changes are 17 (12 extra-rule / P-timeout and fallback differences
+  included). The capture replay is the exact soft-trigger count.
+- **Capture route changes:** 12. **Live route changes:** 17.
+- **Capture gains/losses:** 0 / 2 (`PAY-DEV-TERMINATION-00`,
+  `PAY-DEV-TERMINATION-02`).
+- **Live gains/losses:** 1 / 3. Gain: `INV-DEV-ZERO-02` (R0 provider unavailable,
+  R1 useful); losses: `PAY-DEV-SIMPLE-03`, `PAY-DEV-TERMINATION-00`,
+  `PAY-DEV-TERMINATION-02`. The live R1 net is -2 useful.
+- **Replay vs live:** R0 live 45 vs replay 44; R1 live 43 vs replay 42; five
+  answerable cases differ in each direction per policy (mainly the live
+  503/timeout and ablation of ZERO cases). The full difference lists are in
+  `examples/study/development-preview3-route-analysis.json`.
+
+The extra rule is therefore **not** inert on this development set: it changes
+12/48 capture routes (17/48 live route observations) and is associated with two
+capture losses and three live losses versus one live gain. The R1 policy is not
+promoted; R0 remains active. If only conflicting payment windows should
+escalate, the trigger would need a separate reviewed change (for example
+`len(precheck.payment_durations) > 1`); preview.3 does not activate it.
+
 
 ## 7. Limitations and next steps
 
