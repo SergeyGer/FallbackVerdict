@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from fallback_verdict import __version__ as HARNESS_VERSION
 from fallback_verdict.policy import PolicyRegistry
 from fallback_verdict.utils import canonical_json
 from fallback_verdict_eval.evidence import (
@@ -169,7 +170,7 @@ def main() -> None:
         "evidence_type": "authored_fixture",
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "spec_version": "1.0",
-        "harness_version": "1.0.0",
+        "harness_version": HARNESS_VERSION,
         "license": "Apache-2.0",
         "provenance": (
             "Authored for FallbackVerdict specification v1.0 sections 01 and 09. Not a measured "

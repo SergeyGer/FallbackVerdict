@@ -227,3 +227,192 @@ def test_prune_removes_expired_idempotency_but_keeps_recent_trace(tmp_path: Path
     assert pruned["requests"] == 1
     assert store.get_trace_for("tr_prune", CALLER) is None
     store.close()
+
+
+def _complete(
+    store: SQLiteStore,
+    *,
+    trace_id: str,
+    now: float,
+    status: int = 200,
+    served_by: str = "primary",
+    terminal: str = "ANSWER",
+    reason: str = "PRIMARY_ACCEPTED",
+) -> str:
+    return store.complete_request(
+        trace_id=trace_id,
+        http_status=status,
+        response={"demo": "saved-answer"},
+        headers={"X-Trace-Id": trace_id},
+        terminal_code=terminal,
+        reason_code=reason,
+        served_by=served_by,
+        elapsed_ms=20,
+        now=now,
+    )
+
+
+def _response_body(store: SQLiteStore, trace_id: str):
+    import sqlite3
+
+    with sqlite3.connect(store.db_path) as conn:
+        return conn.execute(
+            "SELECT response_json, response_headers_json FROM requests WHERE trace_id = ?",
+            (trace_id,),
+        ).fetchone()
+
+
+def test_response_body_expires_at_24h_while_trace_survives(tmp_path: Path) -> None:
+    store = _store(tmp_path, idempotency_ttl_hours=24, trace_retention_days=7)
+    _admit(store, trace_id="tr_body", key="body-0123456789", now=1_000_000.0)
+    _complete(store, trace_id="tr_body", now=1_000_000.02)
+    before = _response_body(store, "tr_body")
+    assert before is not None and "saved-answer" in before[0]
+
+    pruned = store.prune(now=1_000_000.0 + 24 * 3600 - 1)
+    assert pruned["idempotency"] == 0 and pruned["responses"] == 0
+    assert "saved-answer" in (_response_body(store, "tr_body")[0] or "")
+
+    pruned = store.prune(now=1_000_000.0 + 24 * 3600)
+    assert pruned["idempotency"] == 1 and pruned["responses"] == 1
+    after = _response_body(store, "tr_body")
+    assert after == (None, None)
+    trace = store.get_trace_for("tr_body", CALLER)
+    assert trace is not None and trace["state"] == "completed"
+    assert trace["terminal_code"] == "ANSWER"
+
+    later = store.prune(now=1_000_000.0 + 25 * 3600)
+    assert later["idempotency"] == 0 and later["responses"] == 0
+    assert store.get_trace_for("tr_body", CALLER) is not None
+    store.close()
+
+
+def test_response_scrub_and_idempotency_survive_restart(tmp_path: Path) -> None:
+    store = _store(tmp_path, idempotency_ttl_hours=24, trace_retention_days=7)
+    _admit(store, trace_id="tr_restart", key="restart-0123456789", now=1_000_000.0)
+    _complete(store, trace_id="tr_restart", now=1_000_000.02)
+    store.close()
+
+    reopened = _store(tmp_path, idempotency_ttl_hours=24, trace_retention_days=7)
+    assert reopened.begin_request(
+        trace_id="tr_check",
+        caller_id=CALLER.caller_id,
+        idempotency_key="restart-0123456789",
+        request_digest="other",
+        policy_id="R0",
+        policy_digest="policy-digest",
+        task="invoice_due_v1",
+        deadline_ms=30000,
+        now=1_000_000.0 + 24 * 3600 + 1,
+    ).kind == "new"
+    pruned = reopened.prune(now=1_000_000.0 + 25 * 3600)
+    assert pruned["responses"] >= 1
+    assert _response_body(reopened, "tr_restart") == (None, None)
+    assert reopened.get_trace_for("tr_restart", CALLER) is not None
+    reopened.close()
+
+
+def test_pending_outbox_survives_request_prune_and_restart(tmp_path: Path) -> None:
+    store = _store(tmp_path, idempotency_ttl_hours=24, trace_retention_days=7, event_retention_days=7)
+    _admit(store, trace_id="tr_event", key="event-0123456789", now=1_000_000.0)
+    event_id = _complete(store, trace_id="tr_event", now=1_000_000.02)
+    pending = store.pending_outbox()
+    assert [event["event_id"] for event in pending] == [event_id]
+    store.prune(now=1_000_000.0 + 8 * 86400)
+    assert store.get_trace_for("tr_event", CALLER) is None
+    assert [event["event_id"] for event in store.pending_outbox()] == [event_id]
+    store.close()
+
+    reopened = _store(tmp_path, idempotency_ttl_hours=24, trace_retention_days=7, event_retention_days=7)
+    assert [event["event_id"] for event in reopened.pending_outbox()] == [event_id]
+    assert reopened.mark_outbox_delivered(event_id) is True
+    assert reopened.pending_outbox() == []
+    reopened.close()
+
+
+def test_outbox_quarantine_after_five_failures_requeue_and_delivery_keeps_id(tmp_path: Path) -> None:
+    from fallback_verdict.worker import OutboxWorker
+
+    store = _store(tmp_path, idempotency_ttl_hours=24, trace_retention_days=7)
+    _admit(store, trace_id="tr_quarantine", key="quarantine-0123456789", now=1_000_000.0)
+    event_id = _complete(store, trace_id="tr_quarantine", now=1_000_000.02)
+
+    async def failing(_event):
+        raise RuntimeError("subscriber offline")
+
+    worker = OutboxWorker(store, sink=failing, max_delivery_attempts=5)
+    import asyncio
+
+    for _ in range(4):
+        assert asyncio.run(worker.run_once()) == 0
+        assert len(store.pending_outbox()) == 1
+        assert store.quarantined_outbox() == []
+    asyncio.run(worker.run_once())
+    assert store.pending_outbox() == []
+    quarantined = store.quarantined_outbox()
+    assert len(quarantined) == 1
+    assert quarantined[0]["event_id"] == event_id
+    assert quarantined[0]["delivery_attempts"] == 5
+    assert "subscriber offline" in quarantined[0]["last_error"]
+
+    store.prune(now=1_000_000.0 + 8 * 86400)
+    assert [event["event_id"] for event in store.quarantined_outbox()] == [event_id]
+    assert store.requeue_quarantined(event_id) is True
+    assert [event["event_id"] for event in store.pending_outbox()] == [event_id]
+
+    received = []
+
+    async def recovered(event):
+        received.append(event)
+
+    assert asyncio.run(OutboxWorker(store, sink=recovered).run_once()) == 1
+    assert [event["event_id"] for event in received] == [event_id]
+    assert store.pending_outbox() == []
+    store.close()
+
+
+def test_v1_outbox_schema_migrates_without_losing_pending_event(tmp_path: Path) -> None:
+    import sqlite3
+
+    path = tmp_path / "legacy.sqlite3"
+    store = SQLiteStore(path)
+    _admit(store, trace_id="tr_legacy", key="legacy-0123456789", now=1_000_000.0)
+    event_id = _complete(store, trace_id="tr_legacy", now=1_000_000.02)
+    store.close()
+
+    with sqlite3.connect(path) as conn:
+        conn.execute("PRAGMA foreign_keys=OFF")
+        conn.execute("DROP INDEX IF EXISTS idx_outbox_delivery")
+        conn.execute("DROP INDEX IF EXISTS idx_outbox_quarantine")
+        conn.execute("ALTER TABLE outbox RENAME TO outbox_v2")
+        conn.execute(
+            """
+            CREATE TABLE outbox (
+                event_id TEXT PRIMARY KEY,
+                trace_id TEXT NOT NULL REFERENCES requests(trace_id) ON DELETE CASCADE,
+                sequence INTEGER NOT NULL,
+                kind TEXT NOT NULL,
+                schema_version TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                delivered_at REAL,
+                UNIQUE(trace_id, sequence)
+            )
+            """
+        )
+        conn.execute(
+            "INSERT INTO outbox(event_id, trace_id, sequence, kind, schema_version, payload_json, created_at, delivered_at) "
+            "SELECT event_id, trace_id, sequence, kind, schema_version, payload_json, created_at, delivered_at FROM outbox_v2"
+        )
+        conn.execute("DROP TABLE outbox_v2")
+        conn.execute("UPDATE schema_meta SET value = '1' WHERE key = 'schema_version'")
+        conn.commit()
+
+    migrated = SQLiteStore(path)
+    assert [event["event_id"] for event in migrated.pending_outbox()] == [event_id]
+    assert migrated.quarantined_outbox() == []
+    with sqlite3.connect(path) as conn:
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(outbox)")}
+        assert {"quarantined_at", "delivery_attempts", "last_error"} <= columns
+        assert conn.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()[0] == "2"
+    migrated.close()

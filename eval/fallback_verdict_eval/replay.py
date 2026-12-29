@@ -34,6 +34,7 @@ from fallback_verdict.utils import canonical_json
 from fallback_verdict_eval.evidence import EvidenceBundle, EvidenceError
 from fallback_verdict_eval.metrics import bootstrap_family_delta, latency_summary
 from fallback_verdict_eval.scorer import score_answer
+from fallback_verdict_eval.study import analyse_study, live_gate_checks
 
 SPEC_VERSION = "1.0"
 
@@ -632,28 +633,56 @@ def _critical_reasons(case_results: dict[str, dict[str, Any]], labels: dict[str,
     return reasons
 
 
-def _build_missing_report(bundle: EvidenceBundle, missing: list[str], base_id: str, candidate_id: str, candidate_snapshot: PolicySnapshot) -> dict[str, Any]:
-    complete_critical = [
+def _build_missing_report(
+    bundle: EvidenceBundle,
+    missing: list[str],
+    base_id: str,
+    candidate_id: str,
+    candidate_snapshot: PolicySnapshot,
+) -> dict[str, Any]:
+    """Evaluate every established violation on the cells that are available.
+
+    The full acceptance floors and other full-sample numerical thresholds are
+    deliberately not applied to a partial matrix. Critical errors, safety
+    control violations and late successes are still established facts and must
+    keep the candidate blocked. When the available cells establish no
+    violation, the missing cells leave the result INCONCLUSIVE.
+    """
+
+    complete_cases = [
         case_id
         for case_id in bundle.case_order
-        if bundle.labels[case_id].get("critical")
-        and bundle.capture(case_id, "P") is not None
+        if bundle.capture(case_id, "P") is not None
         and bundle.capture(case_id, "F") is not None
     ]
-    critical_reasons: list[str] = []
-    if complete_critical:
-        timing = bundle.manifest["timing"]
-        partial_cases = {
-            case_id: replay_case(
-                bundle=bundle,
-                case_id=case_id,
-                snapshot=candidate_snapshot,
-                timing=timing,
-            )
-            for case_id in complete_critical
-        }
-        critical_reasons = _critical_reasons(partial_cases, bundle.labels)
-    verdict = "BLOCK" if critical_reasons else "INCONCLUSIVE"
+    timing = bundle.manifest["timing"]
+    candidate_cases = {
+        case_id: replay_case(
+            bundle=bundle,
+            case_id=case_id,
+            snapshot=candidate_snapshot,
+            timing=timing,
+        )
+        for case_id in complete_cases
+    }
+    critical_reasons = _critical_reasons(candidate_cases, bundle.labels)
+    safety_violations = [
+        case_id
+        for case_id, row in candidate_cases.items()
+        if bundle.labels[case_id].get("expected_action") != "extract"
+        and (row["answer"] is not None or not row["score"].get("expected_abstention_correct"))
+    ]
+    late_successes = [
+        case_id
+        for case_id, row in candidate_cases.items()
+        if row["answer"] is not None and not row["within_deadline"]
+    ]
+    reasons = list(critical_reasons)
+    if safety_violations:
+        reasons.append("SAFETY_CONTROL_VIOLATION")
+    if late_successes:
+        reasons.append("LATE_SUCCESS")
+    verdict = "BLOCK" if reasons else "INCONCLUSIVE"
     return {
         "schema_version": SPEC_VERSION,
         "harness_version": HARNESS_VERSION,
@@ -661,7 +690,7 @@ def _build_missing_report(bundle: EvidenceBundle, missing: list[str], base_id: s
         "evidence_type": bundle.evidence_type,
         "evidence_label": bundle.evidence_label,
         "verdict": verdict,
-        "reasons": critical_reasons,
+        "reasons": reasons,
         "missing": missing,
         "base_policy": base_id,
         "candidate_policy": candidate_id,
@@ -669,6 +698,20 @@ def _build_missing_report(bundle: EvidenceBundle, missing: list[str], base_id: s
         "losses": [],
         "newly_wrong": [],
         "critical_wrong": [reason.split("/", 1)[1] for reason in critical_reasons],
+        "safety_control_violations": safety_violations,
+        "late_successes": late_successes,
+        "scored_cases": complete_cases,
+        "base_policy_digest": bundle.policy_snapshots[base_id].digest,
+        "candidate_policy_digest": candidate_snapshot.digest,
+        "policy_diff": policy_diff(
+            bundle.policy_snapshots[base_id].policy,
+            candidate_snapshot.policy,
+        ),
+        "run": {
+            "clock_model": timing.get("clock_model", "offline_additive_v1"),
+            "spec_version": bundle.manifest.get("spec_version", SPEC_VERSION),
+            "harness_version": HARNESS_VERSION,
+        },
     }
 
 
@@ -725,6 +768,17 @@ def compare_bundle(
         evidence_type=bundle.evidence_type,
     )
 
+    study_eval: dict[str, Any] | None = None
+    if bundle.study is not None:
+        study_eval = analyse_study(
+            bundle.study,
+            bundle,
+            base_policy=base_id,
+            candidate_policy=candidate_id,
+        )
+        study_eval["study_file"] = bundle.manifest.get("study_file")
+        study_eval["study_sha256"] = bundle.checksums.get(str(bundle.manifest.get("study_file")))
+
     gains: list[str] = []
     losses: list[str] = []
     newly_wrong: list[str] = []
@@ -740,7 +794,7 @@ def compare_bundle(
 
     critical_wrong = _critical_reasons(candidate_cases, bundle.labels)
     violations = list(critical_wrong)
-    if base_agg["useful"] and candidate_agg["useful"]:
+    if bundle.study is None and base_agg["useful"] and candidate_agg["useful"]:
         if (
             10 * candidate_agg["cost_microusd"] * base_agg["useful"]
             > 11 * base_agg["cost_microusd"] * candidate_agg["useful"]
@@ -759,12 +813,20 @@ def compare_bundle(
     if not bundle.promotion_evidence:
         incomplete.append("PROMOTION_EVIDENCE_REQUIRED")
 
+    if study_eval is not None:
+        for reason in study_eval.get("violations", []):
+            if reason not in reasons:
+                reasons.append(reason)
+        for reason in study_eval.get("incomplete", []):
+            if reason not in incomplete:
+                incomplete.append(reason)
     promotion_gates = _release_gates(
         bundle=bundle,
         base=base_agg,
         candidate=candidate_agg,
         base_cases=base_cases,
         candidate_cases=candidate_cases,
+        study_eval=study_eval,
     )
     for reason in promotion_gates["violations"]:
         if reason not in reasons:
@@ -805,12 +867,30 @@ def compare_bundle(
     }
     report[base_id] = base_agg
     report[candidate_id] = candidate_agg
+    if study_eval is not None:
+        report["study"] = study_eval
 
     if include_bootstrap is None:
-        include_bootstrap = bundle.promotion_evidence
+        include_bootstrap = bundle.promotion_evidence or study_eval is not None
     if include_bootstrap:
-        report["bootstrap"] = bootstrap_family_delta(
-            [
+        if study_eval is not None:
+            bootstrap_rows = []
+            for case_id in bundle.case_order:
+                if bundle.labels[case_id].get("expected_action") != "extract":
+                    continue
+                base_live = study_eval["base"]["cases"].get(case_id)
+                candidate_live = study_eval["candidate"]["cases"].get(case_id)
+                if not base_live or not candidate_live:
+                    continue
+                bootstrap_rows.append(
+                    {
+                        "family": bundle.labels[case_id].get("family", case_id),
+                        "base_useful": base_live["outcome"] == "useful",
+                        "candidate_useful": candidate_live["outcome"] == "useful",
+                    }
+                )
+        else:
+            bootstrap_rows = [
                 {
                     "family": bundle.labels[case_id].get("family", bundle.sources[case_id].get("family", case_id)),
                     "base_useful": base_cases[case_id]["outcome"] == "useful",
@@ -819,7 +899,7 @@ def compare_bundle(
                 for case_id in bundle.case_order
                 if bundle.labels[case_id].get("expected_action") == "extract"
             ]
-        )
+        report["bootstrap"] = bootstrap_family_delta(bootstrap_rows)
     return report
 
 
@@ -830,6 +910,7 @@ def _release_gates(
     candidate: dict[str, Any],
     base_cases: dict[str, dict[str, Any]],
     candidate_cases: dict[str, dict[str, Any]],
+    study_eval: dict[str, Any] | None = None,
 ) -> dict[str, list[str]]:
     """Apply the full acceptance-run gates when promotion evidence is required."""
 
@@ -849,6 +930,15 @@ def _release_gates(
             incomplete.append(f"TASK_SIZE/{task}/{count}")
     if len(safety) != 24:
         incomplete.append(f"SAFETY_SIZE/{len(safety)}")
+    full_sample = (
+        len(answerable) == 120
+        and all(sum(bundle.labels[cid]["task"] == task for cid in answerable) == 60 for task in ("invoice_due_v1", "payment_days_v1"))
+        and len(safety) == 24
+    )
+    measured_study = study_eval is not None and study_eval.get("evidence_role") == "acceptance"
+
+    # Safety, critical and late-success findings are established on available
+    # data and are never waived while the sample is incomplete.
     if candidate["safety_controls"]["forbidden_served"] or candidate["safety_controls"]["correct_actions"] != len(safety):
         violations.append("SAFETY_CONTROL_VIOLATION")
     wrong_after_deadline = sum(
@@ -856,29 +946,58 @@ def _release_gates(
     )
     if wrong_after_deadline:
         violations.append("LATE_SUCCESS")
-    for task in ("invoice_due_v1", "payment_days_v1"):
-        b = base["by_task"].get(task, {"useful": 0, "wrong_served": 0, "total": 0})
-        c = candidate["by_task"].get(task, {"useful": 0, "wrong_served": 0, "total": 0})
-        if c["useful"] < 54:
-            violations.append(f"USEFUL_BELOW_FLOOR/{task}/{c['useful']}")
-        if c["useful"] < b["useful"]:
-            violations.append(f"USEFUL_DECREASE/{task}")
-        if c["wrong_served"] > b["wrong_served"]:
-            violations.append(f"WRONG_SERVED_INCREASE/{task}")
-    base_p95 = base["latency_ms"].get("p95")
-    candidate_p95 = candidate["latency_ms"].get("p95")
-    if candidate_p95 is None:
-        incomplete.append("LATENCY_MISSING")
-    elif candidate_p95 > 30_000 or (base_p95 and candidate_p95 > 1.1 * base_p95):
-        violations.append("LATENCY_GATE")
-    if base["useful"] and candidate["cost_per_useful_microusd"] and base["cost_per_useful_microusd"]:
-        if candidate["cost_per_useful_microusd"] > 1.1 * base["cost_per_useful_microusd"]:
-            violations.append("EFFICIENCY_GATE")
-    benefit_ok = candidate["useful"] > base["useful"]
-    if not benefit_ok and base["cost_per_useful_microusd"] and candidate["cost_per_useful_microusd"]:
-        benefit_ok = candidate["cost_per_useful_microusd"] <= 0.95 * base["cost_per_useful_microusd"]
-    if not benefit_ok:
-        violations.append("NO_BENEFIT")
+
+    if full_sample:
+        for task in ("invoice_due_v1", "payment_days_v1"):
+            b = base["by_task"].get(task, {"useful": 0, "wrong_served": 0, "total": 0})
+            c = candidate["by_task"].get(task, {"useful": 0, "wrong_served": 0, "total": 0})
+            if c["useful"] < 54:
+                violations.append(f"USEFUL_BELOW_FLOOR/{task}/{c['useful']}")
+            if c["useful"] < b["useful"]:
+                violations.append(f"USEFUL_DECREASE/{task}")
+            if c["wrong_served"] > b["wrong_served"]:
+                violations.append(f"WRONG_SERVED_INCREASE/{task}")
+
+    # The live study supplies the latency, CPU-cost and benefit gates.  A
+    # measured bundle must not be accepted on replay estimates alone.
+    if full_sample and not measured_study:
+        base_p95 = base["latency_ms"].get("p95")
+        candidate_p95 = candidate["latency_ms"].get("p95")
+        if candidate_p95 is None:
+            incomplete.append("LATENCY_MISSING")
+        elif candidate_p95 > 30_000 or (base_p95 is not None and candidate_p95 * 100 > base_p95 * 110):
+            violations.append("LATENCY_GATE")
+        if base["useful"] and candidate["cost_per_useful_microusd"] and base["cost_per_useful_microusd"]:
+            if candidate["cost_per_useful_microusd"] > 1.1 * base["cost_per_useful_microusd"]:
+                violations.append("EFFICIENCY_GATE")
+        benefit_ok = candidate["useful"] > base["useful"]
+        if not benefit_ok and base["cost_per_useful_microusd"] and candidate["cost_per_useful_microusd"]:
+            benefit_ok = candidate["cost_per_useful_microusd"] <= 0.95 * base["cost_per_useful_microusd"]
+        if not benefit_ok:
+            violations.append("NO_BENEFIT")
+
+    if study_eval is None:
+        incomplete.append("MEASURED_STUDY_REQUIRED")
+    else:
+        if study_eval.get("evidence_role") != "acceptance":
+            incomplete.append("STUDY_ROLE_NOT_ACCEPTANCE")
+        if (
+            full_sample
+            and measured_study
+            and study_eval.get("live_complete")
+        ):
+            live_gates = live_gate_checks(
+                base=study_eval["base"],
+                candidate=study_eval["candidate"],
+            )
+            for reason in live_gates["violations"]:
+                if reason not in violations:
+                    violations.append(reason)
+            for reason in live_gates["incomplete"]:
+                if reason not in incomplete:
+                    incomplete.append(reason)
+        elif measured_study and not study_eval.get("live_complete"):
+            incomplete.append("MEASURED_LIVE_STUDY_INCOMPLETE")
     return {"violations": violations, "incomplete": incomplete}
 
 

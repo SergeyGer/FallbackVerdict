@@ -15,6 +15,7 @@ from fallback_verdict.utils import canonical_json, sha256_bytes
 from fallback_verdict_eval.scorer import LabelError, validate_label
 
 BUNDLE_SCHEMA_VERSION = "1.0"
+OPTIONAL_STUDY_FILE = "study.json"
 REQUIRED_PAYLOAD_FILES = (
     "manifest.json",
     "sources.json",
@@ -143,6 +144,7 @@ class EvidenceBundle:
     policy_snapshots: dict[str, PolicySnapshot]
     expected_report: dict[str, Any]
     checksums: dict[str, str]
+    study: dict[str, Any] | None = None
 
     @property
     def case_order(self) -> list[str]:
@@ -241,6 +243,14 @@ def load_bundle(root: str | Path, *, verify_integrity: bool = True) -> EvidenceB
         checksums = verify_checksums(root)
     manifest, sources, captures, labels, policies_raw = _load_manifest_policy_data(root)
     expected_report = _require_mapping(load_json_strict(root / "expected_report.json"), "expected_report.json")
+    study: dict[str, Any] | None = None
+    study_file = manifest.get("study_file")
+    if study_file is not None:
+        if not isinstance(study_file, str) or not study_file or "/" in study_file or "\\" in study_file:
+            raise EvidenceError("manifest.study_file must be a plain file name")
+        if study_file not in checksums:
+            raise EvidenceError(f"study file {study_file!r} is not covered by {CHECKSUM_FILE}")
+        study = _require_mapping(load_json_strict(root / study_file), study_file)
     case_order: list[str] = list(manifest["case_order"])
     if set(sources) != set(case_order):
         raise EvidenceError("sources.json keys must match manifest.case_order exactly")
@@ -329,6 +339,7 @@ def load_bundle(root: str | Path, *, verify_integrity: bool = True) -> EvidenceB
         policy_snapshots=snapshots,
         expected_report=expected_report,
         checksums=checksums,
+        study=study,
     )
 
 

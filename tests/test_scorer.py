@@ -3,7 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from fallback_verdict.contracts import RuntimeCheck, check_output, parse_source, precheck_source
-from fallback_verdict_eval.scorer import LabelError, expected_answers, score_answer, validate_label
+from fallback_verdict_eval.scorer import (
+    LabelError,
+    answer_is_exact,
+    expected_answers,
+    score_answer,
+    validate_label,
+)
 
 
 def _label(task: str = "invoice_due_v1") -> dict:
@@ -111,3 +117,37 @@ def test_scorer_module_does_not_import_the_router() -> None:
     assert "fallback_verdict.contracts" not in source
     assert "fallback_verdict.routing" not in source
     assert "fallback_verdict.policy" not in source
+
+
+def test_p1_01_invoice_answer_types_are_exact() -> None:
+    label = {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "acceptable_value": 9900,
+        "currency": "EUR",
+        "line_pairs": [{"evidence_id": "L3", "value": "Amount due EUR 99.00"}],
+    }
+    good = {"amount_minor": 9900, "currency": "EUR", "evidence_id": "L3"}
+    assert score_answer(label, good).outcome == "useful"
+    assert score_answer(label, {**good, "amount_minor": 9900.0}).outcome == "wrong"
+    assert score_answer(label, {**good, "amount_minor": True}).outcome == "wrong"
+    assert score_answer(label, {**good, "extra": 1}).outcome == "wrong"
+    assert score_answer(label, {**good, "evidence_id": "L2"}).outcome == "wrong"
+    assert score_answer(label, {**good, "currency": "USD"}).outcome == "wrong"
+
+
+def test_p1_01_payment_answer_types_are_exact() -> None:
+    label = {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "acceptable_value": 30,
+        "line_pairs": [{"evidence_id": "L1", "value": "Invoices are payable within 30 days."}],
+    }
+    good = {"days": 30, "evidence_id": "L1"}
+    assert score_answer(label, good).outcome == "useful"
+    assert score_answer(label, {**good, "days": 30.0}).outcome == "wrong"
+    assert score_answer(label, {**good, "days": True}).outcome == "wrong"
+    assert score_answer(label, {**good, "extra": 1}).outcome == "wrong"
+    assert score_answer(label, {**good, "evidence_id": "L2"}).outcome == "wrong"
+    assert answer_is_exact("payment_days_v1", good, good)
+    assert not answer_is_exact("payment_days_v1", {"days": True, "evidence_id": "L1"}, {"days": 30, "evidence_id": "L1"})

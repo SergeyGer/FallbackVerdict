@@ -78,22 +78,19 @@ def test_missing_critical_cell_makes_result_inconclusive(bundle) -> None:
     del captures["C014"]["F"]
     damaged = dataclasses.replace(bundle, captures=captures)
     report = compare_bundle(damaged)
-    assert report == {
-        "schema_version": "1.0",
-        "harness_version": "1.0.0",
-        "bundle_id": "four-cases",
-        "evidence_type": "authored_fixture",
-        "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
-        "verdict": "INCONCLUSIVE",
-        "reasons": [],
-        "missing": ["C014/F"],
-        "base_policy": "R0",
-        "candidate_policy": "R1",
-        "gains": [],
-        "losses": [],
-        "newly_wrong": [],
-        "critical_wrong": [],
-    }
+    assert report["schema_version"] == "1.0"
+    assert report["harness_version"] == "1.0.0b2"
+    assert report["bundle_id"] == "four-cases"
+    assert report["evidence_type"] == "authored_fixture"
+    assert report["verdict"] == "INCONCLUSIVE"
+    assert report["reasons"] == []
+    assert report["missing"] == ["C014/F"]
+    assert report["critical_wrong"] == []
+    assert report["safety_control_violations"] == []
+    assert report["scored_cases"] == ["I017", "C021", "I044"]
+    assert report["gains"] == []
+    assert report["losses"] == []
+    assert report["newly_wrong"] == []
 
 
 def test_strict_json_loads_rejects_duplicates_and_nonfinite() -> None:

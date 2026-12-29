@@ -3,6 +3,45 @@
 All notable changes are documented here. The format follows Keep a Changelog;
 this project uses preview releases while the full model study is outstanding.
 
+## [1.0.0-preview.2] — 2026-12-29
+
+### Fixed
+
+- Preserve every established safety and critical violation when captures are
+  incomplete; the result is BLOCK with the full omission list rather than a
+  downgraded INCONCLUSIVE.
+- Require measured CPU/live evidence for policy promotion. Synthetic summaries,
+  zero CPU values, missing latency and missing study metadata cannot pass.
+- Run the trusted comparison from the protected base with protected labels,
+  thresholds and evaluator. Candidate configuration and prompts are data only.
+- Include terminal persistence time in the deadline; a late commit returns 504
+  without choices, with a consistent trace, event and idempotent replay.
+- Expire cached response bodies after 24 hours independently of 7-day traces.
+- Decouple outbox events from request deletion, retry at most five times and
+  quarantine with an explicit operator requeue path.
+- Strict exact types in the independent scorer; fractional and boolean values
+  cannot match integer labels.
+- Windows portability for OpenAPI export, Studio generation and regression
+  export, plus Windows CI on Python 3.11 and 3.12.
+- Trusted Compare uploads reports even when the promotion step fails.
+
+### Added
+
+- Protected-base promotion evaluation, sensitive-change owner attestation and
+  the `Trusted gate` workflow.
+- Deterministic development and acceptance corpus generator, measured study
+  schema and live gates, synthetic acceptance control, CPU-study runner and
+  methodology.
+- Development-split pilot evidence and separate compliance report.
+
+### Changed
+
+- GitHub release tag `v1.0.0-preview.2`; Python distribution and `fv --version`
+  are `1.0.0b2`; Studio package is `1.0.0-preview.2`. Schema versions remain
+  `1.0`.
+- Unit tests pin R0 and the old promotion helper remains fail-closed for legacy
+  callers; CI uses the protected-base gate.
+
 ## [1.0.0-preview.1] — 2026-12-28
 
 ### Added

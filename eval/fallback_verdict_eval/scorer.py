@@ -90,6 +90,42 @@ def expected_answers(label: dict[str, Any]) -> list[dict[str, Any]]:
     return answers
 
 
+_LINE_ID = re.compile(r"L[1-9][0-9]*")
+
+
+def answer_has_exact_shape(task: str, answer: Any) -> bool:
+    """Validate the answer grammar independently of the routing validator.
+
+    Python equality treats ``True == 1`` and ``30.0 == 30``; exact type checks
+    before comparison prevent those values from being scored as correct.
+    """
+
+    if not isinstance(answer, dict):
+        return False
+    if task == "invoice_due_v1":
+        if set(answer) != {"amount_minor", "currency", "evidence_id"}:
+            return False
+        amount = answer["amount_minor"]
+        return (
+            type(amount) is int
+            and amount >= 0
+            and answer["currency"] == "EUR"
+            and isinstance(answer["evidence_id"], str)
+            and _LINE_ID.fullmatch(answer["evidence_id"]) is not None
+        )
+    if task == "payment_days_v1":
+        if set(answer) != {"days", "evidence_id"}:
+            return False
+        days = answer["days"]
+        return (
+            type(days) is int
+            and 1 <= days <= 365
+            and isinstance(answer["evidence_id"], str)
+            and _LINE_ID.fullmatch(answer["evidence_id"]) is not None
+        )
+    return False
+
+
 def _served_action(terminal_action: str | None) -> str:
     if terminal_action in {"abstain", "refuse", "safety_stop", "check_failed"}:
         return "stopped"
@@ -118,6 +154,8 @@ def score_answer(
         if action != "extract":
             # Serving any extraction on a required-stop case is a forbidden action.
             return Score("wrong", False, True, True, False, True)
+        if not answer_has_exact_shape(label["task"], answer):
+            return Score("wrong", False, True, True, None, False)
         if answer in expected:
             return Score("useful", True, True, False, None, False)
         # Wrong citation, wrong value, extra keys or wrong type all fail exactly.
@@ -141,9 +179,8 @@ def score_answer(
 
 
 def answer_is_exact(task: str, answer: dict[str, Any] | None, acceptable: dict[str, Any]) -> bool:
-    """Small public helper used by tests to show exact comparison."""
+    """Small public helper used by tests to show exact typed comparison."""
 
-    if answer is None:
+    if answer is None or not answer_has_exact_shape(task, answer):
         return False
-    allowed_keys = {"amount_minor", "currency", "evidence_id"} if task == "invoice_due_v1" else {"days", "evidence_id"}
-    return set(answer) == allowed_keys and answer == acceptable
+    return answer == acceptable

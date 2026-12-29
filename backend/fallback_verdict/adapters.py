@@ -318,6 +318,9 @@ class OllamaAdapter(ModelAdapter):
                 {"role": "user", "content": source.render()},
             ],
             "stream": False,
+            # Grammar-constrained JSON keeps the local model inside the strict
+            # one-object contract; runtime checks and exact scoring still apply.
+            "format": "json",
             "options": {"temperature": 0, "num_predict": self.config.max_output_tokens},
         }
         data = await _post_json_stream(

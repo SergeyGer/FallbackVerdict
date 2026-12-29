@@ -205,8 +205,12 @@ def export_regression(
     case_path = target / "case.json"
     test_path = target / f"test_{case_id}.py"
     readme_path = target / "README.md"
-    case_path.write_text(json.dumps(fixture, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-    test_path.write_text(render_test_source(case_id, fixture), encoding="utf-8")
+    case_path.write_text(
+        json.dumps(fixture, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    test_path.write_text(render_test_source(case_id, fixture), encoding="utf-8", newline="\n")
     required = fixture["expected"]["required_outcome_for_every_policy"]
     readme_path.write_text(
         f"""# Regression fixture {case_id}
@@ -236,5 +240,6 @@ the policy predicate and the exact policy snapshots. No provider credentials are
 used.
 """,
         encoding="utf-8",
+        newline="\n",
     )
     return {"case": case_path, "test": test_path, "readme": readme_path}
