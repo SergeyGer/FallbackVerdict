@@ -109,7 +109,11 @@ case set must be generated only after the user approves the next stage.
    commit. The reviewer signs/records the commitment. No acceptance case is
    sent to a model before this point. The operator confirms no model run has
    occurred.
-5. **Run the frozen acceptance study.** Use only the frozen code/seed/corpus.
+5. **Run the frozen acceptance study.** Use only the frozen code/seed/corpus and
+   the v2 study profile (`config/routes.ollama.yaml`). The default active
+   `config/routes.yaml` remains on the protected v1 prompts; a PASS would promote
+   v2 to the default as a separate reviewed policy change, updating the active
+   prompt path and the four-case evidence together.
    The runner already requires `--split acceptance --seed <secret>
    --promotion-evidence` and refuses to start otherwise. Run the full 144-case
    capture matrix (288 direct P/F capture attempts) and the full 144-case live

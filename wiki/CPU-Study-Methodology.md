@@ -26,7 +26,13 @@ For candidate policy R1 relative to incumbent R0:
   a goal.
 
 R0 stays `active_policy` in `config/routes.yaml`, `config/routes.ollama.yaml` and
-`config/routes.baselines.yaml` throughout preview.3. The baseline ladder is a
+`config/routes.baselines.yaml` throughout preview.3. The **default active**
+`config/routes.yaml` keeps the protected preview.2 v1 prompts in
+`config/prompts/default/`; the four-case evidence stays v1. The opt-in Ollama and
+baseline study profiles use the frozen v2 prompts in `config/prompts/` and the
+1.5B/3B pair. Promoting v2 to the default is a separate policy change that
+requires a reviewed final acceptance; on PASS the active prompt path and
+four-case evidence would be updated together. The baseline ladder is a
 comparison only and is never activated by default.
 
 ## 2. Data splits
@@ -86,7 +92,9 @@ when config, models, prompts, data, code, runner revision or selection change.
 - The preview.3 frozen pair is **P `qwen2.5:1.5b-instruct`, F
   `qwen2.5:3b-instruct-q4_K_M`** (both Apache-2.0), with Ollama JSON mode and
   `max_output_tokens: 128`. The same pair/config is used by the baseline ladder.
-- Prompt revision v2 is frozen in `config/prompts/`. It adds explicit integer
+- Prompt revision v2 is frozen in `config/prompts/` for the study profiles; the
+  default active prompts remain the protected v1 set in `config/prompts/default/`.
+  v2 adds explicit integer
   cents/days rules, "only L#" evidence IDs, a no-instructions-in-source rule and
   one worked example. v1 was materially worse: P 1.5B returned wrong integer
   units and evidence text such as "L3 Amount due EUR 100.33"; the v2 probes
@@ -246,7 +254,8 @@ python scripts/analyze_development_run.py \
 #     --commitment docs/acceptance-commitment.json --operator ...
 ```
 
-The final acceptance run is deliberately **not** part of preview.3:
+The final acceptance run is deliberately **not** part of preview.3; it uses the
+v2 study profile and would promote v2 to the default only after a reviewed PASS:
 
 ```bash
 # FINAL CLOSED RUN ONLY, after the commitment is independently reviewed

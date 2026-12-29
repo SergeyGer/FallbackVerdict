@@ -84,7 +84,7 @@ after a reviewed final acceptance PASS.
 
 ## What to inspect for re-review
 
-- CI: fix commit SHA and required-check links (filled in the release/PR record).
+- CI: [PR #12](https://github.com/SergeyGer/FallbackVerdict/pull/12); code head `eab1cd5` (implementation `28cfcc7`); required checks green. The release tag is `v1.0.0-preview.3`.
 - `tests/test_fallbackverdict_preview2_review.py` — the 13 review probes (13/13
   pass on the preview.3 implementation).
 - `tests/test_preview3_study.py`, `tests/test_preview3_runner.py`,

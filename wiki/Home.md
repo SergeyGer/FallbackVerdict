@@ -37,7 +37,7 @@ a damaging case into a regression test.
 | [Operations and rollback](Operations-and-Rollback) | Keys, restore, rollback, data retention and no-autostart services |
 | [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets) | Required checks, protected-base Compare, sensitive attestation, CodeQL, Dependabot, branch protection |
 | [Development and contributing](Development-and-Contributing) | Multi-laptop setup, tests, generated artifacts, adding a task |
-| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results, the full development run, preview.2 pilot and explicit gaps |
+| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results, the full development run, baseline ladder, preview.2 pilot and explicit gaps |
 | [CPU study methodology](CPU-Study-Methodology) · [Preview.3 review response](Preview-3-Review-Response) · [Preview.3 development report](Preview-3-Development-Report) · [Preview.3 acceptance plan](Acceptance-Plan) | Splits, capture/live protocol, exact gates, findings, measured run and final-data freeze procedure |
 | [Decision records](Decision-Records) · [Glossary](Glossary) | Why the boundaries are where they are; terms in one place |
 

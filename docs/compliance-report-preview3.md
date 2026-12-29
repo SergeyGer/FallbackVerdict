@@ -81,7 +81,7 @@ closed.
   bypass actors.
 - **Release:** `v1.0.0-preview.3`; Python/`fv --version` `1.0.0b3`; Studio
   `1.0.0-preview.3`; Docker `1.0.0b3`; study schema `1.1`; corpus generator v2.
-  CI/release URLs are in [release evidence](release-evidence.md) and the PR.
+  CI/release URLs are in [release evidence](release-evidence.md), [PR #12](https://github.com/SergeyGer/FallbackVerdict/pull/12) and the `v1.0.0-preview.3` release.
 - **PR #9 / PR #8 / settings evidence:** [permanent snapshot](evidence/github-actions/README.md).
   PR #8 was merged under a temporary repository-role admin bypass accepted as
   one-time; the current ruleset has no bypass actors. The settings-change history
