@@ -37,16 +37,16 @@ jobs:
       - name: Check out the protected base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Fetch the candidate commit as data only
         id: candidate
         env:
-          CANDIDATE_REF: ${{ github.event.pull_request.head.sha || inputs.candidate_ref }}
+          CANDIDATE_REF: ${{ github.event.pull_request.head.sha || github.event.inputs.candidate_ref }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}
         shell: bash
         run: |
           set -euo pipefail
@@ -78,7 +78,7 @@ jobs:
 
       - name: Evaluate protected base without network
         env:
-          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}
           CANDIDATE_REF: ${{ steps.candidate.outputs.sha }}
         shell: bash
         run: |
@@ -125,14 +125,14 @@ jobs:
       - name: Check out the protected base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Fetch the candidate commit for the path diff
         id: candidate
         env:
-          CANDIDATE_REF: ${{ github.event.pull_request.head.sha || inputs.candidate_ref }}
+          CANDIDATE_REF: ${{ github.event.pull_request.head.sha || github.event.inputs.candidate_ref }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         shell: bash
         run: |
@@ -151,7 +151,7 @@ jobs:
 
       - name: Require owner attestation for sensitive changes
         env:
-          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}
           HEAD_REF: ${{ steps.candidate.outputs.sha }}
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |
