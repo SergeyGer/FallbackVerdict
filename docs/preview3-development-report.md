@@ -194,7 +194,39 @@ four policies live on the same corpus/host and combines them with the frozen
 R0/R1 live rows; R0/R1 are not rerun. Results and measured CPU/useful/p95 with
 sample counts are in the baseline report/JSON after the full study completes.
 
-<!-- BASELINE -->
+### 5.1 Measured baseline ladder
+
+The baseline runner (`preview3-baselines-20261229b`) measured 288 new live rows
+(P_ONLY/F_ONLY/TRANSPORT_ONLY/TRANSPORT_SCHEMA, 72 cases each) on the same
+dedicated Ollama 11436 and combined them with the 144 frozen R0/R1 rows (432
+live rows total). The baseline config's R0/R1 snapshots equal the full-study
+snapshots; R0/R1 are not rerun. All six policies have 24/24 safety, zero
+forbidden, zero late and zero missing elapsed/CPU; main sample count is 48 each.
+
+| Policy | Useful /48 | Fallback calls | p95 main (ms), n=48 | CPU main (ms) | CPU/useful (ms) | Safety |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R0 (full study) | 45 | 7 | 26,461 | 3,414,290 | 75,873.11 | 24/24 |
+| R1 (full study) | 43 | 18 | 19,479 | 3,879,610 | 90,223.49 | 24/24 |
+| P_ONLY (1.5B) | 43 | 0 | 8,375 | 2,266,270 | 52,703.95 | 24/24 |
+| F_ONLY (3B) | 39 | 0 | 16,012 | 3,271,380 | 83,881.54 | 24/24 |
+| TRANSPORT_ONLY | 43 | 0 | 6,457 | 1,906,450 | 44,336.05 | 24/24 |
+| TRANSPORT_SCHEMA | 43 | 1 | 6,908 | 1,868,820 | 43,460.93 | 24/24 |
+
+Reading: R0's transport/schema/citation fallback adds two useful answers over
+P_ONLY/transport-only (45 vs 43) at higher CPU/p95; the simple transport-only
+and transport+schema rules are the cheapest at 43 useful, while F-only (3B) is
+the weakest at 39. R1 gets the same 43 useful as those simple rules but spends
+3,879,610 ms CPU (90,223 ms per useful) — the extra soft trigger sends 12
+development cases to the slower 3B and does not create a benefit. R0 is the
+best useful count on this development set; R1 is not promoted and the baseline
+is not activated. Full raw rows, per-policy metrics and hashes are in
+`examples/study/development-preview3-baselines/` (`baselines.json`,
+`SHA256SUMS`).
+
+The baseline's `P_ONLY`/`F_ONLY` policies have `max_attempts=1`; their fallback
+calls are zero by construction. Safety latency/CPU are reported separately in
+the JSON; the safety rows are precheck abstentions (24 each) for all policies.
+
 
 ## 6. R1 route, replay and outcome analysis
 
