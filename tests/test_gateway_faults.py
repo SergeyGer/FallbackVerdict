@@ -635,3 +635,142 @@ def test_final_success_after_deadline_becomes_504(tmp_path: Path) -> None:
         assert "choices" not in response.json()
         assert p.calls == 1
         assert f.calls == []
+
+
+def test_p0_04_slow_commit_returns_504_replays_without_provider_call_and_keeps_events_consistent(
+    tmp_path: Path, monkeypatch
+) -> None:
+    class Clock:
+        ms = 0.0
+
+        def monotonic_ms(self) -> float:
+            return self.ms
+
+        def wall_time(self) -> float:
+            return 1_800_000_000.0 + self.ms / 1000.0
+
+    clock = Clock()
+    p = ScriptedAdapter("local_p", default=provider_result(FALLBACK_ANSWER))
+    f = ScriptedAdapter("local_f")
+    app, _ = make_app(tmp_path, adapters=FakeAdapters({"local_p": p, "local_f": f}), clock=clock)
+    store = app.state.store
+    original = store.complete_request
+
+    def delayed_commit(**kwargs):
+        clock.ms += 31_000.0
+        return original(**kwargs)
+
+    monkeypatch.setattr(store, "complete_request", delayed_commit)
+    with TestClient(app) as client:
+        first = client.post(
+            "/v1/chat/completions",
+            json={"model": "invoice_due_v1", "messages": [{"role": "user", "content": SOURCE_I017}]},
+            headers=auth_headers(idempotency_key="slow-commit-0123456789"),
+        )
+        assert first.status_code == 504
+        assert "choices" not in first.json()
+        assert first.json()["error"]["code"] == "DEADLINE_EXCEEDED"
+        assert len(p.calls) == 1 and f.calls == []
+        trace_id = first.headers["x-trace-id"]
+        trace = client.get(
+            f"/v1/traces/{trace_id}",
+            headers={"Authorization": f"Bearer {OWNER_TOKEN}"},
+        ).json()
+        assert trace["state"] == "completed"
+        assert trace["terminal_code"] == "DEADLINE_EXCEEDED"
+        assert trace["http_status"] == 504
+        assert trace["elapsed_ms"] >= 30_000
+        assert [event["kind"] for event in trace["outbox"]] == ["request.completed"]
+        pending = store.pending_outbox()
+        assert len(pending) == 1
+        assert pending[0]["payload"]["terminal_code"] == "DEADLINE_EXCEEDED"
+        assert pending[0]["payload"]["http_status"] == 504
+
+        replay = client.post(
+            "/v1/chat/completions",
+            json={"model": "invoice_due_v1", "messages": [{"role": "user", "content": SOURCE_I017}]},
+            headers=auth_headers(idempotency_key="slow-commit-0123456789"),
+        )
+        assert replay.status_code == 504
+        assert "choices" not in replay.json()
+        assert replay.headers["x-idempotent-replay"] == "true"
+        assert replay.headers["x-trace-id"] == trace_id
+        assert len(p.calls) == 1 and f.calls == []
+        assert store.pending_outbox() == pending
+
+
+def test_p1_02_idempotency_key_reuse_after_24h_starts_a_new_request(tmp_path: Path) -> None:
+    import sqlite3
+    import time
+
+    p = ScriptedAdapter("local_p", default=provider_result(FALLBACK_ANSWER))
+    f = ScriptedAdapter("local_f")
+    app, _ = make_app(tmp_path, adapters=FakeAdapters({"local_p": p, "local_f": f}))
+    with TestClient(app) as client:
+        first = _chat(client, SOURCE_I017, key="reuse-24h-0123456789")
+        assert first.status_code == 200
+        first_trace = first.headers["x-trace-id"]
+        assert len(p.calls) == 1
+        store = app.state.store
+        # Advance only the retention clock, not the HTTP process clock.
+        pruned = store.prune(now=time.time() + 25 * 3600)
+        assert pruned["idempotency"] == 1
+        assert pruned["responses"] == 1
+        with sqlite3.connect(store.db_path) as conn:
+            row = conn.execute(
+                "SELECT response_json, response_headers_json FROM requests WHERE trace_id = ?",
+                (first_trace,),
+            ).fetchone()
+            assert row == (None, None)
+        second = _chat(client, SOURCE_I017, key="reuse-24h-0123456789")
+        assert second.status_code == 200
+        assert second.headers["x-trace-id"] != first_trace
+        assert len(p.calls) == 2
+        old_trace = client.get(
+            f"/v1/traces/{first_trace}",
+            headers={"Authorization": f"Bearer {OWNER_TOKEN}"},
+        )
+        assert old_trace.status_code == 200
+        assert old_trace.json()["state"] == "completed"
+
+
+def test_p1_03_restart_prune_and_later_delivery_preserve_event_id_without_model_call(tmp_path: Path) -> None:
+    import time
+
+    p = ScriptedAdapter("local_p", default=provider_result(FALLBACK_ANSWER))
+    f = ScriptedAdapter("local_f")
+    app, _ = make_app(tmp_path, adapters=FakeAdapters({"local_p": p, "local_f": f}))
+    with TestClient(app) as client:
+        response = _chat(client, SOURCE_I017, key="p1-03-outbox-0123456789")
+        assert response.status_code == 200
+        assert len(p.calls) == 1
+        store = app.state.store
+        pending = store.pending_outbox()
+        event_id = pending[0]["event_id"]
+
+        async def lost(_event):
+            raise RuntimeError("subscriber offline")
+
+        assert asyncio.run(OutboxWorker(store, sink=lost, max_delivery_attempts=5).run_once()) == 0
+        assert [event["event_id"] for event in store.pending_outbox()] == [event_id]
+        store.prune(now=time.time() + 8 * 86400)
+        from types import SimpleNamespace
+
+        read_all = SimpleNamespace(can_read_all_traces=True, caller_id="test")
+        assert store.get_trace_for(response.headers["x-trace-id"], read_all) is None
+        assert [event["event_id"] for event in store.pending_outbox()] == [event_id]
+
+    # The gateway process is gone; a new worker opens only the local event store.
+    reopened = SQLiteStore(tmp_path / "data" / "fallback-verdict.sqlite3")
+    try:
+        received = []
+
+        async def recovered(event):
+            received.append(event)
+
+        assert asyncio.run(OutboxWorker(reopened, sink=recovered).run_once()) == 1
+        assert [event["event_id"] for event in received] == [event_id]
+        assert reopened.pending_outbox() == []
+        assert len(p.calls) == 1  # no second model call was made by the retry path
+    finally:
+        reopened.close()

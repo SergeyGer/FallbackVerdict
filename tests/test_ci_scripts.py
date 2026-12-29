@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -36,7 +37,7 @@ def test_promoting_r1_on_fixture_evidence_is_blocked(bundle, tmp_path: Path) -> 
 
     config = yaml.safe_load((ROOT / "config" / "routes.yaml").read_text(encoding="utf-8"))
     config["active_policy"] = "R1"
-    (tmp_path / "prompts").symlink_to(ROOT / "config" / "prompts", target_is_directory=True)
+    shutil.copytree(ROOT / "config" / "prompts", tmp_path / "prompts")
     path = tmp_path / "routes.yaml"
     path.write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8")
     registry = PolicyRegistry(path)

@@ -79,7 +79,7 @@ def test_missing_critical_cell_makes_result_inconclusive(bundle) -> None:
     damaged = dataclasses.replace(bundle, captures=captures)
     report = compare_bundle(damaged)
     assert report["schema_version"] == "1.0"
-    assert report["harness_version"] == "1.0.0"
+    assert report["harness_version"] == "1.0.0b2"
     assert report["bundle_id"] == "four-cases"
     assert report["evidence_type"] == "authored_fixture"
     assert report["verdict"] == "INCONCLUSIVE"

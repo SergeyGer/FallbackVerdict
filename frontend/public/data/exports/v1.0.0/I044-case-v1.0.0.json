@@ -35,7 +35,7 @@
   },
   "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
   "evidence_type": "authored_fixture",
-  "harness_version": "1.0.0",
+  "harness_version": "1.0.0b2",
   "incomplete_reasons": [
     "PROMOTION_EVIDENCE_REQUIRED"
   ],

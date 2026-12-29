@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from fallback_verdict.utils import canonical_json, sha256_bytes
+
 from fallback_verdict_eval.metrics import latency_summary
 from fallback_verdict_eval.scorer import (
     answer_has_exact_shape,
@@ -697,6 +698,7 @@ def analyse_study(
         "review": study.get("review") if isinstance(study.get("review"), dict) else None,
         "measurement": study.get("measurement") if isinstance(study.get("measurement"), dict) else None,
         "thresholds": study.get("thresholds") if isinstance(study.get("thresholds"), dict) else None,
+        "config_profile": study.get("config_profile"),
         "capture_series": study.get("capture_series") if isinstance(study.get("capture_series"), dict) else None,
         "live_series": {
             key: (study.get("live_series", {}) or {}).get(key)

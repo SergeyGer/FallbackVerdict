@@ -38,19 +38,26 @@ def test_all_workflow_actions_are_pinned_to_full_commit_shas() -> None:
 
 def test_workflows_are_read_only_and_forks_get_no_secrets() -> None:
     for name, workflow in _workflows().items():
-        assert "pull_request_target" not in workflow, name
         text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
         assert "secrets." not in text, f"{name} references secrets"
         permissions = workflow.get("permissions", {})
         if isinstance(permissions, dict):
             assert permissions.get("contents") == "read", f"{name} contents permission is not read"
+        if name == "trusted.yml":
+            assert "pull_request_target:" in text
+            assert "workflow_dispatch:" in text
+            assert "unshare -n" in text
+        else:
+            assert "pull_request_target" not in text, name
     assert "pull_request_target" not in (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
 
 
 def test_required_ci_check_jobs_exist() -> None:
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    for job in ("Validate", "Compare", "Refresh", "Frontend"):
+    for job in ("Validate", "Refresh", "Frontend", "Windows"):
         assert f"name: {job}" in ci
+    trusted = (ROOT / ".github" / "workflows" / "trusted.yml").read_text(encoding="utf-8")
+    assert "name: Compare" in trusted and "name: Sensitive" in trusted
     codeql = (ROOT / ".github" / "workflows" / "codeql.yml").read_text(encoding="utf-8")
     assert "name: CodeQL" in codeql
     assert "security-events: write" in codeql

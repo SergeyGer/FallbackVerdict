@@ -1,0 +1,162 @@
+name: Trusted gate
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: Protected base commit SHA (empty only for an explicit initial-history run).
+        required: false
+        default: ""
+      candidate_ref:
+        description: Candidate commit SHA. Required unless only the base control should run.
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trusted-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  compare:
+    name: Compare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the protected base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the candidate commit as data only
+        id: candidate
+        env:
+          CANDIDATE_REF: ${{ github.event.pull_request.head.sha || inputs.candidate_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${PR_NUMBER:-}" ]; then
+            GIT_TERMINAL_PROMPT=0 git fetch --no-tags origin \
+              "refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-${PR_NUMBER}"
+            head_sha="$(git rev-parse "refs/remotes/origin/pr-${PR_NUMBER}")"
+          else
+            head_sha="${CANDIDATE_REF:-}"
+          fi
+          if [ -n "$head_sha" ]; then
+            git cat-file -e "${head_sha}^{commit}"
+            if [ -n "${BASE_REF:-}" ]; then
+              git merge-base "${BASE_REF}^{commit}" "${head_sha}" >/dev/null
+            fi
+          fi
+          echo "sha=${head_sha}" >> "$GITHUB_OUTPUT"
+          echo "candidate=${head_sha}" >&2
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install protected base dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Evaluate protected base without network
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          CANDIDATE_REF: ${{ steps.candidate.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHON_BIN="$(command -v python)"
+          if ! sudo -n true 2>/dev/null; then
+            echo "::error::Cannot enforce network isolation: passwordless sudo is unavailable."
+            exit 3
+          fi
+          sudo -E env "PATH=$PATH" unshare -n "$PYTHON_BIN" scripts/trusted_compare.py \
+            --base-root . \
+            --base-ref "$BASE_REF" \
+            --candidate-ref "$CANDIDATE_REF" \
+            --report-dir reports
+
+      - name: Publish the trusted summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f reports/summary.md ]; then
+            cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload trusted reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: trusted-compare
+          path: |
+            reports/compare-report.json
+            reports/promotion-report.json
+            reports/promotion-result.json
+            reports/summary.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  sensitive:
+    name: Sensitive
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the protected base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the candidate commit for the path diff
+        id: candidate
+        env:
+          CANDIDATE_REF: ${{ github.event.pull_request.head.sha || inputs.candidate_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${PR_NUMBER:-}" ]; then
+            GIT_TERMINAL_PROMPT=0 git fetch --no-tags origin \
+              "refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-${PR_NUMBER}"
+            head_sha="$(git rev-parse "refs/remotes/origin/pr-${PR_NUMBER}")"
+          else
+            head_sha="${CANDIDATE_REF:-}"
+          fi
+          if [ -n "$head_sha" ]; then
+            git cat-file -e "${head_sha}^{commit}"
+          fi
+          echo "sha=${head_sha}" >> "$GITHUB_OUTPUT"
+
+      - name: Require owner attestation for sensitive changes
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base_ref }}
+          HEAD_REF: ${{ steps.candidate.outputs.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          python scripts/check_sensitive.py \
+            --base-root . \
+            --base-ref "$BASE_REF" \
+            --head-ref "$HEAD_REF" \
+            --labels "$PR_LABELS"

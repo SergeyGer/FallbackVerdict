@@ -82,6 +82,7 @@ async def test_ollama_adapter_normalises_usage_and_messages() -> None:
         body = json.loads(request.content)
         assert body["model"] == "test-ollama"
         assert body["stream"] is False
+        assert body["format"] == "json"
         assert body["options"]["temperature"] == 0
         assert body["options"]["num_predict"] == 256
         assert [message["role"] for message in body["messages"]] == ["system", "user"]

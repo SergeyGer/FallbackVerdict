@@ -13,12 +13,12 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fastapi.testclient import TestClient
-
 from fallback_verdict.store import SQLiteStore
 from fallback_verdict_eval.ci import check_policy_promotion
 from fallback_verdict_eval.replay import _release_gates, compare_bundle
 from fallback_verdict_eval.scorer import score_answer
+from fastapi.testclient import TestClient
+
 from tests.support import SOURCE_C014, active_registry, auth_headers, make_app
 
 

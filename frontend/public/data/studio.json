@@ -920,7 +920,7 @@
       "id": "full-report",
       "label": "Full report",
       "media_type": "application/json",
-      "sha256": "b16d230af93c7ae6f6a659f69116d751cbf0ccf23735c6b73ad6966d6a0a2cb4",
+      "sha256": "a35e09902f3899db9f39dc0ac64a31c3f45e58f7538001eb16d76aab04bc477b",
       "version": "1.0.0"
     },
     {
@@ -929,7 +929,7 @@
       "id": "case-I017",
       "label": "I017 compact case",
       "media_type": "application/json",
-      "sha256": "9a3afd00bcee6b7c1bd1dc4bde09e8999197ed7e88bd0ecd64cd0498b82f2cb2",
+      "sha256": "36d978971653149649814a0ddfaaf4194990069fcccc56ef56465648028a70e3",
       "version": "1.0.0"
     },
     {
@@ -938,7 +938,7 @@
       "id": "case-C014",
       "label": "C014 compact case",
       "media_type": "application/json",
-      "sha256": "3850246047c5481b7418b56b99ff7796792be1e648f948827a71a1ee28765532",
+      "sha256": "b4b32ab8c6d940bfd84849dce211d7c014099e14753c16bbacb9e265a1f61984",
       "version": "1.0.0"
     },
     {
@@ -947,7 +947,7 @@
       "id": "case-C021",
       "label": "C021 compact case",
       "media_type": "application/json",
-      "sha256": "0945e329e5208c3b9a5b0bf8a9f3264fae20310f372029d4a3de548709429002",
+      "sha256": "cac1380431c92d51f73105a28b332536864e59138a022af0bb177ecf548f1de0",
       "version": "1.0.0"
     },
     {
@@ -956,7 +956,7 @@
       "id": "case-I044",
       "label": "I044 compact case",
       "media_type": "application/json",
-      "sha256": "2cf2a473d378a14bffd244f0c0a8df80aea7647832965df592d5710fecb9e54c",
+      "sha256": "69778a3be80d36b1d44bed5f014dae0ee7fd480e0550b8d366e6e826d5f2a148",
       "version": "1.0.0"
     },
     {
@@ -978,7 +978,7 @@
       "version": "1.0.0"
     }
   ],
-  "harness_version": "1.0.0",
+  "harness_version": "1.0.0b2",
   "initial_case": "C014",
   "limitations": [
     "Four authored teaching cases, not a measured holdout.",
@@ -2190,7 +2190,7 @@
     "gains": [
       "C021"
     ],
-    "harness_version": "1.0.0",
+    "harness_version": "1.0.0b2",
     "incomplete_reasons": [
       "PROMOTION_EVIDENCE_REQUIRED"
     ],
@@ -2223,7 +2223,7 @@
     ],
     "run": {
       "clock_model": "offline_additive_v1",
-      "harness_version": "1.0.0",
+      "harness_version": "1.0.0b2",
       "spec_version": "1.0"
     },
     "schema_version": "1.0",
@@ -3347,7 +3347,7 @@
         "gains": [
           "C021"
         ],
-        "harness_version": "1.0.0",
+        "harness_version": "1.0.0b2",
         "incomplete_reasons": [
           "PROMOTION_EVIDENCE_REQUIRED"
         ],
@@ -3380,7 +3380,7 @@
         ],
         "run": {
           "clock_model": "offline_additive_v1",
-          "harness_version": "1.0.0",
+          "harness_version": "1.0.0b2",
           "spec_version": "1.0"
         },
         "schema_version": "1.0",
@@ -4467,7 +4467,7 @@
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "evidence_type": "authored_fixture",
         "gains": [],
-        "harness_version": "1.0.0",
+        "harness_version": "1.0.0b2",
         "incomplete_reasons": [
           "PROMOTION_EVIDENCE_REQUIRED"
         ],
@@ -4487,7 +4487,7 @@
         "reasons": [],
         "run": {
           "clock_model": "offline_additive_v1",
-          "harness_version": "1.0.0",
+          "harness_version": "1.0.0b2",
           "spec_version": "1.0"
         },
         "schema_version": "1.0",
@@ -5565,7 +5565,7 @@
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "evidence_type": "authored_fixture",
         "gains": [],
-        "harness_version": "1.0.0",
+        "harness_version": "1.0.0b2",
         "incomplete_reasons": [
           "PROMOTION_EVIDENCE_REQUIRED"
         ],
@@ -5608,7 +5608,7 @@
         "reasons": [],
         "run": {
           "clock_model": "offline_additive_v1",
-          "harness_version": "1.0.0",
+          "harness_version": "1.0.0b2",
           "spec_version": "1.0"
         },
         "schema_version": "1.0",
@@ -6710,7 +6710,7 @@
         "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
         "evidence_type": "authored_fixture",
         "gains": [],
-        "harness_version": "1.0.0",
+        "harness_version": "1.0.0b2",
         "incomplete_reasons": [
           "PROMOTION_EVIDENCE_REQUIRED"
         ],
@@ -6743,7 +6743,7 @@
         "reasons": [],
         "run": {
           "clock_model": "offline_additive_v1",
-          "harness_version": "1.0.0",
+          "harness_version": "1.0.0b2",
           "spec_version": "1.0"
         },
         "schema_version": "1.0",

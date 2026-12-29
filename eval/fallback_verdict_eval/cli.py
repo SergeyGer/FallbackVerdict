@@ -429,7 +429,12 @@ def cmd_openapi(args: argparse.Namespace) -> int:
             worker_enabled=False,
         )
         app = create_app(settings, start_worker=False)
-        schema = app.openapi()
+        try:
+            schema = app.openapi()
+        finally:
+            # The CLI builds the schema without starting the ASGI lifespan.
+            # Close SQLite before TemporaryDirectory removes its files on Windows.
+            app.state.store.close()
     rendered = yaml.safe_dump(schema, sort_keys=False, allow_unicode=True)
     out = Path(args.out)
     if args.check:

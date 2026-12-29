@@ -352,6 +352,7 @@ def create_app(
             event_retention_days=runtime.event_retention_days,
         )
         store.recover_unresolved()
+        store.prune()
     if adapters is None:
         adapters = AdapterRegistry(registry.config, registry.config_dir)
     capacity = capacity or CapacityLimiter(queue_limit=runtime.queue_limit)
@@ -367,9 +368,20 @@ def create_app(
     )
     worker_enabled = bool(settings.worker_enabled) if start_worker is None else start_worker
 
+    async def _prune_loop() -> None:
+        # Retention cleanup is independent of outbox delivery: an unavailable
+        # subscriber must not keep response bodies past the response TTL.
+        while True:
+            await asyncio.sleep(3600)
+            try:
+                store.prune()
+            except StoreError as exc:
+                LOGGER.error("Periodic retention prune failed: %s", exc)
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         worker_task: asyncio.Task[None] | None = None
+        prune_task = asyncio.create_task(_prune_loop(), name="fallback-verdict-prune")
         if worker_enabled:
             worker = OutboxWorker(
                 store,
@@ -385,6 +397,11 @@ def create_app(
                     await worker_task
                 except (asyncio.CancelledError, Exception):
                     pass
+            prune_task.cancel()
+            try:
+                await prune_task
+            except (asyncio.CancelledError, Exception):
+                pass
             await adapters.close()
             store.close()
 
