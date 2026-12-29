@@ -52,12 +52,17 @@ def _extract_candidate_config(base_root: Path, candidate_ref: str, target: Path)
             "CANDIDATE_REVISION_UNREADABLE",
             f"Cannot read candidate revision {candidate_ref!r}: {resolved.stderr.strip()}",
         )
-    archived = _git(base_root, "archive", candidate_ref, "config")
+    # git archive is binary data. Keep it bytes: decoding it as text corrupts the
+    # tar stream before tarfile sees it.
+    archived = subprocess.run(
+        ["git", "-C", str(base_root), "archive", candidate_ref, "config"],
+        capture_output=True,
+        check=False,
+        timeout=GIT_TIMEOUT_SECONDS,
+    )
     if archived.returncode != 0:
-        raise PromotionError(
-            "CANDIDATE_CONFIG_UNAVAILABLE",
-            f"Cannot archive candidate config: {archived.stderr.strip()}",
-        )
+        detail = archived.stderr.decode("utf-8", errors="replace").strip()
+        raise PromotionError("CANDIDATE_CONFIG_UNAVAILABLE", f"Cannot archive candidate config: {detail}")
     with tarfile.open(fileobj=io.BytesIO(archived.stdout), mode="r:") as archive:
         members = archive.getmembers()
         for member in members:

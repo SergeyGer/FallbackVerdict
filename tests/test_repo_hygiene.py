@@ -68,7 +68,7 @@ def test_trusted_compare_job_uses_protected_base_and_uploads_on_failure() -> Non
     workflow = _workflows()["trusted.yml"]
     compare = workflow["jobs"]["compare"]
     checkout = next(step for step in compare["steps"] if str(step.get("uses", "")).startswith("actions/checkout@"))
-    assert checkout["with"]["ref"] == "${{ github.event.pull_request.base.sha || inputs.base_ref }}"
+    assert checkout["with"]["ref"] == "${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}"
     assert checkout["with"]["fetch-depth"] == 0
     assert checkout["with"]["persist-credentials"] is False
     text = (ROOT / ".github" / "workflows" / "trusted.yml").read_text(encoding="utf-8")
@@ -85,7 +85,7 @@ def test_sensitive_job_uses_protected_base_and_event_labels() -> None:
     workflow = _workflows()["trusted.yml"]
     sensitive = workflow["jobs"]["sensitive"]
     checkout = next(step for step in sensitive["steps"] if str(step.get("uses", "")).startswith("actions/checkout@"))
-    assert checkout["with"]["ref"] == "${{ github.event.pull_request.base.sha || inputs.base_ref }}"
+    assert checkout["with"]["ref"] == "${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}"
     text = (ROOT / ".github" / "workflows" / "trusted.yml").read_text(encoding="utf-8")
     assert "scripts/check_sensitive.py" in text
     assert "sensitive-reviewed" in (ROOT / "scripts" / "check_sensitive.py").read_text(encoding="utf-8")
