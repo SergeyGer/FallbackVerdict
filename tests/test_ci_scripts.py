@@ -63,6 +63,7 @@ def test_same_id_content_change_cannot_reuse_stale_evidence(bundle, tmp_path: Pa
     import yaml
 
     config = yaml.safe_load((ROOT / "config" / "routes.yaml").read_text(encoding="utf-8"))
+    config["active_policy"] = "R0"
     config["policies"]["R0"]["escalate_on_multiple_durations"] = True
     shutil.copytree(ROOT / "config" / "prompts", tmp_path / "prompts")
     path = tmp_path / "routes.yaml"
