@@ -28,6 +28,7 @@ from fallback_verdict_eval.corpus import generate_corpus
 from fallback_verdict_eval.evidence import load_bundle
 from fallback_verdict_eval.study import _metrics, corpus_sha256
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import run_cpu_study as runner
 
 ROOT = Path(__file__).resolve().parents[1]
