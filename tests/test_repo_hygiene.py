@@ -64,20 +64,32 @@ def test_required_ci_check_jobs_exist() -> None:
     assert "python, javascript-typescript" in codeql
 
 
-def test_compare_job_has_the_expected_block_and_promotion_gate() -> None:
-    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert "Expected replay exit code 1 (BLOCK)" in ci
-    assert "scripts/check_promotion.py" in ci
-    assert "scripts/ci_summary.py" in ci
-    assert "compare-report.json" in ci
-
-
-def test_compare_job_reads_full_history_for_the_protected_base() -> None:
-    workflow = _workflows()["ci.yml"]
+def test_trusted_compare_job_uses_protected_base_and_uploads_on_failure() -> None:
+    workflow = _workflows()["trusted.yml"]
     compare = workflow["jobs"]["compare"]
     checkout = next(step for step in compare["steps"] if str(step.get("uses", "")).startswith("actions/checkout@"))
+    assert checkout["with"]["ref"] == "${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}"
     assert checkout["with"]["fetch-depth"] == 0
     assert checkout["with"]["persist-credentials"] is False
+    text = (ROOT / ".github" / "workflows" / "trusted.yml").read_text(encoding="utf-8")
+    assert "scripts/trusted_compare.py" in text
+    assert "unshare -n" in text
+    upload = next(step for step in compare["steps"] if str(step.get("uses", "")).startswith("actions/upload-artifact@"))
+    assert upload["if"] == "always()"
+    assert "reports/compare-report.json" in upload["with"]["path"]
+    assert "reports/promotion-report.json" in upload["with"]["path"]
+    assert "reports/promotion-result.json" in upload["with"]["path"]
+
+
+def test_sensitive_job_uses_protected_base_and_event_labels() -> None:
+    workflow = _workflows()["trusted.yml"]
+    sensitive = workflow["jobs"]["sensitive"]
+    checkout = next(step for step in sensitive["steps"] if str(step.get("uses", "")).startswith("actions/checkout@"))
+    assert checkout["with"]["ref"] == "${{ github.event.pull_request.base.sha || github.event.inputs.base_ref }}"
+    text = (ROOT / ".github" / "workflows" / "trusted.yml").read_text(encoding="utf-8")
+    assert "scripts/check_sensitive.py" in text
+    assert "sensitive-reviewed" in (ROOT / "scripts" / "check_sensitive.py").read_text(encoding="utf-8")
+    assert "pull_request.labels" in text
 
 
 def test_compose_services_never_auto_restart_and_ollama_is_opt_in() -> None:

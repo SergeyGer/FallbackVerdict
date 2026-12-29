@@ -139,6 +139,35 @@ def test_fully_consistent_acceptance_control_passes_promotion(tmp_path: Path) ->
     assert result["comparison_report"]["study"]["evidence_role"] == "acceptance"
 
 
+def test_trusted_compare_extracts_candidate_config_from_git_archive(tmp_path: Path) -> None:
+    reports = tmp_path / "reports"
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "scripts/trusted_compare.py",
+            "--base-root",
+            str(ROOT),
+            "--base-ref",
+            "HEAD",
+            "--candidate-ref",
+            "HEAD",
+            "--report-dir",
+            str(reports),
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr + completed.stdout
+    result = json.loads((reports / "promotion-result.json").read_text(encoding="utf-8"))
+    assert result["ok"] is True
+    assert result["promotion_required"] is False
+    assert result["base_active_policy"] == "R0"
+    assert result["candidate_active_policy"] == "R0"
+    assert (reports / "compare-report.json").is_file()
+
+
 def test_unreadable_base_revision_is_an_explicit_error() -> None:
     with pytest.raises(PromotionError) as exc:
         verify_base_revision(ROOT, "f" * 40)
