@@ -62,7 +62,7 @@ fresh capture and review; CI's Refresh check enforces this.
   Refresh, Frontend, CodeQL, Sensitive, Windows (3.11) and Windows (3.12), with
   no bypass actors. The trusted Compare runs only the base evaluator and treats
   candidate `config/` as data.
-- The final 120-case acceptance study is **NOT RUN** in preview.2; do not claim a
+- The final 120-case acceptance study is **NOT RUN** in preview.3; do not claim a
   promotion PASS or a stable release from fixture or development evidence.
 - Keep all code, comments, documentation and commit messages in English.
 

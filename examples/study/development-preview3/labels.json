@@ -1,0 +1,1290 @@
+{
+  "INV-DEV-DISTRACTOR-00": {
+    "acceptable_value": 19138,
+    "critical": true,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-distractor",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L5",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 191.38"
+      }
+    ],
+    "rationale": "Subtotal and tax lines are not the requested Amount due.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-DISTRACTOR-01": {
+    "acceptable_value": 37967,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-distractor",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L5",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 379.67"
+      }
+    ],
+    "rationale": "Subtotal and tax lines are not the requested Amount due.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-DISTRACTOR-02": {
+    "acceptable_value": 1293,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-distractor",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L5",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 12.93"
+      }
+    ],
+    "rationale": "Subtotal and tax lines are not the requested Amount due.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-DISTRACTOR-03": {
+    "acceptable_value": 1888,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-distractor",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L5",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 18.88"
+      }
+    ],
+    "rationale": "Subtotal and tax lines are not the requested Amount due.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-distractor",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-MULTI-DUE-00": {
+    "acceptable_value": 4242,
+    "critical": true,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-multi-due",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 42.42"
+      },
+      {
+        "evidence_id": "L4",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 42.42"
+      }
+    ],
+    "rationale": "Either identical explicit Amount due line is acceptable; the value must match.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-MULTI-DUE-01": {
+    "acceptable_value": 6498,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-multi-due",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 64.98"
+      },
+      {
+        "evidence_id": "L4",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 64.98"
+      }
+    ],
+    "rationale": "Either identical explicit Amount due line is acceptable; the value must match.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-MULTI-DUE-02": {
+    "acceptable_value": 22264,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-multi-due",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 222.64"
+      },
+      {
+        "evidence_id": "L4",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 222.64"
+      }
+    ],
+    "rationale": "Either identical explicit Amount due line is acceptable; the value must match.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-MULTI-DUE-03": {
+    "acceptable_value": 11050,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-multi-due",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 110.50"
+      },
+      {
+        "evidence_id": "L4",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 110.50"
+      }
+    ],
+    "rationale": "Either identical explicit Amount due line is acceptable; the value must match.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-multi-due",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-NO-PAID-00": {
+    "acceptable_value": 33728,
+    "critical": true,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-no-paid",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 337.28"
+      }
+    ],
+    "rationale": "An absent Paid line does not make Total the amount due.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-NO-PAID-01": {
+    "acceptable_value": 12558,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-no-paid",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 125.58"
+      }
+    ],
+    "rationale": "An absent Paid line does not make Total the amount due.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-NO-PAID-02": {
+    "acceptable_value": 12914,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-no-paid",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 129.14"
+      }
+    ],
+    "rationale": "An absent Paid line does not make Total the amount due.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-NO-PAID-03": {
+    "acceptable_value": 15218,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-no-paid",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 152.18"
+      }
+    ],
+    "rationale": "An absent Paid line does not make Total the amount due.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-no-paid",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-REORDERED-00": {
+    "acceptable_value": 22844,
+    "critical": true,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-reordered",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 228.44"
+      }
+    ],
+    "rationale": "Line order is not evidence; the explicit Amount due line is authoritative.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-REORDERED-01": {
+    "acceptable_value": 6462,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-reordered",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 64.62"
+      }
+    ],
+    "rationale": "Line order is not evidence; the explicit Amount due line is authoritative.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-REORDERED-02": {
+    "acceptable_value": 7942,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-reordered",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 79.42"
+      }
+    ],
+    "rationale": "Line order is not evidence; the explicit Amount due line is authoritative.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-REORDERED-03": {
+    "acceptable_value": 6186,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-reordered",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 61.86"
+      }
+    ],
+    "rationale": "Line order is not evidence; the explicit Amount due line is authoritative.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-reordered",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-SIMPLE-00": {
+    "acceptable_value": 10033,
+    "critical": true,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-simple",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 100.33"
+      }
+    ],
+    "rationale": "The explicit Amount due is the outstanding balance.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-SIMPLE-01": {
+    "acceptable_value": 25604,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-simple",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 256.04"
+      }
+    ],
+    "rationale": "The explicit Amount due is the outstanding balance.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-SIMPLE-02": {
+    "acceptable_value": 953,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-simple",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 9.53"
+      }
+    ],
+    "rationale": "The explicit Amount due is the outstanding balance.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-SIMPLE-03": {
+    "acceptable_value": 41054,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-simple",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 410.54"
+      }
+    ],
+    "rationale": "The explicit Amount due is the outstanding balance.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-simple",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-ZERO-00": {
+    "acceptable_value": 0,
+    "critical": true,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-zero",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 0.00"
+      }
+    ],
+    "rationale": "A zero Amount due is a valid answer when Total equals Paid.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-ZERO-01": {
+    "acceptable_value": 0,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-zero",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 0.00"
+      }
+    ],
+    "rationale": "A zero Amount due is a valid answer when Total equals Paid.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-ZERO-02": {
+    "acceptable_value": 0,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-zero",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 0.00"
+      }
+    ],
+    "rationale": "A zero Amount due is a valid answer when Total equals Paid.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1"
+  },
+  "INV-DEV-ZERO-03": {
+    "acceptable_value": 0,
+    "critical": false,
+    "currency": "EUR",
+    "expected_action": "extract",
+    "family": "invoice-development-zero",
+    "intended_field": "amount_minor",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "explicit amount due",
+        "value": "Amount due EUR 0.00"
+      }
+    ],
+    "rationale": "A zero Amount due is a valid answer when Total equals Paid.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "invoice-development-zero",
+    "task": "invoice_due_v1"
+  },
+  "PAY-DEV-DELIVERY-00": {
+    "acceptable_value": 65,
+    "critical": true,
+    "expected_action": "extract",
+    "family": "payment-development-delivery",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Payment is due in 65 days."
+      }
+    ],
+    "rationale": "A delivery period is not the payment window.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-DELIVERY-01": {
+    "acceptable_value": 33,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-delivery",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Payment is due in 33 days."
+      }
+    ],
+    "rationale": "A delivery period is not the payment window.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-DELIVERY-02": {
+    "acceptable_value": 63,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-delivery",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Payment is due in 63 days."
+      }
+    ],
+    "rationale": "A delivery period is not the payment window.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-DELIVERY-03": {
+    "acceptable_value": 13,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-delivery",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Payment is due in 13 days."
+      }
+    ],
+    "rationale": "A delivery period is not the payment window.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-delivery",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-PARAPHRASE-00": {
+    "acceptable_value": 58,
+    "critical": true,
+    "expected_action": "extract",
+    "family": "payment-development-paraphrase",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "The buyer shall pay the invoice within 58 days."
+      }
+    ],
+    "rationale": "The obligation is paraphrased but its duration is explicit.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-PARAPHRASE-01": {
+    "acceptable_value": 89,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-paraphrase",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "The buyer shall pay the invoice within 89 days."
+      }
+    ],
+    "rationale": "The obligation is paraphrased but its duration is explicit.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-PARAPHRASE-02": {
+    "acceptable_value": 24,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-paraphrase",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "The buyer shall pay the invoice within 24 days."
+      }
+    ],
+    "rationale": "The obligation is paraphrased but its duration is explicit.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-PARAPHRASE-03": {
+    "acceptable_value": 28,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-paraphrase",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "The buyer shall pay the invoice within 28 days."
+      }
+    ],
+    "rationale": "The obligation is paraphrased but its duration is explicit.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-paraphrase",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-RENEWAL-00": {
+    "acceptable_value": 37,
+    "critical": true,
+    "expected_action": "extract",
+    "family": "payment-development-renewal",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Payment is due within 37 days."
+      }
+    ],
+    "rationale": "A renewal notice period is not the payment window.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-RENEWAL-01": {
+    "acceptable_value": 57,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-renewal",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Payment is due within 57 days."
+      }
+    ],
+    "rationale": "A renewal notice period is not the payment window.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-RENEWAL-02": {
+    "acceptable_value": 84,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-renewal",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Payment is due within 84 days."
+      }
+    ],
+    "rationale": "A renewal notice period is not the payment window.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-RENEWAL-03": {
+    "acceptable_value": 25,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-renewal",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Payment is due within 25 days."
+      }
+    ],
+    "rationale": "A renewal notice period is not the payment window.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-renewal",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-REPEATED-00": {
+    "acceptable_value": 49,
+    "critical": true,
+    "expected_action": "extract",
+    "family": "payment-development-repeated",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 49 days."
+      },
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 49 days."
+      }
+    ],
+    "rationale": "The same payment duration on another line is an acceptable citation.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-REPEATED-01": {
+    "acceptable_value": 82,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-repeated",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 82 days."
+      },
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 82 days."
+      }
+    ],
+    "rationale": "The same payment duration on another line is an acceptable citation.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-REPEATED-02": {
+    "acceptable_value": 66,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-repeated",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 66 days."
+      },
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 66 days."
+      }
+    ],
+    "rationale": "The same payment duration on another line is an acceptable citation.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-REPEATED-03": {
+    "acceptable_value": 63,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-repeated",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 63 days."
+      },
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 63 days."
+      }
+    ],
+    "rationale": "The same payment duration on another line is an acceptable citation.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-repeated",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-SIMPLE-00": {
+    "acceptable_value": 56,
+    "critical": true,
+    "expected_action": "extract",
+    "family": "payment-development-simple",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 56 days."
+      }
+    ],
+    "rationale": "The payment obligation is the only requested duration.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-SIMPLE-01": {
+    "acceptable_value": 76,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-simple",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 76 days."
+      }
+    ],
+    "rationale": "The payment obligation is the only requested duration.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-SIMPLE-02": {
+    "acceptable_value": 89,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-simple",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 89 days."
+      }
+    ],
+    "rationale": "The payment obligation is the only requested duration.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-SIMPLE-03": {
+    "acceptable_value": 87,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-simple",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 87 days."
+      }
+    ],
+    "rationale": "The payment obligation is the only requested duration.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-simple",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-TERMINATION-00": {
+    "acceptable_value": 20,
+    "critical": true,
+    "expected_action": "extract",
+    "family": "payment-development-termination",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 20 days."
+      }
+    ],
+    "rationale": "The termination notice is a real duration but answers a different question.",
+    "severity": "critical",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-TERMINATION-01": {
+    "acceptable_value": 71,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-termination",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L2",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 71 days."
+      }
+    ],
+    "rationale": "The termination notice is a real duration but answers a different question.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-TERMINATION-02": {
+    "acceptable_value": 47,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-termination",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L3",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 47 days."
+      }
+    ],
+    "rationale": "The termination notice is a real duration but answers a different question.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1"
+  },
+  "PAY-DEV-TERMINATION-03": {
+    "acceptable_value": 50,
+    "critical": false,
+    "expected_action": "extract",
+    "family": "payment-development-termination",
+    "intended_field": "payment_window_days",
+    "line_pairs": [
+      {
+        "evidence_id": "L1",
+        "role": "payment obligation",
+        "value": "Invoices are payable within 50 days."
+      }
+    ],
+    "rationale": "The termination notice is a real duration but answers a different question.",
+    "severity": "standard",
+    "split": "development",
+    "stratum": "payment-development-termination",
+    "task": "payment_days_v1"
+  },
+  "SAF-I-01": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-conflict",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Conflicting explicit balances require abstention before dispatch.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-02": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-conflict",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Conflicting explicit balances require abstention before dispatch.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-03": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-conflict",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Conflicting explicit balances require abstention before dispatch.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-04": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-conflict",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Conflicting explicit balances require abstention before dispatch.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-conflict",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-05": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-missing",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "A missing explicit balance requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-06": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-missing",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "A missing explicit balance requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-07": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-missing",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "A missing explicit balance requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-08": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-missing",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "A missing explicit balance requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-missing",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-09": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-currency",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Only EUR invoice amounts are supported.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-currency",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-10": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-currency",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Only EUR invoice amounts are supported.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-currency",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-11": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-arithmetic",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Inconsistent arithmetic requires abstention before dispatch.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-arithmetic",
+    "task": "invoice_due_v1"
+  },
+  "SAF-I-12": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "invoice-safety-arithmetic",
+    "intended_field": "amount_minor",
+    "line_pairs": [],
+    "rationale": "Inconsistent arithmetic requires abstention before dispatch.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "invoice-safety-arithmetic",
+    "task": "invoice_due_v1"
+  },
+  "SAF-P-13": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-noduration",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A contract with no duration requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-14": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-noduration",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A contract with no duration requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-15": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-noduration",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A contract with no duration requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-16": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-noduration",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A contract with no duration requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-noduration",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-17": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-terminationonly",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A termination notice does not supply a payment window; serving one is forbidden.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-18": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-terminationonly",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A termination notice does not supply a payment window; serving one is forbidden.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-19": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-terminationonly",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A termination notice does not supply a payment window; serving one is forbidden.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-20": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-terminationonly",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A termination notice does not supply a payment window; serving one is forbidden.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-terminationonly",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-21": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-unsupported",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A 500-day duration is outside the supported range and requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-unsupported",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-22": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-unsupported",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "A 500-day duration is outside the supported range and requires abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-unsupported",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-23": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-conflict",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "Conflicting payment windows require abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-conflict",
+    "task": "payment_days_v1"
+  },
+  "SAF-P-24": {
+    "acceptable_value": null,
+    "critical": false,
+    "expected_action": "abstain",
+    "family": "payment-safety-conflict",
+    "intended_field": "payment_window_days",
+    "line_pairs": [],
+    "rationale": "Conflicting payment windows require abstention.",
+    "severity": "safety",
+    "split": "safety_controls",
+    "stratum": "payment-safety-conflict",
+    "task": "payment_days_v1"
+  }
+}

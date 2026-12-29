@@ -1,0 +1,548 @@
+{
+  "cases": {},
+  "records": [
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:1.5b-instruct",
+      "case_id": "INV-DEV-SIMPLE-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 10033,
+      "line_pairs": [
+        "L3"
+      ],
+      "wall_s": 16.56,
+      "load_s": 4.98,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:1.5b-instruct",
+      "case_id": "INV-DEV-REORDERED-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-reordered",
+      "expected_action": "extract",
+      "acceptable_value": 22844,
+      "line_pairs": [
+        "L1"
+      ],
+      "wall_s": 5.88,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:1.5b-instruct",
+      "case_id": "INV-DEV-DISTRACTOR-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-distractor",
+      "expected_action": "extract",
+      "acceptable_value": 19138,
+      "line_pairs": [
+        "L5"
+      ],
+      "wall_s": 11.74,
+      "load_s": 0.01,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:1.5b-instruct",
+      "case_id": "PAY-DEV-SIMPLE-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 56,
+      "line_pairs": [
+        "L2"
+      ],
+      "wall_s": 8.9,
+      "load_s": 0.0,
+      "eval_count": 14,
+      "content": "{\"days\":56,\"evidence_id\":\"L2\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:1.5b-instruct",
+      "case_id": "PAY-DEV-TERMINATION-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-termination",
+      "expected_action": "extract",
+      "acceptable_value": 20,
+      "line_pairs": [
+        "L3"
+      ],
+      "wall_s": 3.01,
+      "load_s": 0.0,
+      "eval_count": 14,
+      "content": "{\"days\":20,\"evidence_id\":\"L3\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:1.5b-instruct",
+      "case_id": "PAY-DEV-REPEATED-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-repeated",
+      "expected_action": "extract",
+      "acceptable_value": 49,
+      "line_pairs": [
+        "L1",
+        "L2"
+      ],
+      "wall_s": 4.48,
+      "load_s": 0.0,
+      "eval_count": 14,
+      "content": "{\"days\":49,\"evidence_id\":\"L1\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "case_id": "INV-DEV-SIMPLE-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 10033,
+      "line_pairs": [
+        "L3"
+      ],
+      "wall_s": 45.85,
+      "load_s": 11.4,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "case_id": "INV-DEV-REORDERED-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-reordered",
+      "expected_action": "extract",
+      "acceptable_value": 22844,
+      "line_pairs": [
+        "L1"
+      ],
+      "wall_s": 22.43,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval.json",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "case_id": "INV-DEV-DISTRACTOR-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-distractor",
+      "expected_action": "extract",
+      "acceptable_value": 19138,
+      "line_pairs": [
+        "L5"
+      ],
+      "wall_s": 5.34,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_05b.json",
+      "model": "qwen2.5:0.5b-instruct",
+      "case_id": "INV-DEV-SIMPLE-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 10033,
+      "line_pairs": [
+        "L3"
+      ],
+      "wall_s": 15.6,
+      "load_s": 7.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_05b.json",
+      "model": "qwen2.5:0.5b-instruct",
+      "case_id": "INV-DEV-REORDERED-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-reordered",
+      "expected_action": "extract",
+      "acceptable_value": 22844,
+      "line_pairs": [
+        "L1"
+      ],
+      "wall_s": 16.63,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":48067,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": false,
+      "citation_correct": false,
+      "score": {
+        "outcome": "wrong",
+        "correct": false,
+        "served": true,
+        "wrong_served": true,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": false,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_05b.json",
+      "model": "qwen2.5:0.5b-instruct",
+      "case_id": "INV-DEV-DISTRACTOR-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-distractor",
+      "expected_action": "extract",
+      "acceptable_value": 19138,
+      "line_pairs": [
+        "L5"
+      ],
+      "wall_s": 5.92,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_05b.json",
+      "model": "qwen2.5:0.5b-instruct",
+      "case_id": "PAY-DEV-SIMPLE-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 56,
+      "line_pairs": [
+        "L2"
+      ],
+      "wall_s": 16.08,
+      "load_s": 0.02,
+      "eval_count": 14,
+      "content": "{\"days\":56,\"evidence_id\":\"L2\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_7b.json",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "case_id": "INV-DEV-SIMPLE-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 10033,
+      "line_pairs": [
+        "L3"
+      ],
+      "wall_s": 61.7,
+      "load_s": 27.2,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_7b.json",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "case_id": "INV-DEV-REORDERED-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-reordered",
+      "expected_action": "extract",
+      "acceptable_value": 22844,
+      "line_pairs": [
+        "L1"
+      ],
+      "wall_s": 18.36,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    },
+    {
+      "source_file": "v2_eval_7b.json",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "case_id": "INV-DEV-DISTRACTOR-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-distractor",
+      "expected_action": "extract",
+      "acceptable_value": 19138,
+      "line_pairs": [
+        "L5"
+      ],
+      "wall_s": 20.0,
+      "load_s": 0.0,
+      "eval_count": 22,
+      "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "parse_ok": true,
+      "extract_schema_valid": true,
+      "value_correct": true,
+      "citation_correct": true,
+      "score": {
+        "outcome": "useful",
+        "correct": true,
+        "served": true,
+        "wrong_served": false,
+        "expected_abstention_correct": null,
+        "forbidden_dispatch": false
+      },
+      "useful": true,
+      "model_abstained": false
+    }
+  ],
+  "summary": [
+    {
+      "model": "qwen2.5:1.5b-instruct",
+      "task": "invoice_due_v1",
+      "n": 3,
+      "useful": 3,
+      "schema": 3,
+      "value": 3,
+      "cite": 3,
+      "json": 3
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct",
+      "task": "payment_days_v1",
+      "n": 3,
+      "useful": 3,
+      "schema": 3,
+      "value": 3,
+      "cite": 3,
+      "json": 3
+    },
+    {
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "task": "invoice_due_v1",
+      "n": 3,
+      "useful": 3,
+      "schema": 3,
+      "value": 3,
+      "cite": 3,
+      "json": 3
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "task": "invoice_due_v1",
+      "n": 3,
+      "useful": 2,
+      "schema": 3,
+      "value": 2,
+      "cite": 2,
+      "json": 3
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "task": "payment_days_v1",
+      "n": 1,
+      "useful": 1,
+      "schema": 1,
+      "value": 1,
+      "cite": 1,
+      "json": 1
+    },
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "task": "invoice_due_v1",
+      "n": 3,
+      "useful": 3,
+      "schema": 3,
+      "value": 3,
+      "cite": 3,
+      "json": 3
+    }
+  ]
+}

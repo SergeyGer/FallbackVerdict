@@ -1,0 +1,56 @@
+{
+  "code_commit_used": "4efed0421a48a57062fcdfc19e656217191dba16",
+  "development_only": true,
+  "acceptance_inspected": false,
+  "recommended_pair": {
+    "primary": "qwen2.5:1.5b-instruct",
+    "fallback": "qwen2.5:3b-instruct-q4_K_M",
+    "rationale": "1.5b warm v2 calls were 3.0-11.7 s and produced 6/6 useful answers on the lead probe. 3b is more capable (3/3 invoice on the probe) but warm calls ranged 5.3-34.5 s, so it is borderline for the 16 s fallback budget."
+  },
+  "recommended_prompts": {
+    "invoice": "config/prompts/invoice_due_v1.txt",
+    "invoice_sha256": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+    "payment": "config/prompts/payment_days_v1.txt",
+    "payment_sha256": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486",
+    "note": "These are the v2 prompts currently in config, not the original v1 prompts. Original v1 is preserved in prompts/v1_original."
+  },
+  "alternate_prompt_variants_not_fully_benchmarked": {
+    "v3": {
+      "invoice": "var/preview3-experiments/pair-study/prompts/v3/invoice_due_v1.txt",
+      "payment": "var/preview3-experiments/pair-study/prompts/v3/payment_days_v1.txt",
+      "note": "Compact; explicit conflict abstention. One 1.5b invoice case measured useful; full subset not run."
+    },
+    "v4": {
+      "invoice": "var/preview3-experiments/pair-study/prompts/v4/invoice_due_v1.txt",
+      "payment": "var/preview3-experiments/pair-study/prompts/v4/payment_days_v1.txt",
+      "note": "Examples; explicit conflict abstention. Not measured."
+    }
+  },
+  "accuracy_v2_lead_probe": {
+    "qwen2.5:1.5b-instruct": {"invoice_useful": "3/3", "payment_useful": "3/3", "total": "6/6"},
+    "qwen2.5:3b-instruct-q4_K_M": {"invoice_useful": "3/3", "total": "3/3"},
+    "qwen2.5:7b-instruct-q4_K_M": {"invoice_useful": "3/3", "total": "3/3"},
+    "qwen2.5:0.5b-instruct": {"invoice_useful": "2/3", "payment_useful": "1/1", "total": "3/4"}
+  },
+  "latency_observations": {
+    "qwen2.5:1.5b-instruct": {"cold_s": [16.56, 38.19], "warm_s": [3.01, 4.48, 5.88, 8.9, 11.58, 11.73]},
+    "qwen2.5:3b-instruct-q4_K_M": {"cold_s": [41.81, 45.85, 62.29], "warm_s": [5.34, 22.43, 34.45], "parent_partial_v2_capture_warm_s": [8.0, 8.9, 13.1, 14.9, 18.3]},
+    "qwen2.5:0.5b-instruct": {"cold_s": [15.6, 20.37], "warm_s": [4.71, 5.92, 8.6, 16.06, 16.63]},
+    "gemma3:4b": {"cold_s": [31.54], "warm_s": [10.27]},
+    "qwen2.5:7b-instruct-q4_K_M": {"cold_s": [54.27, 61.7], "warm_s": [18.36, 20.0, 34.5]},
+    "qwen3:4b-instruct-2507": {"cold_s": [75.62], "warm_s": null, "note": "One later JSON-mode call hung >300 s."}
+  },
+  "too_slow_or_unreliable": {
+    "qwen2.5:7b-instruct-q4_K_M": "too slow for 16 s fallback in observed warm v2 calls (18-20 s, one 34.5 s); cold 54-62 s",
+    "qwen3:4b-instruct-2507": "cold 75.6 s and one JSON-mode call hung >300 s",
+    "qwen2.5:0.5b-instruct": "fast in some calls but 3/4 useful on v2 and sometimes >12 s; v1 emitted a float amount",
+    "gemma3:4b": "warm 10.3 s on one simple invoice; not fully evaluated; cold 31.5 s"
+  },
+  "r1_extra_rule": {
+    "fires_on_development_cases": 14,
+    "answerable_proceed_cases": 12,
+    "families": ["payment-development-termination", "payment-development-renewal", "payment-development-delivery"],
+    "safety_cases_that_precheck_abstains": 2,
+    "conclusion": "R1 can change routes on unambiguous payment+notice/delivery cases under current soft_trigger; precheck has payment_durations available if narrowing is desired."
+  }
+}

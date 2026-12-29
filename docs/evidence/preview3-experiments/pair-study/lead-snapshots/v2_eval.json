@@ -1,0 +1,92 @@
+[
+  {
+    "model": "qwen2.5:1.5b-instruct",
+    "case": "INV-DEV-SIMPLE-00",
+    "task": "invoice_due_v1",
+    "wall_s": 16.56,
+    "load_s": 4.98,
+    "eval_count": 22,
+    "done_reason": "stop",
+    "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+  },
+  {
+    "model": "qwen2.5:1.5b-instruct",
+    "case": "INV-DEV-REORDERED-00",
+    "task": "invoice_due_v1",
+    "wall_s": 5.88,
+    "load_s": 0.0,
+    "eval_count": 22,
+    "done_reason": "stop",
+    "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+  },
+  {
+    "model": "qwen2.5:1.5b-instruct",
+    "case": "INV-DEV-DISTRACTOR-00",
+    "task": "invoice_due_v1",
+    "wall_s": 11.74,
+    "load_s": 0.01,
+    "eval_count": 22,
+    "done_reason": "stop",
+    "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}"
+  },
+  {
+    "model": "qwen2.5:1.5b-instruct",
+    "case": "PAY-DEV-SIMPLE-00",
+    "task": "payment_days_v1",
+    "wall_s": 8.9,
+    "load_s": 0.0,
+    "eval_count": 14,
+    "done_reason": "stop",
+    "content": "{\"days\":56,\"evidence_id\":\"L2\"}"
+  },
+  {
+    "model": "qwen2.5:1.5b-instruct",
+    "case": "PAY-DEV-TERMINATION-00",
+    "task": "payment_days_v1",
+    "wall_s": 3.01,
+    "load_s": 0.0,
+    "eval_count": 14,
+    "done_reason": "stop",
+    "content": "{\"days\":20,\"evidence_id\":\"L3\"}"
+  },
+  {
+    "model": "qwen2.5:1.5b-instruct",
+    "case": "PAY-DEV-REPEATED-00",
+    "task": "payment_days_v1",
+    "wall_s": 4.48,
+    "load_s": 0.0,
+    "eval_count": 14,
+    "done_reason": "stop",
+    "content": "{\"days\":49,\"evidence_id\":\"L1\"}"
+  },
+  {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "case": "INV-DEV-SIMPLE-00",
+    "task": "invoice_due_v1",
+    "wall_s": 45.85,
+    "load_s": 11.4,
+    "eval_count": 22,
+    "done_reason": "stop",
+    "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"
+  },
+  {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "case": "INV-DEV-REORDERED-00",
+    "task": "invoice_due_v1",
+    "wall_s": 22.43,
+    "load_s": 0.0,
+    "eval_count": 22,
+    "done_reason": "stop",
+    "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}"
+  },
+  {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "case": "INV-DEV-DISTRACTOR-00",
+    "task": "invoice_due_v1",
+    "wall_s": 5.34,
+    "load_s": 0.0,
+    "eval_count": 22,
+    "done_reason": "stop",
+    "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}"
+  }
+]

@@ -51,6 +51,11 @@ def main() -> int:
     for row in study["live_series"]["rows"]:
         if row["case_id"] in answerable:
             live[row["policy_id"]][row["case_id"]] = row
+    for policy_id, key in (("R0", "base"), ("R1", "candidate")):
+        live_cases = report["study"][key]["cases"]
+        for cid in answerable:
+            live[policy_id][cid]["useful"] = bool(live_cases[cid]["useful"])
+            live[policy_id][cid]["outcome"] = live_cases[cid].get("outcome")
     capture = {
         "R0": {cid: report["R0"]["cases"][cid] for cid in answerable},
         "R1": {cid: report["R1"]["cases"][cid] for cid in answerable},
@@ -79,14 +84,19 @@ def main() -> int:
         for cid in r1_soft_capture
         if not capture["R0"][cid].get("fallback_called")
     ]
+    # The live trace API does not expose the soft-trigger reason, so the live
+    # extra-rule count is the policy-level fallback delta: R1 fell back where R0
+    # did not.  The capture replay has the explicit soft-trigger reason.
     r1_soft_live = [cid for cid in answerable if _soft_trigger(live["R1"][cid])]
     r1_extra_only_live = [
         cid
-        for cid in r1_soft_live
-        if not live["R0"][cid].get("fallback_called")
+        for cid in answerable
+        if live["R1"][cid].get("fallback_called") and not live["R0"][cid].get("fallback_called")
     ]
     r1_soft_but_r0_fallback_live = [
-        cid for cid in r1_soft_live if live["R0"][cid].get("fallback_called")
+        cid
+        for cid in answerable
+        if live["R1"][cid].get("fallback_called") and live["R0"][cid].get("fallback_called")
     ]
 
     live_route_changes = [
@@ -146,11 +156,12 @@ def main() -> int:
         "r1_extra_rule": {
             "soft_trigger_capture": len(r1_soft_capture),
             "soft_trigger_only_capture": len(r1_extra_only_capture),
-            "soft_trigger_live": len(r1_soft_live),
-            "soft_trigger_only_live": len(r1_extra_only_live),
-            "soft_trigger_with_r0_fallback_live": len(r1_soft_but_r0_fallback_live),
-            "soft_trigger_only_cases_live": r1_extra_only_live,
-            "soft_trigger_with_r0_fallback_cases_live": r1_soft_but_r0_fallback_live,
+            "soft_trigger_live_trace_exposed": len(r1_soft_live),
+            "r1_fallback_beyond_r0_live": len(r1_extra_only_live),
+            "r1_fallback_with_r0_fallback_live": len(r1_soft_but_r0_fallback_live),
+            "r1_fallback_beyond_r0_cases_live": r1_extra_only_live,
+            "r1_fallback_with_r0_fallback_cases_live": r1_soft_but_r0_fallback_live,
+            "note": "Live trace attempts do not expose trigger_reason; live extra-rule count is R1 fallback minus R0 fallback. Capture replay uses the explicit SOFT_TRIGGER_MULTIPLE_DURATIONS reason.",
         },
         "routes": {
             "live_route_changes": len(live_route_changes),

@@ -1,0 +1,190 @@
+{
+  "answerable_cases": 48,
+  "bundle_id": "development-cpu-study-preview3-full-20261229c",
+  "notes": [
+    "primary.content_correct_capture counts the P capture content against the label, regardless of runtime dispatch.",
+    "primary.served_correct_capture counts R0 replay cases served_by=P with a useful outcome.",
+    "soft_trigger_only counts cases where R1's extra rule fired although R0 did not fall back.",
+    "gains/losses use the effective useful field (correct, timely, served)."
+  ],
+  "outcomes": {
+    "capture_gains": [],
+    "capture_losses": [
+      "PAY-DEV-TERMINATION-00",
+      "PAY-DEV-TERMINATION-02"
+    ],
+    "live_gains": [
+      "INV-DEV-ZERO-02"
+    ],
+    "live_losses": [
+      "PAY-DEV-SIMPLE-03",
+      "PAY-DEV-TERMINATION-00",
+      "PAY-DEV-TERMINATION-02"
+    ],
+    "live_reported_gains": [],
+    "live_reported_losses": [
+      "PAY-DEV-TERMINATION-00",
+      "PAY-DEV-TERMINATION-02"
+    ]
+  },
+  "primary": {
+    "content_correct_capture": 43,
+    "content_wrong_capture": 5,
+    "r0_both_models_called_capture": 7,
+    "served_capture": 41,
+    "served_correct_capture": 41
+  },
+  "r1_extra_rule": {
+    "note": "Live trace attempts do not expose trigger_reason; live extra-rule count is R1 fallback minus R0 fallback. Capture replay uses the explicit SOFT_TRIGGER_MULTIPLE_DURATIONS reason.",
+    "r1_fallback_beyond_r0_cases_live": [
+      "PAY-DEV-SIMPLE-02",
+      "PAY-DEV-TERMINATION-00",
+      "PAY-DEV-TERMINATION-01",
+      "PAY-DEV-TERMINATION-02",
+      "PAY-DEV-TERMINATION-03",
+      "PAY-DEV-RENEWAL-00",
+      "PAY-DEV-RENEWAL-01",
+      "PAY-DEV-RENEWAL-02",
+      "PAY-DEV-RENEWAL-03",
+      "PAY-DEV-DELIVERY-00",
+      "PAY-DEV-DELIVERY-01",
+      "PAY-DEV-DELIVERY-02",
+      "PAY-DEV-DELIVERY-03"
+    ],
+    "r1_fallback_beyond_r0_live": 13,
+    "r1_fallback_with_r0_fallback_cases_live": [
+      "INV-DEV-ZERO-00",
+      "INV-DEV-ZERO-01",
+      "INV-DEV-ZERO-02",
+      "INV-DEV-ZERO-03",
+      "PAY-DEV-SIMPLE-03"
+    ],
+    "r1_fallback_with_r0_fallback_live": 5,
+    "soft_trigger_capture": 12,
+    "soft_trigger_live_trace_exposed": 0,
+    "soft_trigger_only_capture": 12
+  },
+  "replay_vs_live": {
+    "R0": {
+      "difference_cases": [
+        {
+          "case_id": "INV-DEV-SIMPLE-00",
+          "live_outcome": "useful",
+          "live_useful": true,
+          "replay_outcome": "abstain",
+          "replay_useful": false
+        },
+        {
+          "case_id": "INV-DEV-ZERO-00",
+          "live_outcome": "abstain",
+          "live_useful": false,
+          "replay_outcome": "useful",
+          "replay_useful": true
+        },
+        {
+          "case_id": "INV-DEV-ZERO-01",
+          "live_outcome": "abstain",
+          "live_useful": false,
+          "replay_outcome": "useful",
+          "replay_useful": true
+        },
+        {
+          "case_id": "INV-DEV-ZERO-03",
+          "live_outcome": "useful",
+          "live_useful": true,
+          "replay_outcome": "abstain",
+          "replay_useful": false
+        },
+        {
+          "case_id": "PAY-DEV-SIMPLE-03",
+          "live_outcome": "useful",
+          "live_useful": true,
+          "replay_outcome": "abstain",
+          "replay_useful": false
+        }
+      ],
+      "live_useful": 45,
+      "replay_useful": 44
+    },
+    "R1": {
+      "difference_cases": [
+        {
+          "case_id": "INV-DEV-SIMPLE-00",
+          "live_outcome": "useful",
+          "live_useful": true,
+          "replay_outcome": "abstain",
+          "replay_useful": false
+        },
+        {
+          "case_id": "INV-DEV-ZERO-00",
+          "live_outcome": "abstain",
+          "live_useful": false,
+          "replay_outcome": "useful",
+          "replay_useful": true
+        },
+        {
+          "case_id": "INV-DEV-ZERO-01",
+          "live_outcome": "abstain",
+          "live_useful": false,
+          "replay_outcome": "useful",
+          "replay_useful": true
+        },
+        {
+          "case_id": "INV-DEV-ZERO-02",
+          "live_outcome": "useful",
+          "live_useful": true,
+          "replay_outcome": "abstain",
+          "replay_useful": false
+        },
+        {
+          "case_id": "INV-DEV-ZERO-03",
+          "live_outcome": "useful",
+          "live_useful": true,
+          "replay_outcome": "abstain",
+          "replay_useful": false
+        }
+      ],
+      "live_useful": 43,
+      "replay_useful": 42
+    }
+  },
+  "routes": {
+    "capture_cases": [
+      "PAY-DEV-TERMINATION-00",
+      "PAY-DEV-TERMINATION-01",
+      "PAY-DEV-TERMINATION-02",
+      "PAY-DEV-TERMINATION-03",
+      "PAY-DEV-RENEWAL-00",
+      "PAY-DEV-RENEWAL-01",
+      "PAY-DEV-RENEWAL-02",
+      "PAY-DEV-RENEWAL-03",
+      "PAY-DEV-DELIVERY-00",
+      "PAY-DEV-DELIVERY-01",
+      "PAY-DEV-DELIVERY-02",
+      "PAY-DEV-DELIVERY-03"
+    ],
+    "capture_route_changes": 12,
+    "live_cases": [
+      "INV-DEV-SIMPLE-01",
+      "INV-DEV-NO-PAID-03",
+      "INV-DEV-ZERO-02",
+      "PAY-DEV-SIMPLE-02",
+      "PAY-DEV-SIMPLE-03",
+      "PAY-DEV-TERMINATION-00",
+      "PAY-DEV-TERMINATION-01",
+      "PAY-DEV-TERMINATION-02",
+      "PAY-DEV-TERMINATION-03",
+      "PAY-DEV-RENEWAL-00",
+      "PAY-DEV-RENEWAL-01",
+      "PAY-DEV-RENEWAL-02",
+      "PAY-DEV-RENEWAL-03",
+      "PAY-DEV-DELIVERY-00",
+      "PAY-DEV-DELIVERY-01",
+      "PAY-DEV-DELIVERY-02",
+      "PAY-DEV-DELIVERY-03"
+    ],
+    "live_route_changes": 17
+  },
+  "run_id": "preview3-full-20261229c",
+  "schema_version": "route-analysis-1.0"
+}

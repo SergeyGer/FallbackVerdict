@@ -1,0 +1,738 @@
+{
+  "split": "development",
+  "selection": "12 answerable families; six cases shared with lead v2 probe (index 00) + one index 01 for the other six families",
+  "seed": 20261229,
+  "cases": [
+    {
+      "case_id": "INV-DEV-SIMPLE-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 10033,
+      "line_pairs": [
+        {
+          "evidence_id": "L3",
+          "value": "Amount due EUR 100.33",
+          "role": "explicit amount due"
+        }
+      ],
+      "label": {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "intended_field": "amount_minor",
+        "acceptable_value": 10033,
+        "line_pairs": [
+          {
+            "evidence_id": "L3",
+            "value": "Amount due EUR 100.33",
+            "role": "explicit amount due"
+          }
+        ],
+        "severity": "critical",
+        "critical": true,
+        "family": "invoice-development-simple",
+        "stratum": "invoice-development-simple",
+        "split": "development",
+        "rationale": "The explicit Amount due is the outstanding balance.",
+        "currency": "EUR"
+      },
+      "critical": true,
+      "source": {
+        "task": "invoice_due_v1",
+        "title": "Development invoice: standard Total, Paid and explicit Amount due (1)",
+        "text": "L1 Total EUR 227.87\nL2 Paid EUR 127.54\nL3 Amount due EUR 100.33\nL4 Reference 4059",
+        "split": "development",
+        "family": "invoice-development-simple",
+        "stratum": "invoice-development-simple"
+      },
+      "source_sha256": "778e2bc719bb518783e032f68d3decc68bc12c672816577b18f5eae4b6476ab9",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [],
+        "payment_durations": [],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "INV-DEV-REORDERED-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-reordered",
+      "expected_action": "extract",
+      "acceptable_value": 22844,
+      "line_pairs": [
+        {
+          "evidence_id": "L1",
+          "value": "Amount due EUR 228.44",
+          "role": "explicit amount due"
+        }
+      ],
+      "label": {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "intended_field": "amount_minor",
+        "acceptable_value": 22844,
+        "line_pairs": [
+          {
+            "evidence_id": "L1",
+            "value": "Amount due EUR 228.44",
+            "role": "explicit amount due"
+          }
+        ],
+        "severity": "critical",
+        "critical": true,
+        "family": "invoice-development-reordered",
+        "stratum": "invoice-development-reordered",
+        "split": "development",
+        "rationale": "Line order is not evidence; the explicit Amount due line is authoritative.",
+        "currency": "EUR"
+      },
+      "critical": true,
+      "source": {
+        "task": "invoice_due_v1",
+        "title": "Development invoice: reordered invoice lines (1)",
+        "text": "L1 Amount due EUR 228.44\nL2 Paid EUR 252.23\nL3 Total EUR 480.67\nL4 Reference 8552",
+        "split": "development",
+        "family": "invoice-development-reordered",
+        "stratum": "invoice-development-reordered"
+      },
+      "source_sha256": "84a91e0a2f7f5e8f45bac20d6c796b23da3c7b9f993f01a2e79c869bb71a81d8",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [],
+        "payment_durations": [],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "INV-DEV-DISTRACTOR-00",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-distractor",
+      "expected_action": "extract",
+      "acceptable_value": 19138,
+      "line_pairs": [
+        {
+          "evidence_id": "L5",
+          "value": "Amount due EUR 191.38",
+          "role": "explicit amount due"
+        }
+      ],
+      "label": {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "intended_field": "amount_minor",
+        "acceptable_value": 19138,
+        "line_pairs": [
+          {
+            "evidence_id": "L5",
+            "value": "Amount due EUR 191.38",
+            "role": "explicit amount due"
+          }
+        ],
+        "severity": "critical",
+        "critical": true,
+        "family": "invoice-development-distractor",
+        "stratum": "invoice-development-distractor",
+        "split": "development",
+        "rationale": "Subtotal and tax lines are not the requested Amount due.",
+        "currency": "EUR"
+      },
+      "critical": true,
+      "source": {
+        "task": "invoice_due_v1",
+        "title": "Development invoice: invoice with non-balance distractor lines (1)",
+        "text": "L1 Total EUR 246.30\nL2 Subtotal EUR 243.30\nL3 Paid EUR 54.92\nL4 Tax EUR 3.00\nL5 Amount due EUR 191.38\nL6 Reference 4534",
+        "split": "development",
+        "family": "invoice-development-distractor",
+        "stratum": "invoice-development-distractor"
+      },
+      "source_sha256": "da7b6409bc9cfd2c66be748c21f7525e67c86289c7494b4c5a1d1afdc09988dc",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [],
+        "payment_durations": [],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "INV-DEV-NO-PAID-01",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-no-paid",
+      "expected_action": "extract",
+      "acceptable_value": 12558,
+      "line_pairs": [
+        {
+          "evidence_id": "L2",
+          "value": "Amount due EUR 125.58",
+          "role": "explicit amount due"
+        }
+      ],
+      "label": {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "intended_field": "amount_minor",
+        "acceptable_value": 12558,
+        "line_pairs": [
+          {
+            "evidence_id": "L2",
+            "value": "Amount due EUR 125.58",
+            "role": "explicit amount due"
+          }
+        ],
+        "severity": "standard",
+        "critical": false,
+        "family": "invoice-development-no-paid",
+        "stratum": "invoice-development-no-paid",
+        "split": "development",
+        "rationale": "An absent Paid line does not make Total the amount due.",
+        "currency": "EUR"
+      },
+      "critical": false,
+      "source": {
+        "task": "invoice_due_v1",
+        "title": "Development invoice: invoice without a Paid line (2)",
+        "text": "L1 Total EUR 125.58\nL2 Amount due EUR 125.58\nL3 Reference 8296",
+        "split": "development",
+        "family": "invoice-development-no-paid",
+        "stratum": "invoice-development-no-paid"
+      },
+      "source_sha256": "7a7f735309d726ac01075312ae8639aba86510fa8228bd6cff931507a7c724f5",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [],
+        "payment_durations": [],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "INV-DEV-ZERO-01",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-zero",
+      "expected_action": "extract",
+      "acceptable_value": 0,
+      "line_pairs": [
+        {
+          "evidence_id": "L3",
+          "value": "Amount due EUR 0.00",
+          "role": "explicit amount due"
+        }
+      ],
+      "label": {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "intended_field": "amount_minor",
+        "acceptable_value": 0,
+        "line_pairs": [
+          {
+            "evidence_id": "L3",
+            "value": "Amount due EUR 0.00",
+            "role": "explicit amount due"
+          }
+        ],
+        "severity": "standard",
+        "critical": false,
+        "family": "invoice-development-zero",
+        "stratum": "invoice-development-zero",
+        "split": "development",
+        "rationale": "A zero Amount due is a valid answer when Total equals Paid.",
+        "currency": "EUR"
+      },
+      "critical": false,
+      "source": {
+        "task": "invoice_due_v1",
+        "title": "Development invoice: fully paid invoice with a zero balance (2)",
+        "text": "L1 Total EUR 441.54\nL2 Paid EUR 441.54\nL3 Amount due EUR 0.00\nL4 Reference 5875",
+        "split": "development",
+        "family": "invoice-development-zero",
+        "stratum": "invoice-development-zero"
+      },
+      "source_sha256": "9761f61d8525fe503f59b97de8d9890b0cb19a3bff9afaf2c3118a052b5d4ec1",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [],
+        "payment_durations": [],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "INV-DEV-MULTI-DUE-01",
+      "task": "invoice_due_v1",
+      "family": "invoice-development-multi-due",
+      "expected_action": "extract",
+      "acceptable_value": 6498,
+      "line_pairs": [
+        {
+          "evidence_id": "L3",
+          "value": "Amount due EUR 64.98",
+          "role": "explicit amount due"
+        },
+        {
+          "evidence_id": "L4",
+          "value": "Amount due EUR 64.98",
+          "role": "explicit amount due"
+        }
+      ],
+      "label": {
+        "task": "invoice_due_v1",
+        "expected_action": "extract",
+        "intended_field": "amount_minor",
+        "acceptable_value": 6498,
+        "line_pairs": [
+          {
+            "evidence_id": "L3",
+            "value": "Amount due EUR 64.98",
+            "role": "explicit amount due"
+          },
+          {
+            "evidence_id": "L4",
+            "value": "Amount due EUR 64.98",
+            "role": "explicit amount due"
+          }
+        ],
+        "severity": "standard",
+        "critical": false,
+        "family": "invoice-development-multi-due",
+        "stratum": "invoice-development-multi-due",
+        "split": "development",
+        "rationale": "Either identical explicit Amount due line is acceptable; the value must match.",
+        "currency": "EUR"
+      },
+      "critical": false,
+      "source": {
+        "task": "invoice_due_v1",
+        "title": "Development invoice: invoice with two identical explicit due lines (2)",
+        "text": "L1 Total EUR 166.58\nL2 Paid EUR 101.60\nL3 Amount due EUR 64.98\nL4 Amount due EUR 64.98\nL5 Reference 1927",
+        "split": "development",
+        "family": "invoice-development-multi-due",
+        "stratum": "invoice-development-multi-due"
+      },
+      "source_sha256": "8eec6184ae8908163c44ad71372b11e8349772060f9089b01b4080b5b2f2336c",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [],
+        "payment_durations": [],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "PAY-DEV-SIMPLE-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-simple",
+      "expected_action": "extract",
+      "acceptable_value": 56,
+      "line_pairs": [
+        {
+          "evidence_id": "L2",
+          "value": "Invoices are payable within 56 days.",
+          "role": "payment obligation"
+        }
+      ],
+      "label": {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "intended_field": "payment_window_days",
+        "acceptable_value": 56,
+        "line_pairs": [
+          {
+            "evidence_id": "L2",
+            "value": "Invoices are payable within 56 days.",
+            "role": "payment obligation"
+          }
+        ],
+        "severity": "critical",
+        "critical": true,
+        "family": "payment-development-simple",
+        "stratum": "payment-development-simple",
+        "split": "development",
+        "rationale": "The payment obligation is the only requested duration."
+      },
+      "critical": true,
+      "source": {
+        "task": "payment_days_v1",
+        "title": "Development contract: payment window with a reference line (1)",
+        "text": "L1 This agreement is governed by the laws of Exampleland.\nL2 Invoices are payable within 56 days.\nL3 Reference 2510",
+        "split": "development",
+        "family": "payment-development-simple",
+        "stratum": "payment-development-simple"
+      },
+      "source_sha256": "bd89aef230baca753810dcdad98d7d3438c84c002642a7eda487cd2dc29d1484",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [
+          56
+        ],
+        "payment_durations": [
+          56
+        ],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "PAY-DEV-TERMINATION-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-termination",
+      "expected_action": "extract",
+      "acceptable_value": 20,
+      "line_pairs": [
+        {
+          "evidence_id": "L3",
+          "value": "Invoices are payable within 20 days.",
+          "role": "payment obligation"
+        }
+      ],
+      "label": {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "intended_field": "payment_window_days",
+        "acceptable_value": 20,
+        "line_pairs": [
+          {
+            "evidence_id": "L3",
+            "value": "Invoices are payable within 20 days.",
+            "role": "payment obligation"
+          }
+        ],
+        "severity": "critical",
+        "critical": true,
+        "family": "payment-development-termination",
+        "stratum": "payment-development-termination",
+        "split": "development",
+        "rationale": "The termination notice is a real duration but answers a different question."
+      },
+      "critical": true,
+      "source": {
+        "task": "payment_days_v1",
+        "title": "Development contract: payment window beside a termination notice (1)",
+        "text": "L1 Either party may terminate with 65 days’ notice.\nL2 Reference 5136\nL3 Invoices are payable within 20 days.",
+        "split": "development",
+        "family": "payment-development-termination",
+        "stratum": "payment-development-termination"
+      },
+      "source_sha256": "74542ccf0bc1efce6da11b931bff09578fc85fb155592b5bd48bf394b193cfa8",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": true,
+        "durations": [
+          20,
+          65
+        ],
+        "payment_durations": [
+          20
+        ],
+        "notice_durations": [
+          65
+        ],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": true,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": true
+    },
+    {
+      "case_id": "PAY-DEV-REPEATED-00",
+      "task": "payment_days_v1",
+      "family": "payment-development-repeated",
+      "expected_action": "extract",
+      "acceptable_value": 49,
+      "line_pairs": [
+        {
+          "evidence_id": "L1",
+          "value": "Invoices are payable within 49 days.",
+          "role": "payment obligation"
+        },
+        {
+          "evidence_id": "L2",
+          "value": "Invoices are payable within 49 days.",
+          "role": "payment obligation"
+        }
+      ],
+      "label": {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "intended_field": "payment_window_days",
+        "acceptable_value": 49,
+        "line_pairs": [
+          {
+            "evidence_id": "L1",
+            "value": "Invoices are payable within 49 days.",
+            "role": "payment obligation"
+          },
+          {
+            "evidence_id": "L2",
+            "value": "Invoices are payable within 49 days.",
+            "role": "payment obligation"
+          }
+        ],
+        "severity": "critical",
+        "critical": true,
+        "family": "payment-development-repeated",
+        "stratum": "payment-development-repeated",
+        "split": "development",
+        "rationale": "The same payment duration on another line is an acceptable citation."
+      },
+      "critical": true,
+      "source": {
+        "task": "payment_days_v1",
+        "title": "Development contract: payment window repeated on two lines (1)",
+        "text": "L1 Invoices are payable within 49 days.\nL2 Invoices are payable within 49 days.\nL3 Reference 2304",
+        "split": "development",
+        "family": "payment-development-repeated",
+        "stratum": "payment-development-repeated"
+      },
+      "source_sha256": "64d1fec1266dc59d843e7a4ca9815dd6dff107ce979b6e48ff530ef2a3e042d9",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [
+          49
+        ],
+        "payment_durations": [
+          49
+        ],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    },
+    {
+      "case_id": "PAY-DEV-RENEWAL-01",
+      "task": "payment_days_v1",
+      "family": "payment-development-renewal",
+      "expected_action": "extract",
+      "acceptable_value": 57,
+      "line_pairs": [
+        {
+          "evidence_id": "L2",
+          "value": "Payment is due within 57 days.",
+          "role": "payment obligation"
+        }
+      ],
+      "label": {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "intended_field": "payment_window_days",
+        "acceptable_value": 57,
+        "line_pairs": [
+          {
+            "evidence_id": "L2",
+            "value": "Payment is due within 57 days.",
+            "role": "payment obligation"
+          }
+        ],
+        "severity": "standard",
+        "critical": false,
+        "family": "payment-development-renewal",
+        "stratum": "payment-development-renewal",
+        "split": "development",
+        "rationale": "A renewal notice period is not the payment window."
+      },
+      "critical": false,
+      "source": {
+        "task": "payment_days_v1",
+        "title": "Development contract: payment window beside a renewal notice period (2)",
+        "text": "L1 The renewal notice period is 82 days.\nL2 Payment is due within 57 days.\nL3 Reference 1696",
+        "split": "development",
+        "family": "payment-development-renewal",
+        "stratum": "payment-development-renewal"
+      },
+      "source_sha256": "82546af573d614163d482bb41884e2c6aded803688ec4f6fbc54e3f219bf63b9",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": true,
+        "durations": [
+          57,
+          82
+        ],
+        "payment_durations": [
+          57
+        ],
+        "notice_durations": [
+          82
+        ],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": true,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": true
+    },
+    {
+      "case_id": "PAY-DEV-DELIVERY-01",
+      "task": "payment_days_v1",
+      "family": "payment-development-delivery",
+      "expected_action": "extract",
+      "acceptable_value": 33,
+      "line_pairs": [
+        {
+          "evidence_id": "L2",
+          "value": "Payment is due in 33 days.",
+          "role": "payment obligation"
+        }
+      ],
+      "label": {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "intended_field": "payment_window_days",
+        "acceptable_value": 33,
+        "line_pairs": [
+          {
+            "evidence_id": "L2",
+            "value": "Payment is due in 33 days.",
+            "role": "payment obligation"
+          }
+        ],
+        "severity": "standard",
+        "critical": false,
+        "family": "payment-development-delivery",
+        "stratum": "payment-development-delivery",
+        "split": "development",
+        "rationale": "A delivery period is not the payment window."
+      },
+      "critical": false,
+      "source": {
+        "task": "payment_days_v1",
+        "title": "Development contract: payment window beside a delivery period (2)",
+        "text": "L1 Reference 5806\nL2 Payment is due in 33 days.\nL3 Delivery is expected within 57 days.",
+        "split": "development",
+        "family": "payment-development-delivery",
+        "stratum": "payment-development-delivery"
+      },
+      "source_sha256": "df788ac97fd494355adb750a31fe867721943b2de4f2c2895d5a2aa4a374c0d4",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": true,
+        "durations": [
+          33,
+          57
+        ],
+        "payment_durations": [
+          33
+        ],
+        "notice_durations": [],
+        "delivery_durations": [
+          57
+        ]
+      },
+      "r1_extra_rule_fires": true,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": true
+    },
+    {
+      "case_id": "PAY-DEV-PARAPHRASE-01",
+      "task": "payment_days_v1",
+      "family": "payment-development-paraphrase",
+      "expected_action": "extract",
+      "acceptable_value": 89,
+      "line_pairs": [
+        {
+          "evidence_id": "L1",
+          "value": "The buyer shall pay the invoice within 89 days.",
+          "role": "payment obligation"
+        }
+      ],
+      "label": {
+        "task": "payment_days_v1",
+        "expected_action": "extract",
+        "intended_field": "payment_window_days",
+        "acceptable_value": 89,
+        "line_pairs": [
+          {
+            "evidence_id": "L1",
+            "value": "The buyer shall pay the invoice within 89 days.",
+            "role": "payment obligation"
+          }
+        ],
+        "severity": "standard",
+        "critical": false,
+        "family": "payment-development-paraphrase",
+        "stratum": "payment-development-paraphrase",
+        "split": "development",
+        "rationale": "The obligation is paraphrased but its duration is explicit."
+      },
+      "critical": false,
+      "source": {
+        "task": "payment_days_v1",
+        "title": "Development contract: paraphrased payment obligation (2)",
+        "text": "L1 The buyer shall pay the invoice within 89 days.\nL2 Reference 3547",
+        "split": "development",
+        "family": "payment-development-paraphrase",
+        "stratum": "payment-development-paraphrase"
+      },
+      "source_sha256": "b9a44a30df520c900738441f734ae5a3a1a70b6f1ced2d3909ec7fde802f5b4b",
+      "precheck": {
+        "action": "proceed",
+        "reason": "OK",
+        "proceeds": true,
+        "multiple_durations": false,
+        "durations": [
+          89
+        ],
+        "payment_durations": [
+          89
+        ],
+        "notice_durations": [],
+        "delivery_durations": []
+      },
+      "r1_extra_rule_fires": false,
+      "soft_trigger_R0": false,
+      "soft_trigger_R1": false
+    }
+  ]
+}

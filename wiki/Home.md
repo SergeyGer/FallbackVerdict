@@ -7,18 +7,21 @@ baseline and a candidate policy on the same frozen captures, shows every changed
 answer, separates a runtime safety check from independent correctness, and turns
 a damaging case into a regression test.
 
-**Current preview release:** [v1.0.0-preview.2](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.2) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
+**Current preview release:** [v1.0.0-preview.3](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.3) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
 
 [![FallbackVerdict Studio showing BLOCK and the C014 critical blocker](https://raw.githubusercontent.com/SergeyGer/FallbackVerdict/main/docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
-> **Release status: v1.0.0 preview.2.** The four-case offline comparison is fully
-> reproducible and blocked as expected. A development smoke pilot (complete
-> 144-attempt capture matrix plus a 15-case live subset) ran on real local models
-> and is **BLOCK** on `SAFETY_CONTROL_VIOLATION`. The final 120-case acceptance
-> study, optional cloud profile and usability target are **NOT RUN**. Do not read
-> fixture green or pilot evidence as a promotion claim. See
-> [Release evidence and status](Release-Evidence-and-Status) and the
-> [preview.2 review response](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/compliance-report-preview2.md).
+> **Release status: v1.0.0 preview.3.** The four-case offline comparison is fully
+> reproducible and blocked as expected. The preview.2 development pilot is
+> preserved as **BLOCK** on `SAFETY_CONTROL_VIOLATION`. Preview.3 adds the
+> obligation-aware precheck, honest timing/CPU/safety metrics, run provenance,
+> independent acceptance templates, improved prompt v2 and a measured full
+> development run with baseline ladder. The final 120+24 acceptance study, final
+> seed, independent second review, video, optional cloud profile and usability
+> target are **NOT RUN**. Do not read fixture green or development evidence as a
+> promotion claim. See [Release evidence and status](Release-Evidence-and-Status),
+> the [preview.3 review response](Preview-3-Review-Response) and the
+> [preview.3 development report](Preview-3-Development-Report).
 
 ## Start here
 
@@ -34,8 +37,8 @@ a damaging case into a regression test.
 | [Operations and rollback](Operations-and-Rollback) | Keys, restore, rollback, data retention and no-autostart services |
 | [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets) | Required checks, protected-base Compare, sensitive attestation, CodeQL, Dependabot, branch protection |
 | [Development and contributing](Development-and-Contributing) | Multi-laptop setup, tests, generated artifacts, adding a task |
-| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results, the development smoke pilot and explicit gaps |
-| [CPU study methodology](CPU-Study-Methodology) · [Preview.2 review response](Preview-2-Review-Response) | Splits, capture/live protocol, exact gates, findings and evidence |
+| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results, the full development run, preview.2 pilot and explicit gaps |
+| [CPU study methodology](CPU-Study-Methodology) · [Preview.3 review response](Preview-3-Review-Response) · [Preview.3 development report](Preview-3-Development-Report) · [Preview.3 acceptance plan](Acceptance-Plan) | Splits, capture/live protocol, exact gates, findings, measured run and final-data freeze procedure |
 | [Decision records](Decision-Records) · [Glossary](Glossary) | Why the boundaries are where they are; terms in one place |
 
 ## Reproduce the decision

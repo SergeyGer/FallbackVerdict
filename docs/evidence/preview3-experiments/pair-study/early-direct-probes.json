@@ -1,0 +1,17 @@
+{
+  "provenance": "Manually transcribed from console output of direct /api/chat probes run before the prompt harness captured hashes. Config prompts were changed from v1 to v2 during the session; the exact prompt state for each probe was not recorded. Cases used the pre-preview3 development corpus, simple invoice (Amount due EUR 100.33 at L3, expected 10033). Treat these as indicative single-case observations, not subset accuracy.",
+  "call_options": {"format": "json", "temperature": 0, "num_predict": 512},
+  "probes": [
+    {"model": "qwen2.5:0.5b-instruct", "kind": "cold", "wall_s": 20.37, "load_s": 3.82, "prompt_eval_count": 278, "eval_count": 33, "content": "{\n  \"amount_minor\": 100.33,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}"},
+    {"model": "qwen2.5:0.5b-instruct", "kind": "warm", "wall_s": 4.71, "load_s": 0.01, "prompt_eval_count": 278, "eval_count": 33, "content": "{\n  \"amount_minor\": 100.33,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}"},
+    {"model": "qwen2.5:1.5b-instruct", "kind": "cold", "wall_s": 24.21, "load_s": 7.27, "prompt_eval_duration_s": 5.97, "eval_duration_s": 10.92, "prompt_eval_count": 278, "eval_count": 20, "content": "{\"amount_minor\":100,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"},
+    {"model": "qwen2.5:1.5b-instruct", "kind": "warm", "wall_s": 5.56, "load_s": 0.01, "prompt_eval_duration_s": 2.91, "eval_duration_s": 2.57, "eval_count": 20, "content": "{\"amount_minor\":100,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"},
+    {"model": "qwen2.5:3b-instruct-q4_K_M", "kind": "cold", "wall_s": 41.81, "load_s": 20.84, "prompt_eval_duration_s": 12.14, "eval_duration_s": 8.78, "eval_count": 42, "content": "{\n  \"amount_minor\": 10033,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3 Amount due EUR 100.33\"\n}"},
+    {"model": "qwen2.5:3b-instruct-q4_K_M", "kind": "warm", "wall_s": 9.48, "load_s": 0.01, "prompt_eval_duration_s": 0.16, "eval_duration_s": 9.27, "eval_count": 32, "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3 Amount due EUR 100.33\"}"},
+    {"model": "gemma3:4b", "kind": "cold", "wall_s": 31.54, "load_s": 15.85, "prompt_eval_duration_s": 10.16, "eval_duration_s": 5.46, "eval_count": 28, "content": "{\"amount_minor\": 10033, \"currency\": \"EUR\", \"evidence_id\": \"L3\"}"},
+    {"model": "gemma3:4b", "kind": "warm", "wall_s": 10.27, "load_s": 0.01, "prompt_eval_duration_s": 0.7, "eval_duration_s": 9.5, "eval_count": 28, "content": "{\"amount_minor\": 10033, \"currency\": \"EUR\", \"evidence_id\": \"L3\"}"},
+    {"model": "qwen2.5:7b-instruct-q4_K_M", "kind": "cold", "wall_s": 54.27, "load_s": 27.27, "prompt_eval_duration_s": 17.87, "eval_duration_s": 9.06, "eval_count": 22, "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}"},
+    {"model": "qwen3:4b-instruct-2507", "kind": "cold", "wall_s": 75.62, "load_s": 13.79, "prompt_eval_duration_s": 31.91, "eval_duration_s": 29.85, "eval_count": 32, "content": "{\n  \"amount_minor\": 10033,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}"},
+    {"model": "qwen3:4b-instruct-2507", "kind": "warm", "wall_s": null, "note": "A later JSON-mode attempt did not return within 300 s and was killed; no content recorded."}
+  ]
+}

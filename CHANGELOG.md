@@ -3,6 +3,60 @@
 All notable changes are documented here. The format follows Keep a Changelog;
 this project uses preview releases while the full model study is outstanding.
 
+## [1.0.0-preview.3] — 2026-12-29
+
+### Fixed
+
+- Add obligation-aware pre-dispatch checks: conflicting payment windows and
+  termination-only/no-payment documents return `ABSTAIN` with zero provider
+  attempts; payment beside notice/delivery and repeated identical payment
+  formulations still proceed. Both R0/R1 capture replay and live use the shared
+  precheck; SAF-P-23/24 can no longer be rescued by the fallback.
+- Count a useful answer only when it is correct, served and known to finish
+  before the policy deadline; late successes and unknown elapsed time are
+  reported separately and cannot inflate benefit/efficiency.
+- Separate main decision metrics from safety-control cost/latency; add explicit
+  safety and all-request latency/CPU rows, useful per task/case consistency, and
+  `null` for missing CPU counters (real zero stays zero).
+- Apply the selected config in every capture/gateway phase; record actual Ollama
+  model digests and prompt/config/corpus/code/runner digests; verify live traces;
+  use one work directory/run-scoped keys; refuse resume when conditions change.
+- Replace shared development/acceptance templates with independent acceptance
+  families and fresh acceptance safety controls; remove visible split/case/
+  family markers; shuffle payment lines; add template-level dedup and an
+  explicit non-public acceptance seed.
+- Preserve the preview.2 pilot and its BLOCK report as historical evidence; new
+  precheck, schema `1.1`, corpus generator v2 and reports are versioned
+  separately.
+
+### Added
+
+- Full preview.3 development study (48 answerable + 24 legacy safety; 144 direct
+  P/F capture attempts and 144 live R0/R1 requests) with improved prompt v2,
+  frozen P `qwen2.5:1.5b-instruct` / F `qwen2.5:3b-instruct-q4_K_M`, 128-token
+  cap and four separate warm-up examples per gateway.
+- Measured baseline ladder: `P_ONLY`, `F_ONLY`, `TRANSPORT_ONLY`,
+  `TRANSPORT_SCHEMA` plus frozen R0/R1; `scripts/run_baseline_study.py`.
+- R1 route/replay analysis: `scripts/analyze_development_run.py`.
+- Acceptance freeze helper and plan: `scripts/freeze_acceptance.py`,
+  `docs/preview3-acceptance-plan.md`.
+- Permanent PR #9/PR #8/Actions evidence snapshot with trusted-compare artifacts,
+  logs, current settings and settings-history limitations.
+- New preview.3 review, development, methodology, ADR and compliance records.
+- 40 new tests (280 total) including the 13 review probes, precheck zero-call
+  gateway tests, metrics/provenance tests, runner isolation tests, acceptance
+  template/freeze tests.
+
+### Changed
+
+- GitHub release tag `v1.0.0-preview.3`; Python distribution and `fv --version`
+  are `1.0.0b3`; Studio package is `1.0.0-preview.3`; Docker image is `1.0.0b3`;
+  study schema is `1.1`; corpus generator is `fallback-verdict-corpus-v2`.
+- Prompts v2 are frozen; local configs use `max_output_tokens: 128` and the
+  frozen 1.5B/3B pair defaults.
+- The final 120-answerable + 24-safety acceptance corpus is **not generated or
+  run**; no final seed is chosen; no stable `v1.0.0` or R1 activation.
+
 ## [1.0.0-preview.2] — 2026-12-29
 
 ### Fixed

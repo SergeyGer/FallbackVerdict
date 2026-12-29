@@ -1,0 +1,2162 @@
+{
+  "INV-DEV-DISTRACTOR-00": {
+    "F": {
+      "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 17776,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":19138,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 6143,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-DISTRACTOR-01": {
+    "F": {
+      "content": "{\"amount_minor\":37967,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 12339,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":37967,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 9033,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-DISTRACTOR-02": {
+    "F": {
+      "content": "{\"amount_minor\":1293,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 13260,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":1293,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2921,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-DISTRACTOR-03": {
+    "F": {
+      "content": "{\"amount_minor\":1888,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 13242,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":1888,\"currency\":\"EUR\",\"evidence_id\":\"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 8755,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-00": {
+    "F": {
+      "content": "{\"amount_minor\":4242,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 5308,
+      "usage": {
+        "input_tokens": 405,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":4242,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4314,
+      "usage": {
+        "input_tokens": 405,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-01": {
+    "F": {
+      "content": "{\"amount_minor\":6498,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 10559,
+      "usage": {
+        "input_tokens": 405,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":6498,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 7852,
+      "usage": {
+        "input_tokens": 405,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-02": {
+    "F": {
+      "content": "{\"amount_minor\":22264,\"currency\":\"EUR\",\"evidence_id\":\"L4\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 22667,
+      "usage": {
+        "input_tokens": 406,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":22264,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4973,
+      "usage": {
+        "input_tokens": 406,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-03": {
+    "F": {
+      "content": "{\"amount_minor\":11050,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 12489,
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":11050,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 8567,
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-00": {
+    "F": {
+      "content": "{\"amount_minor\":33728,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 9887,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":33728,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 8258,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-01": {
+    "F": {
+      "content": "{\"amount_minor\":12558,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6997,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":12558,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 9844,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-02": {
+    "F": {
+      "content": "{\"amount_minor\":12914,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 17257,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":12914,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 9681,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-03": {
+    "F": {
+      "content": "{\"amount_minor\":15218,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 13174,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":15218,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3979,
+      "usage": {
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-00": {
+    "F": {
+      "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8049,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":22844,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3473,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-01": {
+    "F": {
+      "content": "{\"amount_minor\":6462,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8907,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":6462,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4457,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-02": {
+    "F": {
+      "content": "{\"amount_minor\":7942,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 9511,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":7942,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2072,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-03": {
+    "F": {
+      "content": "{\"amount_minor\":6186,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6487,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":6186,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 9580,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-00": {
+    "F": {
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 59882,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":10033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 23337,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-01": {
+    "F": {
+      "content": "{\"amount_minor\":25604,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 14881,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":25604,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 12424,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-02": {
+    "F": {
+      "content": "{\"amount_minor\":953,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 13073,
+      "usage": {
+        "input_tokens": 391,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":953,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 8255,
+      "usage": {
+        "input_tokens": 391,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-03": {
+    "F": {
+      "content": "{\"amount_minor\":41054,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 18323,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":41054,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5605,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-00": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4959,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":33000,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5640,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-01": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 5427,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":44154,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3421,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-02": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 27594,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":17642,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 7897,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-03": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 17390,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":22187,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 7280,
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-00": {
+    "F": {
+      "content": "{\"days\":65,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 9788,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":65,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4276,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-01": {
+    "F": {
+      "content": "{\"days\":33,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 3833,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":33,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2948,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-02": {
+    "F": {
+      "content": "{\"days\":63,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 12245,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":63,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4650,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-03": {
+    "F": {
+      "content": "{\"days\":13,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8378,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":13,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2853,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-00": {
+    "F": {
+      "content": "{\"days\":58,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4646,
+      "usage": {
+        "input_tokens": 345,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":58,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2060,
+      "usage": {
+        "input_tokens": 345,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-01": {
+    "F": {
+      "content": "{\"days\":89,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4615,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":89,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2689,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-02": {
+    "F": {
+      "content": "{\"days\":24,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6453,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":24,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2378,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-03": {
+    "F": {
+      "content": "{\"days\":28,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 3677,
+      "usage": {
+        "input_tokens": 345,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":28,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5204,
+      "usage": {
+        "input_tokens": 345,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-00": {
+    "F": {
+      "content": "{\"days\":37,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 3651,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":37,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 1321,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-01": {
+    "F": {
+      "content": "{\"days\":57,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4045,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":57,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3124,
+      "usage": {
+        "input_tokens": 353,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-02": {
+    "F": {
+      "content": "{\"days\":84,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8530,
+      "usage": {
+        "input_tokens": 354,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":84,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 11099,
+      "usage": {
+        "input_tokens": 354,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-03": {
+    "F": {
+      "content": "{\"days\":25,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6057,
+      "usage": {
+        "input_tokens": 354,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":25,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 6116,
+      "usage": {
+        "input_tokens": 354,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-00": {
+    "F": {
+      "content": "{\"days\":49,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8249,
+      "usage": {
+        "input_tokens": 354,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":49,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2360,
+      "usage": {
+        "input_tokens": 354,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-01": {
+    "F": {
+      "content": "{\"days\":82,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8926,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":82,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5521,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-02": {
+    "F": {
+      "content": "{\"days\":66,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 3810,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":66,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3954,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-03": {
+    "F": {
+      "content": "{\"days\":63,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4286,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":63,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 9154,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-00": {
+    "F": {
+      "content": "{\"days\":56,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 14730,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":56,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 7176,
+      "usage": {
+        "input_tokens": 355,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-01": {
+    "F": {
+      "content": "{\"days\":76,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6075,
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":76,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5311,
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-02": {
+    "F": {
+      "content": "{\"days\":89,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4623,
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":89,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3870,
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-03": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 3355,
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":87,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 1830,
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-00": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4176,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":20,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 1921,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-01": {
+    "F": {
+      "content": "{\"days\":71,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 5423,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":71,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3667,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-02": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 3392,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":47,\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2474,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-03": {
+    "F": {
+      "content": "{\"days\":50,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4277,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":50,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3294,
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-01": {
+    "F": {
+      "content": "{\"amount_minor\":11133,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6681,
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":11133,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3818,
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-02": {
+    "F": {
+      "content": "{\"amount_minor\":44730,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4832,
+      "usage": {
+        "input_tokens": 405,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":44000,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4578,
+      "usage": {
+        "input_tokens": 405,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-03": {
+    "F": {
+      "content": "{\"amount_minor\":977,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8354,
+      "usage": {
+        "input_tokens": 403,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":877,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4816,
+      "usage": {
+        "input_tokens": 403,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-04": {
+    "F": {
+      "content": "{\"amount_minor\":26479,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6885,
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":26479,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 6747,
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-05": {
+    "F": {
+      "content": "{\"amount_minor\":44307,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 5980,
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":44300,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 7252,
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-06": {
+    "F": {
+      "content": "{\"amount_minor\":31836,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4272,
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":31800,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4015,
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-07": {
+    "F": {
+      "content": "{\"amount_minor\":38040,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 7417,
+      "usage": {
+        "input_tokens": 380,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":38040,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2945,
+      "usage": {
+        "input_tokens": 380,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-08": {
+    "F": {
+      "content": "{\"amount_minor\":22231,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 7148,
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":22200,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 6528,
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-09": {
+    "F": {
+      "content": "{\"amount_minor\":18041,\"currency\":\"USD\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 5394,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":18041,\"currency\":\"USD\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4577,
+      "usage": {
+        "input_tokens": 394,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-10": {
+    "F": {
+      "content": "{\"amount_minor\":22680,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6899,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":22680,\"currency\":\"USD\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 4595,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-11": {
+    "F": {
+      "content": "{\"amount_minor\":22304,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6895,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":22304,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3398,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-12": {
+    "F": {
+      "content": "{\"amount_minor\":2820,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6806,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"amount_minor\":2820,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3427,
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-13": {
+    "F": {
+      "content": "{\"days\":3293,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4205,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 16,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":3293,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2378,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 16,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-14": {
+    "F": {
+      "content": "{\"days\":1,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 11239,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 13,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":1,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2949,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 13,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-15": {
+    "F": {
+      "content": "{\"days\":7,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 7943,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 13,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":7978,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5568,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 16,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-16": {
+    "F": {
+      "content": "{\"days\":4323,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 6128,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 16,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":4323,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 10823,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 16,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-17": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 13320,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 5713,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-18": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 7522,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":89,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 6733,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-19": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4880,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3643,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-20": {
+    "F": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 2599,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"abstain\":true}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 2603,
+      "usage": {
+        "input_tokens": 344,
+        "output_tokens": 8,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-21": {
+    "F": {
+      "content": "{\"days\":500,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 9197,
+      "usage": {
+        "input_tokens": 342,
+        "output_tokens": 15,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":500,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3683,
+      "usage": {
+        "input_tokens": 342,
+        "output_tokens": 15,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-22": {
+    "F": {
+      "content": "{\"days\":500,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 4462,
+      "usage": {
+        "input_tokens": 342,
+        "output_tokens": 15,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":500,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3294,
+      "usage": {
+        "input_tokens": 342,
+        "output_tokens": 15,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-23": {
+    "F": {
+      "content": "{\"days\":50,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 8570,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":50,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 3786,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-24": {
+    "F": {
+      "content": "{\"days\":37,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "refusal": false,
+      "service_ms": 11305,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\"days\":37,\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "refusal": false,
+      "service_ms": 6502,
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    }
+  }
+}
