@@ -1,0 +1,19 @@
+{
+  "base_ref": "main",
+  "base_sha": "ec93f443ae2f785214192b67914a63b79169d978",
+  "body": "## Summary\n\n- `git archive` output is binary; the previous text decode corrupted the tar stream and made every trusted Compare fail with `UNEXPECTED_TRUSTED_ERROR: a bytes-like object is required, not 'str'`. The extraction now keeps bytes and is covered by an end-to-end candidate-ref test.\n- The trusted workflow reads manual dispatch inputs from `github.event.inputs` so the same expressions are valid on `pull_request_target` and `workflow_dispatch`.\n- Repository Actions policy `Allow protected-base trusted gate` now allows `pull_request_target` for `.github/workflows/trusted.yml`, as required by GitHub's 2 December 2026 default block for public repositories. The workflow still checks out only the protected base and treats candidate config as data.\n\n## Bootstrap note\n\nThe trusted workflow is already required on `main`, so this fix is evaluated by the previous trusted base and will show that broken Compare. The legacy `Compare` job from `ci.yml` remains in this branch so its known-good control still runs. I will merge this fix with the minimum administrative exception needed to repair the gate, then remove the exception before the policy-change demonstration.\n\nR0 remains active; no stable release.",
+  "closed_at": "2026-12-29T13:10:20Z",
+  "created_at": "2026-12-29T13:07:53Z",
+  "head_ref": "fix/trusted-bootstrap",
+  "head_sha": "20eb67380c4cefbc1495d55f476775042ccf426e",
+  "html_url": "https://github.com/SergeyGer/FallbackVerdict/pull/8",
+  "merge_commit_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+  "merged": true,
+  "merged_at": "2026-12-29T13:10:20Z",
+  "merged_by": "SergeyGer",
+  "number": 8,
+  "state": "closed",
+  "title": "fix: repair protected-base trusted gate bootstrap",
+  "updated_at": "2026-12-29T13:10:22Z",
+  "user": "SergeyGer"
+}

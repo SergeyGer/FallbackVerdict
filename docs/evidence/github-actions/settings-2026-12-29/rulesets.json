@@ -1,0 +1,21 @@
+[
+  {
+    "id": 30722857,
+    "name": "Protect Main",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "SergeyGer/FallbackVerdict",
+    "enforcement": "active",
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5aUp_-zgHUyyk",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/SergeyGer/FallbackVerdict/rulesets/30722857"
+      },
+      "html": {
+        "href": "https://github.com/SergeyGer/FallbackVerdict/rules/30722857"
+      }
+    },
+    "created_at": "2026-12-28T18:21:05.222+01:00",
+    "updated_at": "2026-12-29T14:10:25.817+01:00"
+  }
+]

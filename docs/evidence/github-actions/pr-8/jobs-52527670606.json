@@ -1,0 +1,205 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766450",
+      "completed_at": "2026-12-29T13:10:50Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670606/job/162512766450",
+      "id": 162512766450,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Build Pages artifact",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQF8g",
+      "run_attempt": 1,
+      "run_id": 52527670606,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670606",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022134,
+      "runner_name": "GitHub Actions 1000022134",
+      "started_at": "2026-12-29T13:10:29Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:31Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:31Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:34Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:38Z",
+          "conclusion": "success",
+          "name": "Install pinned Python dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:38Z",
+          "conclusion": "success",
+          "name": "Regenerate Studio data from the CLI",
+          "number": 5,
+          "started_at": "2026-12-29T13:10:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:38Z",
+          "conclusion": "success",
+          "name": "Require committed Studio artifacts to match the CLI output",
+          "number": 6,
+          "started_at": "2026-12-29T13:10:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:40Z",
+          "conclusion": "success",
+          "name": "Set up Node.js",
+          "number": 7,
+          "started_at": "2026-12-29T13:10:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:41Z",
+          "conclusion": "success",
+          "name": "Install pinned frontend dependencies",
+          "number": 8,
+          "started_at": "2026-12-29T13:10:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:46Z",
+          "conclusion": "success",
+          "name": "Test and build the static Studio",
+          "number": 9,
+          "started_at": "2026-12-29T13:10:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:46Z",
+          "conclusion": "success",
+          "name": "Configure GitHub Pages",
+          "number": 10,
+          "started_at": "2026-12-29T13:10:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:48Z",
+          "conclusion": "success",
+          "name": "Upload the static site artifact",
+          "number": 11,
+          "started_at": "2026-12-29T13:10:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:48Z",
+          "conclusion": "success",
+          "name": "Post Set up Node.js",
+          "number": 20,
+          "started_at": "2026-12-29T13:10:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:48Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 21,
+          "started_at": "2026-12-29T13:10:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:48Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 22,
+          "started_at": "2026-12-29T13:10:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:48Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "started_at": "2026-12-29T13:10:48Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766450",
+      "workflow_name": "Pages"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162513042201",
+      "completed_at": "2026-12-29T13:11:10Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:51Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670606/job/162513042201",
+      "id": 162513042201,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Deploy GitHub Pages",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1og7GQ",
+      "run_attempt": 1,
+      "run_id": 52527670606,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670606",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022150,
+      "runner_name": "GitHub Actions 1000022150",
+      "started_at": "2026-12-29T13:11:00Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:11:02Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:11:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:09Z",
+          "conclusion": "success",
+          "name": "Deploy to GitHub Pages",
+          "number": 2,
+          "started_at": "2026-12-29T13:11:02Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:09Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 3,
+          "started_at": "2026-12-29T13:11:09Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162513042201",
+      "workflow_name": "Pages"
+    }
+  ],
+  "total_count": 2
+}

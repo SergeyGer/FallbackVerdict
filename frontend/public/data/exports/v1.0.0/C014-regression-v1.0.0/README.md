@@ -2,8 +2,8 @@
 
 - **Evidence type:** `authored_fixture` — Authored teaching fixtures · all attempts on time · simulated microdollars
 - **Source:** `payment_days_v1` with 2 numbered lines
-- **Baseline policy:** `R0` (snapshot digest `9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9`)
-- **Candidate policy:** `R1` (snapshot digest `39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef`)
+- **Baseline policy:** `R0` (snapshot digest `91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b`)
+- **Candidate policy:** `R1` (snapshot digest `5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6`)
 - **Required outcome for every policy:** `useful`
 - **Observed candidate outcome:** `wrong` (served by `F`)
 - **Observed verdict on the source bundle:** `BLOCK`

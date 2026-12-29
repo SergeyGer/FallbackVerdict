@@ -4,7 +4,7 @@ info:
   description: Bounded, non-streaming evaluation gateway for two extraction tasks.
     Only an OpenAI-style chat completion subset is supported; no tools, streaming,
     client-selected system prompts, policies or providers.
-  version: 1.0.0b2
+  version: 1.0.0b3
 paths:
   /health/live:
     get:

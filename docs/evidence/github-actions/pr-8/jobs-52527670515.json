@@ -1,0 +1,105 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766253",
+      "completed_at": "2026-12-29T13:12:23Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670515/job/162512766253",
+      "id": 162512766253,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "CodeQL",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQFLQ",
+      "run_attempt": 1,
+      "run_id": 52527670515,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670515",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022132,
+      "runner_name": "GitHub Actions 1000022132",
+      "started_at": "2026-12-29T13:10:29Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:32Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:33Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:48Z",
+          "conclusion": "success",
+          "name": "Initialize CodeQL",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:51Z",
+          "conclusion": "success",
+          "name": "Autobuild",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:19Z",
+          "conclusion": "success",
+          "name": "Perform CodeQL analysis",
+          "number": 5,
+          "started_at": "2026-12-29T13:10:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:19Z",
+          "conclusion": "success",
+          "name": "Post Perform CodeQL analysis",
+          "number": 8,
+          "started_at": "2026-12-29T13:12:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:20Z",
+          "conclusion": "success",
+          "name": "Post Initialize CodeQL",
+          "number": 9,
+          "started_at": "2026-12-29T13:12:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:20Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 10,
+          "started_at": "2026-12-29T13:12:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:20Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "started_at": "2026-12-29T13:12:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766253",
+      "workflow_name": "CodeQL"
+    }
+  ],
+  "total_count": 1
+}

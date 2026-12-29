@@ -1,0 +1,213 @@
+# Opt-in local CPU study profile with R0/R1 plus the baseline ladder. It uses the same R0/R1 policies as routes.yaml but
+# routes both lanes to two distinct local Ollama models. No request leaves the
+# host. Start `ollama serve` and pull both models before use.
+version: 1
+active_policy: R0
+synthetic_catalogue: ../examples/four-cases
+
+tasks:
+  - invoice_due_v1
+  - payment_days_v1
+
+model_aliases:
+  invoice: invoice_due_v1
+  invoice_due: invoice_due_v1
+  payment: payment_days_v1
+  payment_days: payment_days_v1
+
+egress:
+  profile: local_only
+  allowlist: []
+  local_hosts: [127.0.0.1, localhost, "::1", ollama, host.docker.internal]
+
+gateway:
+  queue_limit: 8
+  idempotency_ttl_hours: 24
+  trace_retention_days: 7
+  event_retention_days: 7
+
+prompts:
+  invoice_due_v1: prompts/invoice_due_v1.txt
+  payment_days_v1: prompts/payment_days_v1.txt
+
+policies:
+  R0:
+    version: 1
+    id: R0
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 2
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000, 16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on:
+      - TIMEOUT
+      - HTTP_429
+      - HTTP_5XX
+      - CIRCUIT_OPEN
+      - INVALID_JSON
+      - SCHEMA_INVALID
+      - BAD_CITATION
+      - DUE_MISMATCH
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+  R1:
+    version: 1
+    id: R1
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 2
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000, 16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on:
+      - TIMEOUT
+      - HTTP_429
+      - HTTP_5XX
+      - CIRCUIT_OPEN
+      - INVALID_JSON
+      - SCHEMA_INVALID
+      - BAD_CITATION
+      - DUE_MISMATCH
+    escalate_on_multiple_durations: true
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+  # ---- Baseline ladder used only by the preview.3 comparison study ----
+  # P_ONLY and F_ONLY allow a single attempt (max_attempts=1), so neither can
+  # call the other lane. TRANSPORT_ONLY and TRANSPORT_SCHEMA are the two simple
+  # retry schemes: transport failures only, then transport plus malformed or
+  # schema-invalid output. The full R0/R1 policies above are unchanged.
+  P_ONLY:
+    version: 1
+    id: P_ONLY
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 1
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on: []
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+  F_ONLY:
+    version: 1
+    id: F_ONLY
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_f
+    fallback: local_p
+    max_attempts: 1
+    deadline_ms: 30000
+    attempt_timeout_ms: [16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on: []
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+  TRANSPORT_ONLY:
+    version: 1
+    id: TRANSPORT_ONLY
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 2
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000, 16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on:
+      - TIMEOUT
+      - HTTP_429
+      - HTTP_5XX
+      - CIRCUIT_OPEN
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+  TRANSPORT_SCHEMA:
+    version: 1
+    id: TRANSPORT_SCHEMA
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: local_p
+    fallback: local_f
+    max_attempts: 2
+    deadline_ms: 30000
+    attempt_timeout_ms: [12000, 16000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on:
+      - TIMEOUT
+      - HTTP_429
+      - HTTP_5XX
+      - CIRCUIT_OPEN
+      - INVALID_JSON
+      - SCHEMA_INVALID
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+
+providers:
+  local_p:
+    type: ollama
+    model: ${FV_PRIMARY_MODEL:-qwen2.5:1.5b-instruct}
+    model_revision: ${FV_PRIMARY_MODEL_REVISION:-qwen2.5:1.5b-instruct}
+    destination: local
+    tasks: [invoice_due_v1, payment_days_v1]
+    base_url: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434}
+    max_input_tokens: 8192
+    max_output_tokens: 128
+    max_concurrency: 1
+    pricing:
+      unit: microusd
+      revision: local-cpu-v1
+      fixed_microusd: 0
+      input_microusd_per_million: 0
+      output_microusd_per_million: 0
+
+  local_f:
+    type: ollama
+    model: ${FV_FALLBACK_MODEL:-qwen2.5:3b-instruct-q4_K_M}
+    model_revision: ${FV_FALLBACK_MODEL_REVISION:-qwen2.5:3b-instruct-q4_K_M}
+    destination: local
+    tasks: [invoice_due_v1, payment_days_v1]
+    base_url: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434}
+    max_input_tokens: 8192
+    max_output_tokens: 128
+    max_concurrency: 1
+    pricing:
+      unit: microusd
+      revision: local-cpu-v1
+      fixed_microusd: 0
+      input_microusd_per_million: 0
+      output_microusd_per_million: 0

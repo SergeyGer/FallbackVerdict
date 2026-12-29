@@ -498,7 +498,7 @@
       "p50": 45,
       "p95": 111
     },
-    "policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
+    "policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
     "policy_id": "R0",
     "preventable_abstentions": 0,
     "safety_controls": {
@@ -1073,7 +1073,7 @@
       "p50": 111,
       "p95": 111
     },
-    "policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
+    "policy_digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
     "policy_id": "R1",
     "preventable_abstentions": 0,
     "safety_controls": {
@@ -1089,10 +1089,10 @@
     "wrong_served_rate": 0.25
   },
   "base_policy": "R0",
-  "base_policy_digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9",
+  "base_policy_digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b",
   "bundle_id": "four-cases",
   "candidate_policy": "R1",
-  "candidate_policy_digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef",
+  "candidate_policy_digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6",
   "critical_wrong": [
     "C014"
   ],
@@ -1101,7 +1101,7 @@
   "gains": [
     "C021"
   ],
-  "harness_version": "1.0.0b2",
+  "harness_version": "1.0.0b3",
   "incomplete_reasons": [
     "PROMOTION_EVIDENCE_REQUIRED"
   ],
@@ -1134,7 +1134,7 @@
   ],
   "run": {
     "clock_model": "offline_additive_v1",
-    "harness_version": "1.0.0b2",
+    "harness_version": "1.0.0b3",
     "spec_version": "1.0"
   },
   "schema_version": "1.0",

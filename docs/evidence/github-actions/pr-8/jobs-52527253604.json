@@ -1,0 +1,59 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162511352580",
+      "completed_at": "2026-12-29T13:08:01Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-29T13:07:58Z",
+      "head_branch": "fix/trusted-bootstrap",
+      "head_sha": "20eb67380c4cefbc1495d55f476775042ccf426e",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527253604/job/162511352580",
+      "id": 162511352580,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Sensitive",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1m5zBA",
+      "run_attempt": 1,
+      "run_id": 52527253604,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527253604",
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-29T13:07:58Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162511352580",
+      "workflow_name": "Trusted gate"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162511353101",
+      "completed_at": "2026-12-29T13:08:01Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-29T13:07:58Z",
+      "head_branch": "fix/trusted-bootstrap",
+      "head_sha": "20eb67380c4cefbc1495d55f476775042ccf426e",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527253604/job/162511353101",
+      "id": 162511353101,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Compare",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1m51DQ",
+      "run_attempt": 1,
+      "run_id": 52527253604,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527253604",
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-29T13:07:58Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162511353101",
+      "workflow_name": "Trusted gate"
+    }
+  ],
+  "total_count": 2
+}

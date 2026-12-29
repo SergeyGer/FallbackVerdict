@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import platform
@@ -33,18 +34,32 @@ from fallback_verdict import __version__ as HARNESS_VERSION
 from fallback_verdict.adapters import AdapterRegistry, ProviderError
 from fallback_verdict.contracts import parse_source
 from fallback_verdict.policy import PolicyRegistry
+from fallback_verdict.utils import canonical_json
 from fallback_verdict_eval.corpus import generate_corpus, write_corpus
+from fallback_verdict_eval.study import corpus_sha256
 from fallback_verdict_eval.study_bundle import build_study_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = "config/routes.ollama.yaml"
-DEFAULT_PRIMARY_MODEL = "qwen2.5:0.5b-instruct"
-DEFAULT_FALLBACK_MODEL = "qwen2.5:1.5b-instruct"
+DEFAULT_PRIMARY_MODEL = "qwen2.5:1.5b-instruct"
+DEFAULT_FALLBACK_MODEL = "qwen2.5:3b-instruct-q4_K_M"
+RUNNER_REVISION = "fallback-verdict-runner-v2"
+WARMUP_EXAMPLES = (
+    (
+        "invoice_due_v1",
+        "L1 Total EUR 61.20\nL2 Paid EUR 11.20\nL3 Amount due EUR 50.00",
+    ),
+    (
+        "payment_days_v1",
+        "L1 Payment is due within 17 days.\nL2 Either party may terminate with 40 days' notice.",
+    ),
+)
 MODEL_LICENSES = {
     "qwen2.5:0.5b-instruct": "Apache-2.0",
     "qwen2.5:1.5b-instruct": "Apache-2.0",
     "qwen2.5:3b-instruct-q4_K_M": "Apache-2.0",
     "qwen2.5:3b-instruct": "Apache-2.0",
+    "qwen2.5:7b-instruct-q4_K_M": "Apache-2.0",
     "qwen3:4b-instruct-2507": "Apache-2.0",
 }
 STUDY_OWNER_TOKEN = "study-owner-token-0123456789"
@@ -72,12 +87,111 @@ def _save_atomic(path: Path, value: Any) -> None:
     _write_json(path, value)
 
 
-def _set_model_env(primary: str, fallback: str) -> None:
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _sha256_file(path: Path) -> str:
+    return _sha256_bytes(path.read_bytes())
+
+
+def _set_model_env(
+    primary: str,
+    fallback: str,
+    primary_revision: str,
+    fallback_revision: str,
+) -> None:
     os.environ["FV_PRIMARY_MODEL"] = primary
-    os.environ["FV_PRIMARY_MODEL_REVISION"] = primary
+    os.environ["FV_PRIMARY_MODEL_REVISION"] = primary_revision
     os.environ["FV_FALLBACK_MODEL"] = fallback
-    os.environ["FV_FALLBACK_MODEL_REVISION"] = fallback
+    os.environ["FV_FALLBACK_MODEL_REVISION"] = fallback_revision
     os.environ.setdefault("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+
+
+def _ollama_model_digests(base_url: str, *models: str) -> dict[str, str]:
+    """Read the actual Ollama model manifest digests for every selected tag."""
+
+    try:
+        response = httpx.get(
+            f"{base_url.rstrip('/')}/api/tags",
+            timeout=20.0,
+            trust_env=False,
+        )
+        response.raise_for_status()
+        entries = response.json().get("models", [])
+    except (httpx.HTTPError, ValueError) as exc:
+        raise SystemExit(f"cannot read Ollama model list from {base_url!r}: {exc}") from exc
+    digests: dict[str, str] = {}
+    for requested in models:
+        found = None
+        for entry in entries:
+            if requested in {entry.get("name"), entry.get("model")}:
+                found = entry.get("digest")
+                break
+        if not found:
+            raise SystemExit(f"Ollama model {requested!r} was not found; pull it before the study")
+        digests[requested] = str(found)
+    return digests
+
+
+def _git_version(repo: Path) -> tuple[str, bool]:
+    try:
+        head = subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"],
+            text=True,
+            capture_output=True,
+            check=False,
+            timeout=15,
+        )
+        status = subprocess.run(
+            ["git", "-C", str(repo), "status", "--porcelain"],
+            text=True,
+            capture_output=True,
+            check=False,
+            timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown", True
+    if head.returncode != 0:
+        return "unknown", True
+    return head.stdout.strip(), bool(status.stdout.strip() if status.returncode == 0 else True)
+
+
+def _conditions_digest(
+    *,
+    registry: PolicyRegistry,
+    config_path: Path,
+    config_sha256: str,
+    corpus: dict[str, Any],
+    corpus_digest: str,
+    code_commit: str,
+    code_dirty: bool,
+    model_digests: dict[str, str],
+    primary_revision: str,
+    fallback_revision: str,
+    selection: dict[str, Any] | None = None,
+) -> str:
+    payload = {
+        "runner_revision": RUNNER_REVISION,
+        "harness_version": HARNESS_VERSION,
+        "config_profile": str(config_path.relative_to(ROOT)),
+        "config_sha256": config_sha256,
+        "corpus_sha256": corpus_digest,
+        "generator_revision": corpus.get("generator_revision"),
+        "code_commit": code_commit,
+        "code_dirty": code_dirty,
+        "policy_digests": {
+            policy_id: registry.snapshot(policy_id).digest for policy_id in ("R0", "R1")
+        },
+        "prompt_digests": {
+            policy_id: registry.snapshot(policy_id).prompt_digests for policy_id in ("R0", "R1")
+        },
+        "model_digests": model_digests,
+        "primary_revision": primary_revision,
+        "fallback_revision": fallback_revision,
+        "selection": selection or {},
+    }
+    return _sha256_bytes(canonical_json(payload).encode("utf-8"))
 
 
 def _host_metadata() -> dict[str, Any]:
@@ -164,6 +278,25 @@ def _cpu_snapshot(pids: list[int]) -> dict[int, float]:
 
 def _cpu_delta(before: dict[int, float], after: dict[int, float]) -> float:
     return sum(max(0.0, after.get(pid, 0.0) - value) for pid, value in before.items())
+
+
+def _measured_cpu_ms(
+    before: dict[int, float],
+    after: dict[int, float],
+    required_pids: list[int],
+) -> int | None:
+    """Return measured CPU milliseconds, or None when a required counter is lost.
+
+    A real measured zero is returned as 0.  An empty or partial snapshot is not
+    a zero: it is missing evidence and is recorded as ``None``.
+    """
+
+    required = set(required_pids)
+    if not before or not after:
+        return None
+    if any(pid not in before or pid not in after for pid in required):
+        return None
+    return int(round(_cpu_delta(before, after) * 1000))
 
 
 def _find_ollama_pid() -> int:
@@ -263,11 +396,21 @@ async def _capture_missing(
 # --------------------------------------------------------------------------- live requests
 
 
-def _gateway_env(*, policy_id: str, port: int, data_dir: Path, primary: str, fallback: str) -> dict[str, str]:
+def _gateway_env(
+    *,
+    policy_id: str,
+    port: int,
+    data_dir: Path,
+    primary: str,
+    fallback: str,
+    config_path: Path,
+    primary_revision: str,
+    fallback_revision: str,
+) -> dict[str, str]:
     env = dict(os.environ)
     env.update(
         {
-            "FV_CONFIG_FILE": str(ROOT / DEFAULT_CONFIG),
+            "FV_CONFIG_FILE": str(config_path),
             "FV_ACTIVE_POLICY": policy_id,
             "FV_DATA_DIR": str(data_dir),
             "FV_API_TOKEN": STUDY_OWNER_TOKEN,
@@ -276,16 +419,24 @@ def _gateway_env(*, policy_id: str, port: int, data_dir: Path, primary: str, fal
             "FV_HOST": "127.0.0.1",
             "FV_PORT": str(port),
             "FV_PRIMARY_MODEL": primary,
-            "FV_PRIMARY_MODEL_REVISION": primary,
+            "FV_PRIMARY_MODEL_REVISION": primary_revision,
             "FV_FALLBACK_MODEL": fallback,
-            "FV_FALLBACK_MODEL_REVISION": fallback,
+            "FV_FALLBACK_MODEL_REVISION": fallback_revision,
             "OLLAMA_BASE_URL": env.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
         }
     )
     return env
 
 
-def _start_gateways(work_dir: Path, primary: str, fallback: str, port_base: int) -> tuple[list[subprocess.Popen], dict[str, tuple[int, int]]]:
+def _start_gateways(
+    work_dir: Path,
+    primary: str,
+    fallback: str,
+    port_base: int,
+    config_path: Path,
+    primary_revision: str,
+    fallback_revision: str,
+) -> tuple[list[subprocess.Popen], dict[str, tuple[int, int]]]:
     processes: list[subprocess.Popen] = []
     ports: dict[str, tuple[int, int]] = {}
     for offset, policy_id in enumerate(("R0", "R1")):
@@ -301,7 +452,7 @@ def _start_gateways(work_dir: Path, primary: str, fallback: str, port_base: int)
                 "fallback_verdict_eval",
                 "serve",
                 "--config",
-                str(ROOT / DEFAULT_CONFIG),
+                str(config_path),
                 "--data-dir",
                 str(data_dir),
                 "--host",
@@ -316,6 +467,9 @@ def _start_gateways(work_dir: Path, primary: str, fallback: str, port_base: int)
                 data_dir=data_dir,
                 primary=primary,
                 fallback=fallback,
+                config_path=config_path,
+                primary_revision=primary_revision,
+                fallback_revision=fallback_revision,
             ),
             stdout=handle,
             stderr=subprocess.STDOUT,
@@ -359,8 +513,9 @@ def _row_from_response(
     response: httpx.Response,
     trace: dict[str, Any] | None,
     elapsed_ms: int,
-    cpu_ms: int,
+    cpu_ms: int | None,
     request_id: str,
+    trace_verified: bool = False,
 ) -> dict[str, Any]:
     answer: dict[str, Any] | None = None
     if response.status_code == 200:
@@ -370,7 +525,21 @@ def _row_from_response(
     terminal_code = trace.get("terminal_code") if trace else None
     if not terminal_code:
         terminal_code = "ANSWER" if response.status_code == 200 else str(response.json().get("error", {}).get("code", "UNAVAILABLE"))
-    fallback_called = bool(trace and len(trace.get("attempts", [])) > 1)
+    trace_attempts = (
+        [
+            {
+                "provider": attempt.get("provider"),
+                "model": attempt.get("model"),
+                "model_revision": attempt.get("model_revision"),
+                "prompt_digest": attempt.get("prompt_digest"),
+                "trigger_reason": attempt.get("trigger_reason"),
+            }
+            for attempt in trace.get("attempts", [])
+        ]
+        if trace is not None
+        else None
+    )
+    fallback_called = bool(trace_attempts and len(trace_attempts) > 1)
     return {
         "request_id": request_id,
         "case_id": case_id,
@@ -383,7 +552,30 @@ def _row_from_response(
         "fallback_called": fallback_called,
         "elapsed_ms": elapsed_ms,
         "cpu_ms": cpu_ms,
+        "attempts": len(trace_attempts) if trace_attempts is not None else None,
+        "precheck_reason": trace.get("reason_code") if trace is not None else None,
+        "trace_policy_digest": trace.get("policy_digest") if trace is not None else None,
+        "trace_attempts": trace_attempts,
+        "trace_verified": trace_verified,
     }
+
+
+def _trace_matches(trace: dict[str, Any] | None, expected: dict[str, Any] | None, task: str) -> bool:
+    if trace is None or expected is None:
+        return False
+    if trace.get("policy_digest") != expected.get("digest"):
+        return False
+    for attempt in trace.get("attempts", []):
+        provider = expected.get("providers", {}).get(attempt.get("provider"))
+        if provider is None:
+            return False
+        if attempt.get("model") != provider.get("model"):
+            return False
+        if attempt.get("model_revision") != (provider.get("model_revision") or provider.get("model")):
+            return False
+        if attempt.get("prompt_digest") != expected.get("prompt_digests", {}).get(task):
+            return False
+    return True
 
 
 def _live_run(
@@ -397,24 +589,36 @@ def _live_run(
     fallback: str,
     ollama_pid: int,
     port_base: int,
+    config_path: Path | None = None,
+    primary_revision: str | None = None,
+    fallback_revision: str | None = None,
+    expected_traces: dict[str, dict[str, Any]] | None = None,
+    run_id: str = "test",
 ) -> list[dict[str, Any]]:
     existing = {(row["case_id"], row["policy_id"]) for row in cache}
-    processes, ports = _start_gateways(work_dir, primary, fallback, port_base)
+    processes, ports = _start_gateways(
+        work_dir,
+        primary,
+        fallback,
+        port_base,
+        config_path or ROOT / DEFAULT_CONFIG,
+        primary_revision or primary,
+        fallback_revision or fallback,
+    )
     try:
         _wait_ready(ports)
         headers_owner = {"Authorization": f"Bearer {STUDY_OWNER_TOKEN}"}
         headers_operator = {"Authorization": f"Bearer {STUDY_OPERATOR_TOKEN}"}
         with httpx.Client(timeout=60.0, trust_env=False) as client:
-            # Warm the two models and both gateways before any measured request.
-            warm_cases = [case_id for case_id in corpus["case_order"][:2]]
-            if corpus["case_order"]:
-                warm_cases.append(corpus["case_order"][-1])
+            # Warm the models and gateways on examples that are NOT part of the
+            # measured corpus.  The payment warm-up includes a second duration
+            # so that R1's soft trigger also loads the fallback model.
             for policy_id, (_pid, port) in ports.items():
-                for case_id in warm_cases:
-                    key = f"warm-{policy_id}-{case_id}-{secrets.token_hex(4)}"
+                for warm_task, warm_text in WARMUP_EXAMPLES:
+                    key = f"warm-{run_id}-{policy_id}-{warm_task}-{secrets.token_hex(4)}"
                     client.post(
                         f"http://127.0.0.1:{port}/v1/chat/completions",
-                        json=_request_body(corpus, case_id),
+                        json={"model": warm_task, "messages": [{"role": "user", "content": warm_text}]},
                         headers={**headers_owner, "Idempotency-Key": key},
                     )
             for index, case_id in enumerate(cases):
@@ -425,8 +629,8 @@ def _live_run(
                     pid, port = ports[policy_id]
                     pids = [pid, ollama_pid, *_process_tree(ollama_pid)]
                     before = _cpu_snapshot(pids)
-                    request_id = f"live-{index:04d}-{case_id}-{policy_id}"
-                    key = f"study-{index:04d}-{case_id}-{policy_id}"
+                    request_id = f"live-{run_id}-{index:04d}-{case_id}-{policy_id}"
+                    key = f"study-{run_id}-{index:04d}-{case_id}-{policy_id}"
                     started = time.perf_counter()
                     response = client.post(
                         f"http://127.0.0.1:{port}/v1/chat/completions",
@@ -435,7 +639,7 @@ def _live_run(
                     )
                     elapsed_ms = max(0, int(round((time.perf_counter() - started) * 1000)))
                     after = _cpu_snapshot(pids)
-                    cpu_ms = max(1, int(round(_cpu_delta(before, after) * 1000)))
+                    cpu_ms = _measured_cpu_ms(before, after, pids)
                     trace_id = response.headers.get("x-trace-id")
                     trace = None
                     if trace_id:
@@ -445,6 +649,12 @@ def _live_run(
                         )
                         if trace_response.status_code == 200:
                             trace = trace_response.json()
+                    expected = (expected_traces or {}).get(policy_id)
+                    trace_verified = _trace_matches(
+                        trace,
+                        expected,
+                        corpus["sources"][case_id]["task"],
+                    )
                     row = _row_from_response(
                         case_id=case_id,
                         policy_id=policy_id,
@@ -453,6 +663,7 @@ def _live_run(
                         elapsed_ms=elapsed_ms,
                         cpu_ms=cpu_ms,
                         request_id=request_id,
+                        trace_verified=trace_verified,
                     )
                     cache.append(row)
                     _save_atomic(cache_path, cache)
@@ -483,12 +694,14 @@ def _study_models(registry: PolicyRegistry, primary: str, fallback: str) -> dict
         "P": {
             "model": primary_provider["model"],
             "revision": primary_provider.get("model_revision") or primary_provider["model"],
+            "digest": primary_provider.get("model_revision") or primary_provider["model"],
             "provider_type": primary_provider["type"],
             "license": MODEL_LICENSES.get(primary, "NOASSERTION"),
         },
         "F": {
             "model": fallback_provider["model"],
             "revision": fallback_provider.get("model_revision") or fallback_provider["model"],
+            "digest": fallback_provider.get("model_revision") or fallback_provider["model"],
             "provider_type": fallback_provider["type"],
             "license": MODEL_LICENSES.get(fallback, "NOASSERTION"),
         },
@@ -516,9 +729,21 @@ def _run(args: argparse.Namespace) -> int:
         raise SystemExit("the acceptance split must be explicitly marked --promotion-evidence")
     if split == "development" and args.promotion_evidence:
         raise SystemExit("development evidence cannot be promotion evidence")
-    _set_model_env(args.primary_model, args.fallback_model)
+    if split == "acceptance" and args.seed is None:
+        raise SystemExit(
+            "the acceptance split requires an explicit --seed; the final seed is not a public default"
+        )
+    if args.limit is not None and args.run_id is None:
+        args.run_id = f"smoke-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
+    primary = args.primary_model
+    fallback = args.fallback_model
+    base_url = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+    digests_by_tag = _ollama_model_digests(base_url, primary, fallback)
+    primary_revision = digests_by_tag[primary]
+    fallback_revision = digests_by_tag[fallback]
+    _set_model_env(primary, fallback, primary_revision, fallback_revision)
     registry = PolicyRegistry(config_path)
-    corpus = generate_corpus(split, include_safety=args.include_safety)
+    corpus = generate_corpus(split, seed=args.seed, include_safety=args.include_safety)
     corpus = _limit_corpus(corpus, args.limit)
     cases = list(corpus["case_order"])
     live_cases = cases
@@ -529,25 +754,78 @@ def _run(args: argparse.Namespace) -> int:
             raise SystemExit(f"unknown --live-case-ids: {', '.join(unknown)}")
         if not live_cases:
             raise SystemExit("--live-case-ids selected no cases")
+
+    config_sha256 = _sha256_file(config_path)
+    code_commit, code_dirty = _git_version(repo)
+    corpus_digest = corpus_sha256(corpus["case_order"], corpus["sources"], corpus["labels"])
+    conditions_digest = _conditions_digest(
+        registry=registry,
+        config_path=config_path,
+        config_sha256=config_sha256,
+        corpus=corpus,
+        corpus_digest=corpus_digest,
+        code_commit=code_commit,
+        code_dirty=code_dirty,
+        model_digests={"P": primary_revision, "F": fallback_revision},
+        primary_revision=primary_revision,
+        fallback_revision=fallback_revision,
+        selection={"limit": args.limit, "live_case_ids": live_cases},
+    )
+    run_id = args.run_id or f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
+    if not all(character.isalnum() or character in "._-" for character in run_id):
+        raise SystemExit("--run-id may contain only letters, digits, '.', '_' and '-'")
     work_dir = Path(args.work_dir).resolve()
-    work_dir.mkdir(parents=True, exist_ok=True)
+    run_path = work_dir / "run.json"
+    existing_run = _load_json(run_path, None) if run_path.is_file() else None
+    resuming = bool(args.resume)
+    if work_dir.exists() and any(work_dir.iterdir()):
+        if not resuming:
+            raise SystemExit(
+                "work directory is not empty; use a fresh run directory (cache is not reused across runs)"
+            )
+        if not isinstance(existing_run, dict):
+            raise SystemExit("--resume requires a run.json written by the same runner")
+        if existing_run.get("conditions_digest") != conditions_digest:
+            raise SystemExit("--resume refused: conditions changed (config, models, prompts, data, code or selection)")
+        if existing_run.get("run_id") != run_id:
+            raise SystemExit("--resume refused: run_id does not match the recorded run")
+    else:
+        if resuming:
+            raise SystemExit("--resume requires an existing run directory")
+        work_dir.mkdir(parents=True, exist_ok=True)
+    if not resuming:
+        _save_atomic(
+            run_path,
+            {
+                "run_id": run_id,
+                "conditions_digest": conditions_digest,
+                "started_at": _now(),
+                "config_profile": args.config,
+                "config_sha256": config_sha256,
+                "corpus_sha256": corpus_digest,
+                "code_commit": code_commit,
+                "code_dirty": code_dirty,
+                "harness_version": HARNESS_VERSION,
+                "runner_revision": RUNNER_REVISION,
+                "model_digests": {"P": primary_revision, "F": fallback_revision},
+                "policy_digests": {
+                    policy_id: registry.snapshot(policy_id).digest for policy_id in ("R0", "R1")
+                },
+            },
+        )
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
 
     capture_path = work_dir / "captures.json"
     live_path = work_dir / "live.json"
     timeline_path = work_dir / "timeline.json"
-    capture_cache = _load_json(capture_path, {})
-    live_cache = _load_json(live_path, [])
-    timeline = _load_json(timeline_path, {})
-    if args.fresh:
-        capture_cache = {}
-        live_cache = []
-        timeline = {}
+    capture_cache = _load_json(capture_path, {}) if resuming else {}
+    live_cache = _load_json(live_path, []) if resuming else []
+    timeline = _load_json(timeline_path, {}) if resuming else {}
     capture_needed = any(
         lane not in capture_cache.get(case_id, {}) for case_id in cases for lane in ("P", "F")
     )
-    if capture_needed or args.fresh or not timeline.get("capture_started"):
+    if capture_needed or not timeline.get("capture_started"):
         capture_started = _now()
         capture_cache = asyncio.run(
             _capture_missing(
@@ -570,16 +848,29 @@ def _run(args: argparse.Namespace) -> int:
     live_started = timeline.get("live_started") or (capture_completed if live_had_rows else _now())
     timeline["live_started"] = live_started
     _save_atomic(timeline_path, timeline)
+    expected_traces = {
+        policy_id: {
+            "digest": registry.snapshot(policy_id).digest,
+            "providers": registry.snapshot(policy_id).providers,
+            "prompt_digests": registry.snapshot(policy_id).prompt_digests,
+        }
+        for policy_id in ("R0", "R1")
+    }
     live_cache = _live_run(
         corpus=corpus,
         cases=live_cases,
         cache=live_cache,
         cache_path=live_path,
         work_dir=work_dir,
-        primary=args.primary_model,
-        fallback=args.fallback_model,
+        primary=primary,
+        fallback=fallback,
         ollama_pid=args.ollama_pid or _find_ollama_pid(),
         port_base=args.port_base,
+        config_path=config_path,
+        primary_revision=primary_revision,
+        fallback_revision=fallback_revision,
+        expected_traces=expected_traces,
+        run_id=run_id,
     )
     live_completed = _now()
     timeline["live_completed"] = live_completed
@@ -592,38 +883,46 @@ def _run(args: argparse.Namespace) -> int:
     rows = [row for row in live_cache if row["case_id"] in live_set and row["case_id"] in capture_set]
     partial_live = live_set != capture_set
     policies = {pid: registry.snapshot(pid).to_dict() for pid in ("R0", "R1")}
-    models = _study_models(registry, args.primary_model, args.fallback_model)
+    models = _study_models(registry, primary, fallback)
+    warmup_digests = [
+        {"task": task, "input_sha256": _sha256_bytes(text.encode("utf-8"))}
+        for task, text in WARMUP_EXAMPLES
+    ]
     measurement = {
         "cpu_method": "sum of /proc utime+stime for the selected gateway, ollama serve and its helper processes",
         "clock": "monotonic",
         "latency_method": "client perf_counter around one HTTP request",
-        "warmup_requests": 6,
+        "warmup_requests": len(WARMUP_EXAMPLES) * 2,
+        "warmup_examples": warmup_digests,
         "concurrency": 1,
         "capture_order": "alternating P/F by case",
         "live_order": "alternating R0/R1 by case",
         "ollama_json_mode": True,
         "live_subset": partial_live,
         "live_case_ids": live_cases,
+        "runner_revision": RUNNER_REVISION,
     }
     evidence_type = "measured_acceptance" if split == "acceptance" else "development_measured"
     evidence_label = (
         "Acceptance CPU study · 120 answerable + 24 safety controls · measured local CPU"
         if split == "acceptance"
         else (
-            "Development pilot · complete capture matrix + live smoke subset · measured local CPU"
+            "Development study · complete capture matrix + live subset · measured local CPU"
             if partial_live
-            else "Development pilot · 48 development cases + 24 safety controls · measured local CPU"
+            else "Development CPU study · 48 answerable + 24 safety controls · full capture and live series"
         )
     )
     provenance = (
-        f"{split} CPU study on {socket.gethostname()}; models P={args.primary_model} F={args.fallback_model}; "
+        f"{split} CPU study on {socket.gethostname()}; run={run_id}; code={code_commit[:12]}"
+        f"{' (dirty)' if code_dirty else ''}; models P={primary} ({primary_revision[:19]}) "
+        f"F={fallback} ({fallback_revision[:19]}); config={args.config}; "
         "single-author labels; measured capture matrix and live series"
         + (" (live subset explicitly recorded)." if partial_live else ".")
     )
     review_status = (
         "Single-author acceptance study; not an independently reviewed holdout."
         if split == "acceptance"
-        else "Single-author development pilot; tuning data, not a holdout."
+        else "Single-author development study; tuning data, not a holdout."
     )
     report = build_study_bundle(
         out,
@@ -643,7 +942,7 @@ def _run(args: argparse.Namespace) -> int:
             "reviewer_count": 1,
             "single_reviewer": True,
             "label_revision": corpus["generator_revision"],
-            "adjudication": "Single-author generated labels; no second reviewer in this pilot.",
+            "adjudication": "Single-author development labels; no second reviewer in this study.",
         },
         measurement=measurement,
         price_card=_price_card(registry),
@@ -652,11 +951,15 @@ def _run(args: argparse.Namespace) -> int:
             "fixed_gateway_overhead_ms": 4,
             "validation_ms_per_attempt": 1,
         },
-        study_id=f"{split}-cpu-pilot-{datetime.now(UTC).strftime('%Y%m%d')}",
-        bundle_id=f"{split}-cpu-pilot",
-        title="FallbackVerdict development CPU pilot" if split == "development" else "FallbackVerdict acceptance CPU study",
+        study_id=f"{split}-cpu-study-{run_id}",
+        bundle_id=f"{split}-cpu-study-{run_id}",
+        title=(
+            "FallbackVerdict development CPU pilot"
+            if partial_live
+            else "FallbackVerdict development CPU study"
+        ),
         description=(
-            "Measured local CPU study evidence. Development pilot uses tuning data; no acceptance holdout claim."
+            "Measured local CPU study evidence. Development study uses tuning data; no acceptance holdout claim."
             if split == "development"
             else "Measured local CPU study evidence for the acceptance split."
         ),
@@ -667,6 +970,7 @@ def _run(args: argparse.Namespace) -> int:
             "order": "alternating_pf_per_case",
             "started_at": capture_started,
             "completed_at": capture_completed,
+            "run_id": run_id,
         },
         live_series_meta={
             "order": "alternating_r0_r1_per_case",
@@ -676,8 +980,15 @@ def _run(args: argparse.Namespace) -> int:
             "measurement": measurement,
             "partial": partial_live,
             "live_case_ids": live_cases,
+            "run_id": run_id,
         },
         config_profile=args.config,
+        digests={
+            "config_sha256": config_sha256,
+            "code_commit": code_commit,
+            "code_dirty": code_dirty,
+        },
+        run_id=run_id,
     )
     print(f"Built {out} verdict={report['verdict']} reasons={report['reasons']}")
     print(f"Study incomplete: {report.get('study', {}).get('incomplete')}")
@@ -685,7 +996,6 @@ def _run(args: argparse.Namespace) -> int:
     if partial_live:
         print(f"Live subset: {len(live_cases)} of {len(cases)} cases; captures remain complete.")
     return 0
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -707,14 +1017,19 @@ def main() -> int:
     run_parser.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL)
     run_parser.add_argument("--ollama-pid", type=int, default=None)
     run_parser.add_argument("--port-base", type=int, default=18090)
+    run_parser.add_argument("--seed", type=int, default=None, help="Corpus seed; required explicitly for an acceptance run.")
+    run_parser.add_argument("--run-id", default=None, help="Stable run identifier; used in request keys and cache isolation.")
+    run_parser.add_argument("--resume", action="store_true", help="Continue the same run only if every condition digest matches.")
     run_parser.add_argument("--limit", type=int, default=None, help="Limit cases for a small smoke run; do not publish the result.")
     run_parser.add_argument("--live-case-ids", help="Comma-separated subset for a documented live smoke subset; captures stay complete.")
     run_parser.add_argument("--no-safety", action="store_true")
     run_parser.add_argument("--promotion-evidence", action="store_true")
-    run_parser.add_argument("--fresh", action="store_true")
+    run_parser.add_argument("--fresh", action="store_true", help="Start a new run; a non-empty work directory is still refused.")
 
     args = parser.parse_args()
     if args.command == "corpus":
+        if args.split == "acceptance" and args.seed is None:
+            raise SystemExit("the acceptance split requires an explicit --seed; the final seed is not a public default")
         target = Path(args.out)
         path = write_corpus(args.split, target, seed=args.seed, include_safety=not args.no_safety)
         print(f"Wrote {path}")

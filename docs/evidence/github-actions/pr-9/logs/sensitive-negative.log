@@ -1,0 +1,219 @@
+2026-12-29T13:21:52.1593326Z Current runner version: '2.338.2'
+2026-12-29T13:21:52.1615017Z ##[group]Runner Image Provisioner
+2026-12-29T13:21:52.1615735Z Hosted Compute Agent
+2026-12-29T13:21:52.1616400Z Version: 20261207.648
+2026-12-29T13:21:52.1616940Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T13:21:52.1617528Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T13:21:52.1618065Z Worker ID: {3af7027c-a00f-410d-b994-4f41e0a60623}
+2026-12-29T13:21:52.1618657Z Region: centralus
+2026-12-29T13:21:52.1619072Z Cloud: Azure
+2026-12-29T13:21:52.1619515Z ##[endgroup]
+2026-12-29T13:21:52.1620600Z ##[group]Operating System
+2026-12-29T13:21:52.1621080Z Ubuntu
+2026-12-29T13:21:52.1621502Z 26.04.1
+2026-12-29T13:21:52.1621901Z LTS
+2026-12-29T13:21:52.1622309Z ##[endgroup]
+2026-12-29T13:21:52.1622752Z ##[group]Runner Image
+2026-12-29T13:21:52.1623199Z Image: ubuntu-26.04
+2026-12-29T13:21:52.1623690Z Version: 20261214.36.1
+2026-12-29T13:21:52.1624629Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T13:21:52.1626065Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T13:21:52.1626810Z ##[endgroup]
+2026-12-29T13:21:52.1627721Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T13:21:52.1629432Z Contents: read
+2026-12-29T13:21:52.1629905Z Metadata: read
+2026-12-29T13:21:52.1630339Z ##[endgroup]
+2026-12-29T13:21:52.1631981Z Secret source: Actions
+2026-12-29T13:21:52.1632645Z Cache mode: read
+2026-12-29T13:21:52.1633316Z Prepare workflow directory
+2026-12-29T13:21:52.1975401Z Prepare all required actions
+2026-12-29T13:21:52.2016239Z Getting action download info
+2026-12-29T13:21:52.5405125Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-29T13:21:52.7188716Z Complete job name: Sensitive
+2026-12-29T13:21:52.7894243Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-29T13:21:52.7895216Z with:
+2026-12-29T13:21:52.7896029Z   ref: 24e717481949b8dfdefe047f85a1d6b93933a0d4
+2026-12-29T13:21:52.7896685Z   fetch-depth: 0
+2026-12-29T13:21:52.7897182Z   persist-credentials: false
+2026-12-29T13:21:52.7897738Z   repository: SergeyGer/FallbackVerdict
+2026-12-29T13:21:52.7901278Z   token: ***
+2026-12-29T13:21:52.7901790Z   ssh-strict: true
+2026-12-29T13:21:52.7902256Z   ssh-user: git
+2026-12-29T13:21:52.7902708Z   clean: true
+2026-12-29T13:21:52.7903203Z   sparse-checkout-cone-mode: true
+2026-12-29T13:21:52.7903770Z   fetch-tags: false
+2026-12-29T13:21:52.7904268Z   show-progress: true
+2026-12-29T13:21:52.7904749Z   lfs: false
+2026-12-29T13:21:52.7905192Z   submodules: false
+2026-12-29T13:21:52.7905686Z   set-safe-directory: true
+2026-12-29T13:21:52.7906479Z   allow-unsafe-pr-checkout: false
+2026-12-29T13:21:52.7907268Z env:
+2026-12-29T13:21:52.7907798Z   PIP_DISABLE_PIP_VERSION_CHECK: 1
+2026-12-29T13:21:52.7908508Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-29T13:21:52.7909054Z ##[endgroup]
+2026-12-29T13:21:52.8858374Z Syncing repository: SergeyGer/FallbackVerdict
+2026-12-29T13:21:52.8861200Z ##[group]Getting Git version info
+2026-12-29T13:21:52.8862286Z Working directory is '/home/runner/work/FallbackVerdict/FallbackVerdict'
+2026-12-29T13:21:52.8864237Z [command]/usr/bin/git version
+2026-12-29T13:21:52.8865059Z git version 2.56.1
+2026-12-29T13:21:52.8867908Z ##[endgroup]
+2026-12-29T13:21:52.8873495Z Temporarily overriding HOME='/home/runner/work/_temp/cf37f6cb-0eff-49ee-8a1f-3644719e9453' before making global git config changes
+2026-12-29T13:21:52.8875265Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T13:21:52.8876908Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/FallbackVerdict/FallbackVerdict
+2026-12-29T13:21:52.8916516Z Deleting the contents of '/home/runner/work/FallbackVerdict/FallbackVerdict'
+2026-12-29T13:21:52.8919738Z ##[group]Determining repository object format
+2026-12-29T13:21:52.8921438Z ##[endgroup]
+2026-12-29T13:21:52.8923156Z ##[group]Initializing the repository
+2026-12-29T13:21:52.8925019Z [command]/usr/bin/git init /home/runner/work/FallbackVerdict/FallbackVerdict
+2026-12-29T13:21:52.9016913Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T13:21:52.9018364Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T13:21:52.9019760Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T13:21:52.9021004Z hint: call:
+2026-12-29T13:21:52.9021801Z hint:
+2026-12-29T13:21:52.9022668Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T13:21:52.9023536Z hint:
+2026-12-29T13:21:52.9024464Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T13:21:52.9026092Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T13:21:52.9027313Z hint:
+2026-12-29T13:21:52.9027973Z hint: 	git branch -m <name>
+2026-12-29T13:21:52.9028682Z hint:
+2026-12-29T13:21:52.9029666Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T13:21:52.9040934Z Initialized empty Git repository in /home/runner/work/FallbackVerdict/FallbackVerdict/.git/
+2026-12-29T13:21:52.9050584Z [command]/usr/bin/git remote add origin https://github.com/SergeyGer/FallbackVerdict
+2026-12-29T13:21:52.9110352Z ##[endgroup]
+2026-12-29T13:21:52.9111541Z ##[group]Disabling automatic garbage collection
+2026-12-29T13:21:52.9136689Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T13:21:52.9156300Z ##[endgroup]
+2026-12-29T13:21:52.9157534Z ##[group]Setting up auth
+2026-12-29T13:21:52.9158234Z Removing SSH command configuration
+2026-12-29T13:21:52.9159305Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:21:52.9196011Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:21:52.9585705Z Removing HTTP extra header
+2026-12-29T13:21:52.9591397Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:21:52.9627997Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:21:52.9820615Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:21:52.9824757Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:21:52.9849906Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:21:53.0044628Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T13:21:53.0074328Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git.path /home/runner/work/_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.0098846Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.0127342Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.0152377Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.0176656Z ##[endgroup]
+2026-12-29T13:21:53.0177555Z ##[group]Fetching the repository
+2026-12-29T13:21:53.0181846Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-29T13:21:53.5796535Z From https://github.com/SergeyGer/FallbackVerdict
+2026-12-29T13:21:53.5799128Z  * [new branch]      demo/promotion-block-then-green -> origin/demo/promotion-block-then-green
+2026-12-29T13:21:53.5801071Z  * [new branch]      main             -> origin/main
+2026-12-29T13:21:53.5802397Z  * [new tag]         v1.0.0-preview.1 -> v1.0.0-preview.1
+2026-12-29T13:21:53.5806424Z [command]/usr/bin/git rev-parse --verify --quiet 24e717481949b8dfdefe047f85a1d6b93933a0d4^{object}
+2026-12-29T13:21:53.5832392Z 24e717481949b8dfdefe047f85a1d6b93933a0d4
+2026-12-29T13:21:53.5836471Z ##[endgroup]
+2026-12-29T13:21:53.5838153Z ##[group]Determining the checkout info
+2026-12-29T13:21:53.5840262Z ##[endgroup]
+2026-12-29T13:21:53.5841471Z [command]/usr/bin/git sparse-checkout disable
+2026-12-29T13:21:53.5893076Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-29T13:21:53.5922386Z ##[group]Checking out the ref
+2026-12-29T13:21:53.5924999Z [command]/usr/bin/git checkout --progress --force 24e717481949b8dfdefe047f85a1d6b93933a0d4
+2026-12-29T13:21:53.6080590Z Note: switching to '24e717481949b8dfdefe047f85a1d6b93933a0d4'.
+2026-12-29T13:21:53.6081923Z 
+2026-12-29T13:21:53.6082885Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T13:21:53.6085038Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T13:21:53.6087632Z state without impacting any branches by switching back to a branch.
+2026-12-29T13:21:53.6088799Z 
+2026-12-29T13:21:53.6089724Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T13:21:53.6091772Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T13:21:53.6092916Z 
+2026-12-29T13:21:53.6093706Z   git switch -c <new-branch-name>
+2026-12-29T13:21:53.6094467Z 
+2026-12-29T13:21:53.6095026Z Or undo this operation with:
+2026-12-29T13:21:53.6096222Z 
+2026-12-29T13:21:53.6096774Z   git switch -
+2026-12-29T13:21:53.6097391Z 
+2026-12-29T13:21:53.6098300Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T13:21:53.6099534Z 
+2026-12-29T13:21:53.6100359Z HEAD is now at 24e7174 test: pin same-id promotion helper case to R0 (#10)
+2026-12-29T13:21:53.6104285Z ##[endgroup]
+2026-12-29T13:21:53.6126652Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T13:21:53.6147968Z 24e717481949b8dfdefe047f85a1d6b93933a0d4
+2026-12-29T13:21:53.6155262Z ##[group]Removing auth
+2026-12-29T13:21:53.6157298Z Removing SSH command configuration
+2026-12-29T13:21:53.6160199Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:21:53.6186055Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:21:53.6394288Z Removing HTTP extra header
+2026-12-29T13:21:53.6398061Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:21:53.6428073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:21:53.6634036Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:21:53.6636493Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:21:53.6658091Z includeif.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git.path
+2026-12-29T13:21:53.6660641Z includeif.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git/worktrees/*.path
+2026-12-29T13:21:53.6662910Z includeif.gitdir:/github/workspace/.git.path
+2026-12-29T13:21:53.6664745Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-29T13:21:53.6671475Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git.path
+2026-12-29T13:21:53.6696038Z /home/runner/work/_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.6712398Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2b2c09a3\-5fc4\-4aaa\-8e21\-a1fb9f75f3f6\.config
+2026-12-29T13:21:53.6740512Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git/worktrees/*.path
+2026-12-29T13:21:53.6757930Z /home/runner/work/_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.6767788Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/FallbackVerdict/FallbackVerdict/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2b2c09a3\-5fc4\-4aaa\-8e21\-a1fb9f75f3f6\.config
+2026-12-29T13:21:53.6793571Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-29T13:21:53.6811055Z /github/runner_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.6821158Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2b2c09a3\-5fc4\-4aaa\-8e21\-a1fb9f75f3f6\.config
+2026-12-29T13:21:53.6878256Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-29T13:21:53.6916957Z /github/runner_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config
+2026-12-29T13:21:53.6921935Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2b2c09a3\-5fc4\-4aaa\-8e21\-a1fb9f75f3f6\.config
+2026-12-29T13:21:53.6952210Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:21:53.7149534Z Removing credentials config '/home/runner/work/_temp/git-credentials-2b2c09a3-5fc4-4aaa-8e21-a1fb9f75f3f6.config'
+2026-12-29T13:21:53.7159003Z ##[endgroup]
+2026-12-29T13:21:53.7373060Z ##[group]Run set -euo pipefail
+2026-12-29T13:21:53.7374272Z [36;1mset -euo pipefail[0m
+2026-12-29T13:21:53.7375292Z [36;1mif [ -n "${PR_NUMBER:-}" ]; then[0m
+2026-12-29T13:21:53.7376843Z [36;1m  GIT_TERMINAL_PROMPT=0 git fetch --no-tags origin \[0m
+2026-12-29T13:21:53.7378394Z [36;1m    "refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-${PR_NUMBER}"[0m
+2026-12-29T13:21:53.7380125Z [36;1m  head_sha="$(git rev-parse "refs/remotes/origin/pr-${PR_NUMBER}")"[0m
+2026-12-29T13:21:53.7381462Z [36;1melse[0m
+2026-12-29T13:21:53.7382317Z [36;1m  head_sha="${CANDIDATE_REF:-}"[0m
+2026-12-29T13:21:53.7383345Z [36;1mfi[0m
+2026-12-29T13:21:53.7384149Z [36;1mif [ -n "$head_sha" ]; then[0m
+2026-12-29T13:21:53.7385271Z [36;1m  git cat-file -e "${head_sha}^{commit}"[0m
+2026-12-29T13:21:53.7386534Z [36;1mfi[0m
+2026-12-29T13:21:53.7387450Z [36;1mecho "sha=${head_sha}" >> "$GITHUB_OUTPUT"[0m
+2026-12-29T13:21:53.7419895Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T13:21:53.7421153Z env:
+2026-12-29T13:21:53.7421937Z   PIP_DISABLE_PIP_VERSION_CHECK: 1
+2026-12-29T13:21:53.7422996Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-29T13:21:53.7424110Z   CANDIDATE_REF: 5a701419503ad3ff41dd5de1aa8fb5a078ce29f1
+2026-12-29T13:21:53.7425294Z   PR_NUMBER: 9
+2026-12-29T13:21:53.7426332Z ##[endgroup]
+2026-12-29T13:21:53.9199019Z From https://github.com/SergeyGer/FallbackVerdict
+2026-12-29T13:21:53.9200486Z  * [new ref]         refs/pull/9/head -> origin/pr-9
+2026-12-29T13:21:53.9379659Z ##[group]Run python scripts/check_sensitive.py \
+2026-12-29T13:21:53.9380890Z [36;1mpython scripts/check_sensitive.py \[0m
+2026-12-29T13:21:53.9381973Z [36;1m  --base-root . \[0m
+2026-12-29T13:21:53.9382907Z [36;1m  --base-ref "$BASE_REF" \[0m
+2026-12-29T13:21:53.9383897Z [36;1m  --head-ref "$HEAD_REF" \[0m
+2026-12-29T13:21:53.9384882Z [36;1m  --labels "$PR_LABELS"[0m
+2026-12-29T13:21:53.9411961Z shell: /usr/bin/bash -e {0}
+2026-12-29T13:21:53.9412853Z env:
+2026-12-29T13:21:53.9413619Z   PIP_DISABLE_PIP_VERSION_CHECK: 1
+2026-12-29T13:21:53.9414620Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-29T13:21:53.9415727Z   BASE_REF: 24e717481949b8dfdefe047f85a1d6b93933a0d4
+2026-12-29T13:21:53.9417110Z   HEAD_REF: 5a701419503ad3ff41dd5de1aa8fb5a078ce29f1
+2026-12-29T13:21:53.9418181Z   PR_LABELS: 
+2026-12-29T13:21:53.9418966Z ##[endgroup]
+2026-12-29T13:21:53.9865998Z No trust-sensitive files changed.
+2026-12-29T13:21:54.0148734Z Post job cleanup.
+2026-12-29T13:21:54.0882178Z [command]/usr/bin/git version
+2026-12-29T13:21:54.0915328Z git version 2.56.1
+2026-12-29T13:21:54.0944990Z Temporarily overriding HOME='/home/runner/work/_temp/e73f34fb-c14e-4614-93cd-441bfa91d6cc' before making global git config changes
+2026-12-29T13:21:54.0949005Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T13:21:54.0953474Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/FallbackVerdict/FallbackVerdict
+2026-12-29T13:21:54.0977812Z Removing SSH command configuration
+2026-12-29T13:21:54.0982888Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:21:54.1011535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:21:54.1228026Z Removing HTTP extra header
+2026-12-29T13:21:54.1231571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:21:54.1266057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:21:54.1503020Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:21:54.1509110Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:21:54.1538603Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:21:54.1953412Z Cleaning up orphan processes

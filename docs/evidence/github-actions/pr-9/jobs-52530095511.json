@@ -1,0 +1,197 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162521021216",
+      "completed_at": "2026-12-29T13:24:52Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:24:24Z",
+      "head_branch": "demo/promotion-block-then-green",
+      "head_sha": "f281d8659acbebd654dcb4d2eb4b57953d1eb4d6",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530095511/job/162521021216",
+      "id": 162521021216,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Compare",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1wH7IA",
+      "run_attempt": 1,
+      "run_id": 52530095511,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52530095511",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022201,
+      "runner_name": "GitHub Actions 1000022201",
+      "started_at": "2026-12-29T13:24:31Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:24:33Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:24:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:34Z",
+          "conclusion": "success",
+          "name": "Check out the protected base",
+          "number": 2,
+          "started_at": "2026-12-29T13:24:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:34Z",
+          "conclusion": "success",
+          "name": "Fetch the candidate commit as data only",
+          "number": 3,
+          "started_at": "2026-12-29T13:24:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:35Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 4,
+          "started_at": "2026-12-29T13:24:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:49Z",
+          "conclusion": "success",
+          "name": "Install protected base dependencies",
+          "number": 5,
+          "started_at": "2026-12-29T13:24:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:49Z",
+          "conclusion": "success",
+          "name": "Evaluate protected base without network",
+          "number": 6,
+          "started_at": "2026-12-29T13:24:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:49Z",
+          "conclusion": "success",
+          "name": "Publish the trusted summary",
+          "number": 7,
+          "started_at": "2026-12-29T13:24:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:50Z",
+          "conclusion": "success",
+          "name": "Upload trusted reports",
+          "number": 8,
+          "started_at": "2026-12-29T13:24:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:50Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 15,
+          "started_at": "2026-12-29T13:24:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:50Z",
+          "conclusion": "success",
+          "name": "Post Check out the protected base",
+          "number": 16,
+          "started_at": "2026-12-29T13:24:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "started_at": "2026-12-29T13:24:50Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162521021216",
+      "workflow_name": "Trusted gate"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162521021886",
+      "completed_at": "2026-12-29T13:24:34Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:24:24Z",
+      "head_branch": "demo/promotion-block-then-green",
+      "head_sha": "f281d8659acbebd654dcb4d2eb4b57953d1eb4d6",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530095511/job/162521021886",
+      "id": 162521021886,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Sensitive",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1wH9vg",
+      "run_attempt": 1,
+      "run_id": 52530095511,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52530095511",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022202,
+      "runner_name": "GitHub Actions 1000022202",
+      "started_at": "2026-12-29T13:24:30Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:24:31Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:24:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:32Z",
+          "conclusion": "success",
+          "name": "Check out the protected base",
+          "number": 2,
+          "started_at": "2026-12-29T13:24:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:32Z",
+          "conclusion": "success",
+          "name": "Fetch the candidate commit for the path diff",
+          "number": 3,
+          "started_at": "2026-12-29T13:24:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:32Z",
+          "conclusion": "success",
+          "name": "Require owner attestation for sensitive changes",
+          "number": 4,
+          "started_at": "2026-12-29T13:24:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:32Z",
+          "conclusion": "success",
+          "name": "Post Check out the protected base",
+          "number": 8,
+          "started_at": "2026-12-29T13:24:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:24:32Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "started_at": "2026-12-29T13:24:32Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162521021886",
+      "workflow_name": "Trusted gate"
+    }
+  ],
+  "total_count": 2
+}

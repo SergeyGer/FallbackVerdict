@@ -84,10 +84,10 @@
       }
     },
     "prompt_digests": {
-      "invoice_due_v1": "03f6432c5432659d616d93dfa748eea741c164153db158bcf3e1294ba2e5014e",
-      "payment_days_v1": "7c3534c38674bcf90fef9d936265caadd711da87bb96f73b4328e60fb80f64f6"
+      "invoice_due_v1": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "payment_days_v1": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
     },
-    "digest": "9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9"
+    "digest": "91ac0b82a8343dc461c11f71613e63bc558bd11af57512aaabbfeadf658a917b"
   },
   "R1": {
     "id": "R1",
@@ -174,9 +174,9 @@
       }
     },
     "prompt_digests": {
-      "invoice_due_v1": "03f6432c5432659d616d93dfa748eea741c164153db158bcf3e1294ba2e5014e",
-      "payment_days_v1": "7c3534c38674bcf90fef9d936265caadd711da87bb96f73b4328e60fb80f64f6"
+      "invoice_due_v1": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "payment_days_v1": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
     },
-    "digest": "39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef"
+    "digest": "5ef00fa15138f886db0c6376172a21e79a5aa9d7406cf1ff182e35a40f6ad2e6"
   }
 }

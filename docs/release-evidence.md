@@ -90,6 +90,12 @@ and the full live series.
   was removed immediately; the ruleset now has **no bypass actors**. No policy
   change or acceptance criterion was approved under it. The event policy remains
   the standard GitHub mechanism for the protected workflow.
+- **Permanent PR #9 / PR #8 / settings evidence:** see
+  [`docs/evidence/github-actions/README.md`](evidence/github-actions/README.md)
+  and the preserved `trusted-compare` artifact JSON. The negative artifact
+  expires 2027-01-12; the repository copy is permanent. The snapshot records the
+  current no-bypass ruleset, the one-time admin-bypass history limitation and the
+  absence of GitHub settings history.
 - **Policy-change demonstration:** [PR #9](https://github.com/SergeyGer/FallbackVerdict/pull/9)
   - Commit `5a70141` (R1): Compare **failed** with `CRITICAL_WRONG/C014`,
     `COST_INCREASE_OVER_10_PERCENT` and `PROMOTION_EVIDENCE_REQUIRED`; Validate,

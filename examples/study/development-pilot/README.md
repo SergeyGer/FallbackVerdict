@@ -1,7 +1,10 @@
-# Development smoke pilot (2026-12-29)
+# Development smoke pilot (2026-12-29, historical preview.2)
 
 **Evidence type:** `development_measured` (tuning data; not acceptance and not
-promotion evidence). The final 120-case acceptance holdout has **not** been run.
+promotion evidence). This bundle is preserved as the historical preview.2
+negative result. It was produced by `v1.0.0-preview.2`; preview.3 changes the
+metrics schema and precheck rules, so it is not recomputed by the new engine.
+The final 120-case acceptance holdout has **not** been run.
 
 This bundle is a measured local CPU pilot. It contains:
 
@@ -38,10 +41,17 @@ This bundle is a measured local CPU pilot. It contains:
 
 ## Verify
 
+The preview.2 tag is the reproducible revision for this bundle:
+
 ```bash
+git checkout v1.0.0-preview.2
 fv verify --bundle examples/study/development-pilot
 # expected verdict BLOCK; live rows incomplete; no promotion evidence
 ```
+
+Preview.3 validates the preserved checksums/content in
+`tests/test_development_pilot.py`; the new rules and new study bundle are
+versioned separately.
 
 The final closed study must replace this pilot's model/prompt pair with a
 frozen, capable pair, run the full live series on a quiet host, and use the

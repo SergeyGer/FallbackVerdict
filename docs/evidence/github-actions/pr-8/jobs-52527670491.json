@@ -1,0 +1,765 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766148",
+      "completed_at": "2026-12-29T13:10:46Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670491/job/162512766148",
+      "id": 162512766148,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Refresh",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQExA",
+      "run_attempt": 1,
+      "run_id": 52527670491,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670491",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022133,
+      "runner_name": "GitHub Actions 1000022133",
+      "started_at": "2026-12-29T13:10:29Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:30Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:32Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:33Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:43Z",
+          "conclusion": "success",
+          "name": "Install pinned Python dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:44Z",
+          "conclusion": "success",
+          "name": "Require prompt, model and policy snapshots to match frozen captures",
+          "number": 5,
+          "started_at": "2026-12-29T13:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:44Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 9,
+          "started_at": "2026-12-29T13:10:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:44Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 10,
+          "started_at": "2026-12-29T13:10:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:44Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "started_at": "2026-12-29T13:10:44Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766148",
+      "workflow_name": "CI"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766585",
+      "completed_at": "2026-12-29T13:12:29Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670491/job/162512766585",
+      "id": 162512766585,
+      "labels": [
+        "windows-latest"
+      ],
+      "name": "Windows (3.12)",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQGeQ",
+      "run_attempt": 1,
+      "run_id": 52527670491,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670491",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022135,
+      "runner_name": "GitHub Actions 1000022135",
+      "started_at": "2026-12-29T13:10:26Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:28Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:38Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:46Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:23Z",
+          "conclusion": "success",
+          "name": "Install pinned Python dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:24Z",
+          "conclusion": "success",
+          "name": "Run the dependency-free acceptance example",
+          "number": 5,
+          "started_at": "2026-12-29T13:11:23Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:25Z",
+          "conclusion": "success",
+          "name": "Verify frozen evidence and expected report",
+          "number": 6,
+          "started_at": "2026-12-29T13:11:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:27Z",
+          "conclusion": "success",
+          "name": "Check generated contracts and Studio data",
+          "number": 7,
+          "started_at": "2026-12-29T13:11:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:27Z",
+          "conclusion": "success",
+          "name": "Lint Python",
+          "number": 8,
+          "started_at": "2026-12-29T13:11:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:56Z",
+          "conclusion": "success",
+          "name": "Run unit and integration tests",
+          "number": 9,
+          "started_at": "2026-12-29T13:11:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:04Z",
+          "conclusion": "success",
+          "name": "Set up Node.js",
+          "number": 10,
+          "started_at": "2026-12-29T13:11:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:10Z",
+          "conclusion": "success",
+          "name": "Install pinned frontend dependencies",
+          "number": 11,
+          "started_at": "2026-12-29T13:12:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:18Z",
+          "conclusion": "success",
+          "name": "Test the Studio",
+          "number": 12,
+          "started_at": "2026-12-29T13:12:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:24Z",
+          "conclusion": "success",
+          "name": "Build the Studio",
+          "number": 13,
+          "started_at": "2026-12-29T13:12:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:24Z",
+          "conclusion": "success",
+          "name": "Post Set up Node.js",
+          "number": 24,
+          "started_at": "2026-12-29T13:12:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:25Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 25,
+          "started_at": "2026-12-29T13:12:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:27Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 26,
+          "started_at": "2026-12-29T13:12:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:27Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "started_at": "2026-12-29T13:12:27Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766585",
+      "workflow_name": "CI"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766619",
+      "completed_at": "2026-12-29T13:12:21Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670491/job/162512766619",
+      "id": 162512766619,
+      "labels": [
+        "windows-latest"
+      ],
+      "name": "Windows (3.11)",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQGmw",
+      "run_attempt": 1,
+      "run_id": 52527670491,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670491",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022136,
+      "runner_name": "GitHub Actions 1000022136",
+      "started_at": "2026-12-29T13:10:26Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:28Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:35Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:43Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:12Z",
+          "conclusion": "success",
+          "name": "Install pinned Python dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:12Z",
+          "conclusion": "success",
+          "name": "Run the dependency-free acceptance example",
+          "number": 5,
+          "started_at": "2026-12-29T13:11:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:13Z",
+          "conclusion": "success",
+          "name": "Verify frozen evidence and expected report",
+          "number": 6,
+          "started_at": "2026-12-29T13:11:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:15Z",
+          "conclusion": "success",
+          "name": "Check generated contracts and Studio data",
+          "number": 7,
+          "started_at": "2026-12-29T13:11:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:15Z",
+          "conclusion": "success",
+          "name": "Lint Python",
+          "number": 8,
+          "started_at": "2026-12-29T13:11:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:41Z",
+          "conclusion": "success",
+          "name": "Run unit and integration tests",
+          "number": 9,
+          "started_at": "2026-12-29T13:11:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:11:49Z",
+          "conclusion": "success",
+          "name": "Set up Node.js",
+          "number": 10,
+          "started_at": "2026-12-29T13:11:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:00Z",
+          "conclusion": "success",
+          "name": "Install pinned frontend dependencies",
+          "number": 11,
+          "started_at": "2026-12-29T13:11:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:10Z",
+          "conclusion": "success",
+          "name": "Test the Studio",
+          "number": 12,
+          "started_at": "2026-12-29T13:12:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:16Z",
+          "conclusion": "success",
+          "name": "Build the Studio",
+          "number": 13,
+          "started_at": "2026-12-29T13:12:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:16Z",
+          "conclusion": "success",
+          "name": "Post Set up Node.js",
+          "number": 24,
+          "started_at": "2026-12-29T13:12:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:16Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 25,
+          "started_at": "2026-12-29T13:12:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:19Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 26,
+          "started_at": "2026-12-29T13:12:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:12:19Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "started_at": "2026-12-29T13:12:19Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766619",
+      "workflow_name": "CI"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766661",
+      "completed_at": "2026-12-29T13:10:47Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670491/job/162512766661",
+      "id": 162512766661,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Compare",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQGxQ",
+      "run_attempt": 1,
+      "run_id": 52527670491,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670491",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022137,
+      "runner_name": "GitHub Actions 1000022137",
+      "started_at": "2026-12-29T13:10:28Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:30Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:31Z",
+          "conclusion": "success",
+          "name": "Check out full history for the protected base snapshot",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:33Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:43Z",
+          "conclusion": "success",
+          "name": "Install pinned Python dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:44Z",
+          "conclusion": "success",
+          "name": "Reproduce the expected BLOCK and publish the report",
+          "number": 5,
+          "started_at": "2026-12-29T13:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:44Z",
+          "conclusion": "success",
+          "name": "Enforce the protected-base promotion gate",
+          "number": 6,
+          "started_at": "2026-12-29T13:10:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:45Z",
+          "conclusion": "success",
+          "name": "Upload JSON comparison report",
+          "number": 7,
+          "started_at": "2026-12-29T13:10:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:45Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 13,
+          "started_at": "2026-12-29T13:10:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:45Z",
+          "conclusion": "success",
+          "name": "Post Check out full history for the protected base snapshot",
+          "number": 14,
+          "started_at": "2026-12-29T13:10:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:45Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "started_at": "2026-12-29T13:10:45Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766661",
+      "workflow_name": "CI"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766784",
+      "completed_at": "2026-12-29T13:10:53Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670491/job/162512766784",
+      "id": 162512766784,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Frontend",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQHQA",
+      "run_attempt": 1,
+      "run_id": 52527670491,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670491",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022138,
+      "runner_name": "GitHub Actions 1000022138",
+      "started_at": "2026-12-29T13:10:36Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:38Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:37Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:39Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:43Z",
+          "conclusion": "success",
+          "name": "Set up Node.js",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:45Z",
+          "conclusion": "success",
+          "name": "Install pinned frontend dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:45Z",
+          "conclusion": "success",
+          "name": "Audit frontend dependencies",
+          "number": 5,
+          "started_at": "2026-12-29T13:10:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:49Z",
+          "conclusion": "success",
+          "name": "Test the Studio",
+          "number": 6,
+          "started_at": "2026-12-29T13:10:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:51Z",
+          "conclusion": "success",
+          "name": "Build the Studio",
+          "number": 7,
+          "started_at": "2026-12-29T13:10:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:51Z",
+          "conclusion": "success",
+          "name": "Post Set up Node.js",
+          "number": 13,
+          "started_at": "2026-12-29T13:10:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:52Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 14,
+          "started_at": "2026-12-29T13:10:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:52Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "started_at": "2026-12-29T13:10:52Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766784",
+      "workflow_name": "CI"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/check-runs/162512766856",
+      "completed_at": "2026-12-29T13:10:55Z",
+      "conclusion": "success",
+      "created_at": "2026-12-29T13:10:23Z",
+      "head_branch": "main",
+      "head_sha": "140a18851a599c458aa2e79ffbbecc2cc2be803c",
+      "html_url": "https://github.com/SergeyGer/FallbackVerdict/actions/runs/52527670491/job/162512766856",
+      "id": 162512766856,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Validate",
+      "node_id": "CR_kwDOWlKf_s8AAAAl1oQHiA",
+      "run_attempt": 1,
+      "run_id": 52527670491,
+      "run_url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/runs/52527670491",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000022139,
+      "runner_name": "GitHub Actions 1000022139",
+      "started_at": "2026-12-29T13:10:29Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-29T13:10:30Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-29T13:10:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:31Z",
+          "conclusion": "success",
+          "name": "Check out the repository",
+          "number": 2,
+          "started_at": "2026-12-29T13:10:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:33Z",
+          "conclusion": "success",
+          "name": "Set up Python",
+          "number": 3,
+          "started_at": "2026-12-29T13:10:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:42Z",
+          "conclusion": "success",
+          "name": "Install pinned Python dependencies",
+          "number": 4,
+          "started_at": "2026-12-29T13:10:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:42Z",
+          "conclusion": "success",
+          "name": "Run the dependency-free acceptance example",
+          "number": 5,
+          "started_at": "2026-12-29T13:10:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:42Z",
+          "conclusion": "success",
+          "name": "Verify frozen evidence and expected report",
+          "number": 6,
+          "started_at": "2026-12-29T13:10:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:43Z",
+          "conclusion": "success",
+          "name": "Check generated contracts and Studio data",
+          "number": 7,
+          "started_at": "2026-12-29T13:10:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:43Z",
+          "conclusion": "success",
+          "name": "Lint Python",
+          "number": 8,
+          "started_at": "2026-12-29T13:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:52Z",
+          "conclusion": "success",
+          "name": "Run unit and integration tests",
+          "number": 9,
+          "started_at": "2026-12-29T13:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:52Z",
+          "conclusion": "success",
+          "name": "Post Set up Python",
+          "number": 17,
+          "started_at": "2026-12-29T13:10:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:52Z",
+          "conclusion": "success",
+          "name": "Post Check out the repository",
+          "number": 18,
+          "started_at": "2026-12-29T13:10:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T13:10:52Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2026-12-29T13:10:52Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/SergeyGer/FallbackVerdict/actions/jobs/162512766856",
+      "workflow_name": "CI"
+    }
+  ],
+  "total_count": 6
+}

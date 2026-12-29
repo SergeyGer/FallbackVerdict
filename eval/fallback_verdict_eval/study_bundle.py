@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from fallback_verdict import __version__ as HARNESS_VERSION
+
 from fallback_verdict_eval.evidence import (
     OPTIONAL_STUDY_FILE,
     REQUIRED_PAYLOAD_FILES,
@@ -25,6 +27,7 @@ from fallback_verdict_eval.study import (
     STUDY_COST_UNIT,
     STUDY_PROFILE,
     STUDY_SCHEMA_VERSION,
+    corpus_sha256,
     input_digest,
     label_digest,
 )
@@ -64,6 +67,8 @@ def build_study_manifest(
     live_series_meta: dict[str, Any] | None = None,
     provenance: str = "",
     config_profile: str | None = None,
+    digests: dict[str, Any] | None = None,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
     answerable = _answerable_ids(corpus)
     safety = _safety_ids(corpus)
@@ -110,6 +115,10 @@ def build_study_manifest(
         study["provenance"] = provenance
     if config_profile:
         study["config_profile"] = config_profile
+    if digests is not None:
+        study["digests"] = digests
+    if run_id is not None:
+        study["run_id"] = run_id
     return study
 
 
@@ -159,6 +168,8 @@ def build_study_bundle(
     capture_series_meta: dict[str, Any] | None = None,
     live_series_meta: dict[str, Any] | None = None,
     config_profile: str | None = None,
+    digests: dict[str, Any] | None = None,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
     target = Path(out)
     target.mkdir(parents=True, exist_ok=True)
@@ -179,6 +190,20 @@ def build_study_bundle(
             "attempts": 2 * len(corpus["case_order"]),
         }
     )
+    computed_digests = {
+        "config_sha256": (digests or {}).get("config_sha256", ""),
+        "corpus_sha256": corpus_sha256(corpus["case_order"], corpus["sources"], corpus["labels"]),
+        "code_commit": (digests or {}).get("code_commit", ""),
+        "code_dirty": bool((digests or {}).get("code_dirty", False)),
+        "harness_version": HARNESS_VERSION,
+        "model_digests": {
+            lane: (models.get(lane, {}) or {}).get("digest") for lane in ("P", "F")
+        },
+        "prompt_digests": {
+            policy_id: policies[policy_id].get("prompt_digests", {})
+            for policy_id in (base_policy, candidate_policy)
+        },
+    }
     study = build_study_manifest(
         corpus=corpus,
         study_id=study_id,
@@ -192,6 +217,8 @@ def build_study_bundle(
         live_series_meta=live_series_meta,
         provenance=provenance,
         config_profile=config_profile,
+        digests=computed_digests,
+        run_id=run_id,
     )
     manifest: dict[str, Any] = {
         "schema_version": "1.0",
