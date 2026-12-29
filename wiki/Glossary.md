@@ -18,7 +18,12 @@
 | **Promotion evidence** | Complete acceptance run with all gates; a teaching fixture cannot supply it. |
 | **Bundle** | Versioned evidence directory: manifest, sources, captures, labels, policies, expected report, checksums. |
 | **Cell** | A case/lane capture (for example `C014/F`). Missing cells are visible and can make a result INCONCLUSIVE. |
-| **Evidence type** | `authored_fixture` or another explicit provenance label shown wherever a public example is displayed. |
+| **Evidence type** | `authored_fixture`, `development_measured` or `acceptance_measured`; shown wherever an example is displayed. |
+| **Measured study** | A capture matrix plus a live request series with host, model, licence, reviewer, threshold and timing provenance. Required for promotion. |
+| **Trusted base** | The protected base revision whose evaluator, labels, thresholds and evidence gate a candidate; candidate `config/` is data only. |
+| **Sensitive attestation** | The owner `sensitive-reviewed` label required for evaluator, threshold, evidence, test or workflow changes; self-attestation for one maintainer. |
+| **Quarantined event** | An outbox event that failed five bounded deliveries; inspect/requeue with `fv outbox`, preserving the event ID and never recalling a model. |
+| **Live series** | Client requests through real gateways for both policies, used for latency, CPU efficiency and benefit; the capture matrix is the separate correctness/safety evidence. |
 | **Offline clock** | Additive recorded service/validation time plus one gateway overhead; not measured latency. |
 | **Reservation** | Integer microdollar upper bound held against request/daily/external budgets before dispatch. |
 | **Settlement** | Reconciliation of a reservation against actual usage; unknown usage retains the reservation. |

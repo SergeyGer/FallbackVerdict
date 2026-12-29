@@ -521,6 +521,14 @@ def _run(args: argparse.Namespace) -> int:
     corpus = generate_corpus(split, include_safety=args.include_safety)
     corpus = _limit_corpus(corpus, args.limit)
     cases = list(corpus["case_order"])
+    live_cases = cases
+    if args.live_case_ids:
+        live_cases = [item.strip() for item in args.live_case_ids.split(",") if item.strip()]
+        unknown = [case_id for case_id in live_cases if case_id not in cases]
+        if unknown:
+            raise SystemExit(f"unknown --live-case-ids: {', '.join(unknown)}")
+        if not live_cases:
+            raise SystemExit("--live-case-ids selected no cases")
     work_dir = Path(args.work_dir).resolve()
     work_dir.mkdir(parents=True, exist_ok=True)
     out = Path(args.out).resolve()
@@ -528,15 +536,19 @@ def _run(args: argparse.Namespace) -> int:
 
     capture_path = work_dir / "captures.json"
     live_path = work_dir / "live.json"
+    timeline_path = work_dir / "timeline.json"
     capture_cache = _load_json(capture_path, {})
     live_cache = _load_json(live_path, [])
+    timeline = _load_json(timeline_path, {})
     if args.fresh:
         capture_cache = {}
         live_cache = []
-    capture_started = _now()
-    if args.limit is None or any(
+        timeline = {}
+    capture_needed = any(
         lane not in capture_cache.get(case_id, {}) for case_id in cases for lane in ("P", "F")
-    ):
+    )
+    if capture_needed or args.fresh or not timeline.get("capture_started"):
+        capture_started = _now()
         capture_cache = asyncio.run(
             _capture_missing(
                 corpus=corpus,
@@ -546,12 +558,21 @@ def _run(args: argparse.Namespace) -> int:
                 cases=cases,
             )
         )
-    capture_completed = _now()
+        capture_completed = _now()
+        timeline["capture_started"] = capture_started
+        timeline["capture_completed"] = capture_completed
+        _save_atomic(timeline_path, timeline)
+    else:
+        capture_started = timeline["capture_started"]
+        capture_completed = timeline.get("capture_completed") or _now()
 
-    live_started = _now()
+    live_had_rows = bool(live_cache)
+    live_started = timeline.get("live_started") or (capture_completed if live_had_rows else _now())
+    timeline["live_started"] = live_started
+    _save_atomic(timeline_path, timeline)
     live_cache = _live_run(
         corpus=corpus,
-        cases=cases,
+        cases=live_cases,
         cache=live_cache,
         cache_path=live_path,
         work_dir=work_dir,
@@ -561,15 +582,15 @@ def _run(args: argparse.Namespace) -> int:
         port_base=args.port_base,
     )
     live_completed = _now()
+    timeline["live_completed"] = live_completed
+    _save_atomic(timeline_path, timeline)
 
     # Restrict to the selected cases; this also supports a small smoke run.
-    selected = set(cases)
+    capture_set = set(cases)
+    live_set = set(live_cases)
     captures = {case_id: capture_cache[case_id] for case_id in cases}
-    rows = [
-        row
-        for row in live_cache
-        if row["case_id"] in selected
-    ]
+    rows = [row for row in live_cache if row["case_id"] in live_set and row["case_id"] in capture_set]
+    partial_live = live_set != capture_set
     policies = {pid: registry.snapshot(pid).to_dict() for pid in ("R0", "R1")}
     models = _study_models(registry, args.primary_model, args.fallback_model)
     measurement = {
@@ -581,16 +602,23 @@ def _run(args: argparse.Namespace) -> int:
         "capture_order": "alternating P/F by case",
         "live_order": "alternating R0/R1 by case",
         "ollama_json_mode": True,
+        "live_subset": partial_live,
+        "live_case_ids": live_cases,
     }
     evidence_type = "measured_acceptance" if split == "acceptance" else "development_measured"
     evidence_label = (
         "Acceptance CPU study · 120 answerable + 24 safety controls · measured local CPU"
         if split == "acceptance"
-        else "Development pilot · 48 development cases + 24 safety controls · measured local CPU"
+        else (
+            "Development pilot · complete capture matrix + live smoke subset · measured local CPU"
+            if partial_live
+            else "Development pilot · 48 development cases + 24 safety controls · measured local CPU"
+        )
     )
     provenance = (
         f"{split} CPU study on {socket.gethostname()}; models P={args.primary_model} F={args.fallback_model}; "
-        "single-author labels; measured capture matrix and live series."
+        "single-author labels; measured capture matrix and live series"
+        + (" (live subset explicitly recorded)." if partial_live else ".")
     )
     review_status = (
         "Single-author acceptance study; not an independently reviewed holdout."
@@ -646,12 +674,16 @@ def _run(args: argparse.Namespace) -> int:
             "completed_at": live_completed,
             "gateway_version": HARNESS_VERSION,
             "measurement": measurement,
+            "partial": partial_live,
+            "live_case_ids": live_cases,
         },
         config_profile=args.config,
     )
     print(f"Built {out} verdict={report['verdict']} reasons={report['reasons']}")
     print(f"Study incomplete: {report.get('study', {}).get('incomplete')}")
     print(f"Live base: {report.get('study', {}).get('base', {}).get('useful')} candidate: {report.get('study', {}).get('candidate', {}).get('useful')}")
+    if partial_live:
+        print(f"Live subset: {len(live_cases)} of {len(cases)} cases; captures remain complete.")
     return 0
 
 
@@ -676,6 +708,7 @@ def main() -> int:
     run_parser.add_argument("--ollama-pid", type=int, default=None)
     run_parser.add_argument("--port-base", type=int, default=18090)
     run_parser.add_argument("--limit", type=int, default=None, help="Limit cases for a small smoke run; do not publish the result.")
+    run_parser.add_argument("--live-case-ids", help="Comma-separated subset for a documented live smoke subset; captures stay complete.")
     run_parser.add_argument("--no-safety", action="store_true")
     run_parser.add_argument("--promotion-evidence", action="store_true")
     run_parser.add_argument("--fresh", action="store_true")

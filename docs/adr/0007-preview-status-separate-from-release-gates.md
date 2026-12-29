@@ -14,3 +14,11 @@
   full software path today. PASS promotion remains unavailable until real
   acceptance evidence exists. This is a release decision, not a repository
   completeness claim.
+
+## Preview.2 update (2026-12-29)
+
+Preview.2 keeps the preview label and adds the review-response fixes, measured
+study gates, protected-base trusted promotion, a development smoke pilot and
+Windows CI. The final 120-case acceptance study, cloud profile and usability
+target remain NOT RUN. The development smoke pilot is BLOCK on a safety-control
+violation and is not a promotion claim. Stable `v1.0.0` is still not published.

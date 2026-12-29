@@ -204,3 +204,16 @@ slot, never borrow foreground capacity, and never repeat an uncertain paid call.
 - [Evidence bundle and CLI](Evidence-Bundle-and-CLI)
 - [Operations and rollback](Operations-and-Rollback)
 - [ADR 0003](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0003-sqlite-outbox-and-unknown-attempts.md)
+
+## Preview.2 deadline finalisation
+
+Persistence is part of the deadline. The terminal commit records the intended
+success, then rechecks monotonic elapsed time; if the deadline passed, the state
+and outbox are corrected to a 504 terminal result without choices. Idempotent
+replay returns the 504 and does not re-dispatch. The trace and outbox remain
+consistent with the final response. This closes the late-commit window where a
+slow commit could previously return 200.
+
+The outbox event is durable independent of request deletion. The worker makes at
+most five attempts; after that the event is quarantined and `fv outbox --requeue`
+preserves its event id. No model call is repeated on requeue or replay.

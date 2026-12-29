@@ -219,3 +219,17 @@ chat, tools, streaming or client-side policy selection is supported.
 See [Routing, budgets and deadlines](Routing-Budgets-and-Deadlines) for the
 behaviour behind these statuses and [Operations and rollback](Operations-and-Rollback)
 for running the gateway.
+
+## Preview.2 deadline, retention and outbox
+
+- Persistence time counts toward the deadline. If a terminal commit finishes
+  after the deadline, the response is 504 with **no `choices`**. The trace,
+  outbox event and idempotency record describe the same 504; a replay of the same
+  key returns 504 without a second provider call.
+- Cached response bodies and headers expire at 24 hours. Trace/idempotency
+  metadata lasts 7 days; delivered outbox events 7 days; quarantined events 30
+  days. Pending events survive request deletion.
+- The worker attempts at most five deliveries, then quarantines the event.
+  `fv outbox` lists quarantined events; `fv outbox --requeue <EVENT_ID>` requeues
+  with the same event id. No model is recalled.
+- Storage failure remains 503 and never serves a terminal success.

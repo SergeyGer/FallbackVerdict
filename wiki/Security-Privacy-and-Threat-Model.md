@@ -47,6 +47,23 @@ This page summarises the decisions that affect reviewers and operators.
   secrets. `.git-token` is never uploaded to Actions.
 - Secret scanning and push protection are enabled at repository level; rotating
   an exposed token at the issuer is mandatory, not optional.
+- The trusted promotion job runs from the protected base with only `contents:
+  read`, no secrets, and `unshare -n`. Candidate code is never installed or
+  executed: only `config/` is extracted as data, after rejecting non-config
+  paths and symlinks. The candidate active snapshot must already exist in
+  protected evidence.
+- GitHub's default public-repository `pull_request_target` block is handled by a
+  repository Actions policy scoped to `.github/workflows/trusted.yml` (events
+  `pull_request_target` and `workflow_dispatch` only). The workflow checks out
+  only the base.
+- Evaluator, threshold, evidence, test, schema and workflow changes require the
+  owner `sensitive-reviewed` label. With one maintainer this is self-attestation,
+  not independent review. `CODEOWNERS` auto-requests review but cannot supply a
+  second approver for a sole maintainer.
+- Disclosed bootstrap exception: PR #8 repaired the initial trusted gate and was
+  merged under a temporary repository-role admin bypass because its own base
+  Compare was broken; the bypass was removed immediately and the ruleset has no
+  bypass actors. No policy or acceptance criterion was approved under it.
 
 ## Redaction and privacy
 
@@ -55,6 +72,19 @@ checks, usage, cost, timings, reservations and outbox metadata. It excludes
 source text, raw model output, answers, caller IDs, Idempotency-Keys and tokens.
 CI/Studio evidence is derived from synthetic fixtures only. Public teaching
 labels are intentionally visible and must never be used as a holdout.
+
+## Response, trace and outbox retention
+
+- Cached response bodies/headers expire at **24 h**; traces, idempotency and
+  outbox metadata have a separate **7-day** retention. Cleanup runs on startup
+  and on a periodic task independent of the outbox worker and survives restart.
+- Outbox events are decoupled from request deletion. The worker attempts at most
+  five deliveries, then quarantines the event; the operator can requeue it with
+  the same `event_id`. Replay never recalls a model.
+- A late successful commit becomes 504 with no choices and a consistent
+  trace/event; an idempotent replay returns 504 without provider calls.
+- Storage failure stays fail-closed (503); request deletion cannot silently drop
+  a pending event.
 
 ## Failure and race controls
 
@@ -81,8 +111,16 @@ labels are intentionally visible and must never be used as a holdout.
   is manual. No exactly-once charge guarantee.
 - Host/container users with filesystem access can read the SQLite file and
   prompts; host access control and disk encryption are deployment controls.
-- The four teaching cases and their labels are public by design. The 120-case
-  acceptance study and safety controls are not present in this preview.
+- The four teaching cases and their labels are public by design. The
+  deterministic development/acceptance corpus and safety controls exist; the
+  acceptance split is not opened and the final 120-case study is **NOT RUN**. A
+  development smoke pilot is published and is BLOCK on a safety control.
+- The `sensitive-reviewed` label is a single-maintainer self-attestation. A
+  second reviewer should be added before stable release.
+- The temporary bootstrap bypass used to repair PR #8 is disclosed; the ruleset
+  now has no bypass actors. The event policy allows a protected-base workflow
+  that treats candidate code as data; it should be reviewed when the workflow
+  changes.
 - The optional cloud and shadow pipelines are not implemented/wired.
 - No third-party security audit is implied.
 

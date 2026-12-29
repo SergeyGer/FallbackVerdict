@@ -26,10 +26,17 @@ The default tags are design choices, not measured or endorsed models:
 | Primary | `qwen2.5:3b-instruct` | Qwen2.5 model family; check the upstream model card for the exact tag |
 | Fallback | `llama3.2:3b-instruct` | Llama 3.2 Community Licence; additional acceptable-use terms apply |
 
+The preview.2 development smoke pilot used a smaller pair:
+`qwen2.5:0.5b-instruct` (P) and `qwen2.5:1.5b-instruct` (F), both Qwen2.5 and
+distributed under Apache-2.0; both were run through Ollama with JSON mode. The
+study manifest records the exact model names and licences. That pair is tuning
+evidence, not the acceptance pair.
+
 Before a real study, pin the model revision/digest returned by the local runtime,
 record its licence and acceptance terms, and score the frozen captures. The
-repository does not ship or redistribute model weights. The real CPU model
-study is **NOT RUN** in this preview.
+repository does not ship or redistribute model weights. The final 120-case
+acceptance study is **NOT RUN** in this preview; only the development smoke pilot
+is published.
 
 ## Remote providers (opt-in only)
 

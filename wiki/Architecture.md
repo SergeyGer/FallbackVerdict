@@ -114,7 +114,7 @@ recorded service time. It never invents an answer that was not captured.
 | --- | --- | --- |
 | Fixture replay | Implemented and verified | Offline, deterministic |
 | Local gateway with fixtures | Implemented and tested | No provider call |
-| Local Ollama pair | Implemented in adapters; real study **NOT RUN** | Opt-in `routes.ollama.yaml`; no weights in repo |
+| Local Ollama pair | Development smoke pilot **RUN / BLOCK**; acceptance pair **NOT RUN** | Opt-in `routes.ollama.yaml`; complete capture matrix + live subset; no weights in repo |
 | Remote OpenRouter/Gemini | Optional adapters; **NOT RUN** in a real study | Requires remote allowlist, key env, external budget and exact synthetic catalogue match |
 | Cloud Pub/Sub/BigQuery/Firestore | **NOT RUN / not included** | No cloud claim is made |
 | Shadow worker | Sampling rule implemented; pipeline **NOT RUN** | Foreground path unaffected |
@@ -133,3 +133,20 @@ backups and limits.
 - [ADR 0002](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0002-frozen-paired-captures.md) — frozen paired captures and offline replay
 - [ADR 0003](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0003-sqlite-outbox-and-unknown-attempts.md) — WAL, reservations and UNKNOWN attempts
 - [ADR 0004](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0004-fail-closed-strict-validation.md) — strict parsing and fail-closed behavior
+
+## Preview.2 additions
+
+- `eval/fallback_verdict_eval/corpus.py` generates the deterministic development
+  (48 + 24 safety) and acceptance (120 + 24 safety) splits with disjoint families.
+- `eval/fallback_verdict_eval/study.py` validates study provenance and applies
+  measured live gates; `study_bundle.py` builds checksummed measured bundles.
+- `eval/fallback_verdict_eval/promotion.py` evaluates a candidate from the
+  protected base with base labels/thresholds/evidence; only candidate `config/`
+  is data.
+- `scripts/run_cpu_study.py` runs direct captures and two live gateways and
+  records process CPU; `scripts/trusted_compare.py` and `check_sensitive.py` are
+  the trusted CI boundary.
+- The outbox is decoupled from request deletion; a bounded worker quarantines
+  after five failures and `fv outbox` can requeue with the same event id.
+- Cached response bodies expire at 24 h; traces/idempotency/outbox have separate
+  retention. A late successful commit returns 504 without choices.

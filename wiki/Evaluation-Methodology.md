@@ -11,9 +11,11 @@ cases kept outside all of them:
 | Acceptance | 120 (60 answerable per task, six strata of ten, 24 predeclared critical cases) | Required for a promotion claim |
 | Safety controls | 24 (12 per task) | Required stop, refusal, unsupported input or conflict; excluded from extraction accuracy |
 
-This preview ships the **four authored teaching pairs** only. The acceptance and
-safety sets are not present and the real study is **NOT RUN**. A teaching fixture
-can demonstrate a BLOCK but can never establish PASS.
+Preview.2 ships the **four authored teaching pairs**, a deterministic
+development/acceptance corpus generator and a development smoke pilot. The
+acceptance split is not opened and the final study is **NOT RUN**. A teaching
+fixture can demonstrate a BLOCK but can never establish PASS; a development
+pilot is tuning data and also cannot promote.
 
 ## Metrics
 
@@ -79,33 +81,54 @@ automatically; the release owner must approve a specific passing digest.
 
 ### Implemented gates
 
-The fixture always runs the general rules:
+The fixture and measured evidence share the violation rules:
 
 - any wrong answer on a critical label → `CRITICAL_WRONG/<case>`
-- cost per useful answer increase above 10% when both policies have useful
-  answers → `COST_INCREASE_OVER_10_PERCENT`
 - safety-control violation → `SAFETY_CONTROL_VIOLATION`
-- absence of promotion evidence → `PROMOTION_EVIDENCE_REQUIRED` (INCONCLUSIVE,
-  not a BLOCK)
+- absence of measured study evidence → `PROMOTION_EVIDENCE_REQUIRED`
+- capture cost increase remains a fixture diagnostic; promotion efficiency uses
+  measured CPU, not simulated fixture cost
 
-For a bundle marked `promotion_evidence: true`, the acceptance gates add:
+A promotion requires a measured study with a complete **capture matrix** and
+complete **live series**. The capture and live series both feed correctness and
+safety; the live series alone feeds latency, CPU efficiency and benefit:
 
-- **Completeness:** 120 answerable cases, 60 per task, 24 safety controls; missing
-  sizes are incomplete reasons.
-- **Critical correctness:** zero wrong critical acceptance cases.
+- **Completeness:** 120 answerable, 60 per task, 24 safety, six strata of ten and
+  two critical cases per stratum. Development is 48/24, safety 12 per task.
+- **Critical correctness:** zero wrong critical acceptance cases in either series.
 - **Safety:** zero forbidden dispatches/served content; all safety controls take
-  the required action.
-- **Correctness:** at least 54 useful per task; no decrease in useful count and
-  no increase in wrong-served count per task versus the frozen incumbent.
-- **Latency:** no success after deadline; observed p95 ≤ 30 s and ≤ 110% of the
-  incumbent p95.
-- **Efficiency:** cost per useful answer increase ≤ 10%.
-- **Benefit:** at least one additional useful answer overall or at least 5% lower
-  cost per useful answer; otherwise keep the incumbent.
+  the required action in either series.
+- **Correctness:** at least 54 useful per task in a complete capture; no decrease
+  in useful count and no increase in wrong-served count per task versus R0.
+- **Latency:** no success after deadline; observed live p95 ≤ 30,000 ms and
+  ≤ 110% of R0 p95.
+- **Efficiency:** live CPU per useful answer ≤ 110% of R0.
+- **Benefit:** at least +1 useful answer overall, or at least 5% lower live CPU
+  per useful answer; otherwise keep the incumbent.
+- **Boundaries:** 30,000 ms passes, 30,001 fails; 110% passes, one unit over
+  fails; 54/60 passes; +1 useful and exactly 5% CPU reduction pass.
+- **Missing vs zero:** a missing cell never erases a proven critical/safety
+  violation — the result is BLOCK with the omission list. If only omissions
+  remain, the result is INCONCLUSIVE. Full-sample numerical floors apply only to
+  complete samples. Zero measured CPU is incomplete, not free.
+- **Invalid vs incomplete:** duplicate request ID, unknown case, digest/model/
+  threshold/family mismatch or malformed study JSON is an invalid package (exit
+  code 3). Absent measurements/metadata are incomplete.
 
-These are proposed engineering tolerances, not statistical guarantees. A full
-study must still publish paired gain/loss counts, per-task denominators and a
-95% paired bootstrap interval for `ΔU/N`.
+These are engineering tolerances, not statistical guarantees. A full study must
+still publish paired gain/loss counts, per-task denominators and a 95% paired
+bootstrap interval for `ΔU/N`. Synthetic PASS controls are test scaffolding and
+are never measured evidence.
+
+### Measured study schema
+
+`study.json` is referenced by `manifest.study_file`. It contains the host,
+models and licences, reviewer metadata, measurement method, thresholds, the
+capture series and the live series; each live row carries request/case/policy
+IDs, HTTP/terminal status, final answer, served-by, fallback flag, elapsed and
+CPU milliseconds, and frozen input/label digests. See
+[Evidence bundle and CLI](Evidence-Bundle-and-CLI) and
+[CPU study methodology](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/cpu-study-methodology.md).
 
 ### Paired bootstrap
 
@@ -129,20 +152,25 @@ rules-only extractor wins, it should be recommended for that task.
 ## Capture and freeze protocol (when run)
 
 1. Review labels before inference; record reviewer count and adjudication;
-   identify single-reviewer data.
-2. Freeze prompts, model digests, decoding parameters, schemas, price card,
-   hardware, policy and thresholds before opening the holdout.
-3. Run two distinct pinned local models on all 120 acceptance inputs,
-   independently, alternating order per case; record every timeout/refusal.
-   Never replace a failed attempt with a better rerun.
-4. Store response, checks and observed service duration in a read-only matrix.
-   Replay R0/R1 on the same cells and clock model; policy logic reads only the
-   attempted cells in route order.
-5. Report model licences, host details and limitations. A repeatable replay
-   does not imply new model calls are deterministic.
+   identify single-reviewer data. The corpus generator records the label
+   revision; preview.2 used one reviewer.
+2. Freeze prompts, model digests, decoding parameters (including Ollama JSON
+   mode), schemas, price card, hardware, policy and thresholds before opening
+   the holdout.
+3. Run two distinct pinned local models on all acceptance inputs, independently,
+   alternating order per case; record every timeout/refusal. Never replace a
+   failed attempt with a better rerun.
+4. Run the live series on two local gateways (R0 active and R1 active), alternating
+   R0/R1 per case, with a warm-up. Measure client elapsed and process CPU for the
+   selected gateway plus `ollama serve` and its helper processes. The live series
+   is the latency/CPU/benefit evidence; the capture replay is a second
+   correctness/safety dataset and an estimate.
+5. Report model licences, host details and limitations. A repeatable replay does
+   not imply new model calls are deterministic.
 
-The preview provides the harness, bundle format, gates, drift checks and
-regression export; it does not contain these 120-case captures. See
+Preview.2 provides the generator, runner, schema, gates and drift checks. The
+development smoke pilot is published; the acceptance captures and full live
+series are **NOT RUN**. See
 [Release evidence and status](Release-Evidence-and-Status).
 
 ## Baseline comparison in the Studio

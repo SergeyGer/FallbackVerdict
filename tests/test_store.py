@@ -416,3 +416,34 @@ def test_v1_outbox_schema_migrates_without_losing_pending_event(tmp_path: Path) 
         assert {"quarantined_at", "delivery_attempts", "last_error"} <= columns
         assert conn.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()[0] == "2"
     migrated.close()
+
+
+def test_outbox_cli_lists_and_requeues_quarantined_event_with_same_id(tmp_path: Path, capsys) -> None:
+    import json
+
+    from fallback_verdict_eval.cli import main as cli_main
+
+    db_path = tmp_path / "fallback-verdict.sqlite3"
+    store = SQLiteStore(db_path, idempotency_ttl_hours=24, trace_retention_days=7)
+    _admit(store, trace_id="tr_cli_outbox", key="cli-outbox-0123456789", now=1_000_000.0)
+    event_id = _complete(store, trace_id="tr_cli_outbox", now=1_000_000.02)
+    for _ in range(5):
+        store.mark_outbox_failed(event_id, error="subscriber offline", max_attempts=5)
+    assert [event["event_id"] for event in store.quarantined_outbox()] == [event_id]
+    store.close()
+
+    assert cli_main(["outbox", "--data-dir", str(tmp_path), "--json"]) == 0
+    listed = json.loads(capsys.readouterr().out)
+    assert [event["event_id"] for event in listed] == [event_id]
+
+    assert cli_main(["outbox", "--data-dir", str(tmp_path), "--requeue", event_id, "--json"]) == 0
+    requeued = json.loads(capsys.readouterr().out)
+    assert requeued == {"event_id_preserved": True, "requeued": event_id}
+
+    reopened = SQLiteStore(db_path, idempotency_ttl_hours=24, trace_retention_days=7)
+    assert [event["event_id"] for event in reopened.pending_outbox()] == [event_id]
+    assert reopened.quarantined_outbox() == []
+    reopened.close()
+
+    assert cli_main(["outbox", "--data-dir", str(tmp_path), "--requeue", "missing-event"]) == 3
+    assert "nothing was re-queued" in capsys.readouterr().err

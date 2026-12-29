@@ -102,6 +102,25 @@ sqlite3 var/fallback-verdict.sqlite3 ".backup 'var/backup.sqlite3'"
 cp var/backup.sqlite3 var/fallback-verdict.sqlite3
 ```
 
-Traces default to seven days, idempotency to 24 hours and terminal outbox
-events to seven days. The public bundle is immutable evidence; do not edit it
-in place without a reviewed refresh.
+Cached response bodies/headers expire after 24 hours; traces default to seven
+days, idempotency to 24 hours, delivered outbox events to seven days and
+quarantined events to 30 days. Pending outbox events survive request deletion
+and prune. The public bundle is immutable evidence; do not edit it in place
+without a reviewed refresh.
+
+## Quarantined outbox events
+
+The worker attempts at most five deliveries, then quarantines the event. The
+event is not dropped with the request and is never re-delivered automatically
+after quarantine. Fix the subscriber, then requeue by event ID:
+
+```bash
+fv outbox
+fv outbox --json
+fv outbox --requeue <EVENT_ID>
+```
+
+The requeue preserves `event_id`, resets the bounded attempt budget and stores
+no model content; it never recalls a model. `fv outbox` opens the local SQLite
+file, so stop the gateway if the file is on a filesystem that does not allow a
+second reader; SQLite WAL normally allows inspection while the gateway runs.

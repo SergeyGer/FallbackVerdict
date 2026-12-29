@@ -18,3 +18,12 @@
   through a pull request whose required checks must pass. Workflow definitions
   and the evaluator are owned by `@SergeyGer`; CODEOWNERS auto-requests that
   review. The ruleset must be updated when required check contexts change.
+
+## Preview.2 update (2026-12-29)
+
+Required contexts are now `Validate`, `Compare`, `Refresh`, `Frontend`, `CodeQL`,
+`Sensitive`, `Windows (3.11)` and `Windows (3.12)`; bypass actors are empty.
+`Compare` comes from the protected-base trusted workflow, not the legacy CI job.
+One temporary repository-role admin bypass was used to merge the trusted-gate
+repair PR #8; it was removed immediately. No policy or acceptance criterion was
+approved under it. See ADR 0009.

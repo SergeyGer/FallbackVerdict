@@ -391,6 +391,43 @@ def cmd_worker(args: argparse.Namespace) -> int:
         store.close()
 
 
+def cmd_outbox(args: argparse.Namespace) -> int:
+    """Operator view of quarantined outbox events and the same-event requeue path."""
+
+    import json
+
+    from fallback_verdict.store import SQLiteStore
+
+    settings = _settings_from_args(args, allow_empty_tokens=True)
+    data_dir = Path(settings.data_dir).resolve()
+    store = SQLiteStore(data_dir / "fallback-verdict.sqlite3")
+    try:
+        if args.requeue:
+            if not store.requeue_quarantined(args.requeue):
+                print(
+                    "No quarantined outbox event with that ID; nothing was re-queued.",
+                    file=sys.stderr,
+                )
+                return EXIT_INVALID
+            payload = {"requeued": args.requeue, "event_id_preserved": True}
+            print(json.dumps(payload, indent=2, sort_keys=True) if args.json else f"Requeued event {args.requeue}.")
+            return EXIT_PASS
+        events = store.quarantined_outbox(limit=args.limit)
+        if args.json:
+            print(json.dumps(events, indent=2, ensure_ascii=False, sort_keys=True))
+        elif not events:
+            print("No quarantined outbox events.")
+        else:
+            for event in events:
+                print(
+                    f"{event['event_id']} attempts={event['delivery_attempts']} "
+                    f"last_error={event.get('last_error') or 'none'}"
+                )
+        return EXIT_PASS
+    finally:
+        store.close()
+
+
 def cmd_studio_data(args: argparse.Namespace) -> int:
     from fallback_verdict_eval.studio import tree_digest
 
@@ -497,6 +534,14 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--host", help="Bind host (default: 127.0.0.1).")
     serve.add_argument("--port", type=int, help="Bind port (default: 8080).")
     serve.set_defaults(func=cmd_serve)
+
+    outbox = sub.add_parser("outbox", help="Inspect quarantined outbox events or requeue one by event ID.")
+    outbox.add_argument("--config", help="Routing configuration path (default: config/routes.yaml).")
+    outbox.add_argument("--data-dir", help="Local data directory (default: var).")
+    outbox.add_argument("--requeue", metavar="EVENT_ID", help="Requeue one quarantined event, preserving its event_id.")
+    outbox.add_argument("--limit", type=int, default=100, help="Maximum quarantined events to list.")
+    outbox.add_argument("--json", action="store_true", help="Print JSON.")
+    outbox.set_defaults(func=cmd_outbox)
 
     worker = sub.add_parser("worker", help="Drain the local outbox (optionally export redacted event JSONL).")
     worker.add_argument("--config", help="Routing configuration path (default: config/routes.yaml).")

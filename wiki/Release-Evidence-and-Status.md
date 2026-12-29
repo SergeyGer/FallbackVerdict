@@ -1,96 +1,80 @@
 # Release evidence and status
 
-**Version:** 1.0.0 preview · **Specification:** v1.0 (28 December 2026) ·
-**Harness:** 1.0.0 · **Runtime:** CI Python 3.12; Python 3.11 also passes the 191 tests; Node 22 Studio
+**Version:** `v1.0.0-preview.2` (prerelease; **not** stable `v1.0.0`) ·
+**Specification:** v1.0 (28 December 2026) ·
+**Harness / `fv --version`:** `1.0.0b2` ·
+**Runtime:** Linux Python 3.12 CI, Linux Python 3.11 container (240 tests), Windows 3.11/3.12 CI, Node 22 Studio ·
+**Active policy:** R0 · **R1:** blocked, not promoted ·
+**Final acceptance study:** **NOT RUN**
 
-| | Policy | Snapshot digest |
+Full evidence and reproduction commands are in the repository
+[release evidence](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/release-evidence.md),
+[CPU study methodology](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/cpu-study-methodology.md)
+and [preview.2 review response](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/compliance-report-preview2.md).
+
+## Profiles
+
+| Profile | Status | What it proves |
 | --- | --- | --- |
-| Baseline | R0 | `9638d1a31eb26f0253b3176c19fb0f6c824abab7ddd876e0553ba8c61b2a07b9` |
-| Candidate | R1 | `39053d3a33b2c0378fde144423d5589e8d2a187b5f32ec11604d1ef05b9400ef` |
+| Four-case offline replay | **BLOCK reproduced** | `fv verify` reproduces expected BLOCK; R0 2/4, R1 2/4; gains C021, losses C014; cost 1,200 vs 2,000 µ$. |
+| Python tests | **PASS** | 240 tests; Linux 3.11/3.12 and Windows 3.11/3.12; strict scorer, missing-cell, measured-study, trusted-promotion, retention/outbox, Windows ports. |
+| Frontend | **PASS** | 33 Vitest tests; npm audit and production build. |
+| Gateway with fixture adapters | **PASS** | T01–T07, late-commit/504 replay, outbox quarantine/requeue, storage failure fail-closed. |
+| Development smoke pilot | **RUN / BLOCK** | Complete 144-attempt capture matrix (72 development cases) + 15-case live subset on `qwen2.5:0.5b/1.5b`; `SAFETY_CONTROL_VIOLATION` on `SAF-P-23`/`SAF-P-24`; not acceptance evidence. |
+| Local Ollama acceptance pair | **NOT RUN** | Final pair must be frozen before the closed run. |
+| 120-case CPU acceptance study | **NOT RUN** | Required for a full promotion claim; acceptance split not opened. |
+| Optional cloud profile | **NOT RUN** | No cloud claim. |
+| Shadow evaluation worker | **NOT RUN** | Not wired in preview.2. |
+| Studio usability target | **UNTESTED** | Research target, not measured. |
+| CI / Code Scanning / Protect Main | **PASS / ACTIVE** | Trusted Compare, Sensitive and Windows required; ruleset no bypass; 0 open Code Scanning alerts. |
+| Block-then-green demonstration | **PASS** | [PR #9](https://github.com/SergeyGer/FallbackVerdict/pull/9): R1 commit blocked only by Compare; R0 revert all eight checks green; open/unmerged. |
 
-## Status by profile
+## Development smoke pilot
 
-| Profile | Status | What was observed |
-| --- | --- | --- |
-| Four-case offline acceptance replay | **BLOCK reproduced** | `fv verify` exits 0; `replay` exits 1. 2/4 useful for both; gains C021, losses C014; cost 1,200 vs 2,000 µ$; critical C014; cost +66.7%. |
-| Python tests | **PASS** | 191 tests in the repository suite covering contracts, scorer, replay, bundle integrity, CLI, gateway, faults T01–T07, store races, adapters, CI gates, OpenAPI and the pinned OpenAI client. |
-| Frontend tests/build | **PASS** | CI `Frontend` job: pinned `npm ci`, `npm audit`, 33 Vitest tests and Vite 8 production build. |
-| Local gateway with fixture adapters | **PASS** | End-to-end requests, idempotency, precheck abstention, safety stop, budgets, deadline, traces, recovery, outbox and redaction tested. |
-| Local Ollama pair | **NOT RUN** | Adapters implemented and tested against mock HTTP. No real model weights or captures were run. |
-| Random/frozen 120-case acceptance study | **NOT RUN** | No real CPU captures, paired bootstrap result or promotion PASS. The gates and bootstrap code exist and are unit-tested. |
-| Safety-control corpus (24) | **NOT RUN** | Runtime and path controls are tested; the formal 24-case corpus is not present. |
-| Optional Google Cloud profile | **NOT RUN** | Terraform/PubSub/BigQuery/Firestore are not included. No cloud claim. |
-| Shadow worker pipeline | **NOT RUN** | Selection rule and tests only; foreground path does not enqueue shadow jobs. |
-| Studio usability target (4 of 5 in 60 s) | **UNTESTED** | Research target; no timed reader study was performed. |
-| CI, CodeQL, Pages, Protect Main | **PASS / ACTIVE** | CI, CodeQL and Pages green; Code Scanning 0 open alerts; Protect Main requires Validate, Compare, Refresh, Frontend and CodeQL and blocked a deliberate R1 promotion PR (#3, closed). |
+Evidence: [`examples/study/development-pilot/`](https://github.com/SergeyGer/FallbackVerdict/tree/main/examples/study/development-pilot).
 
-Software release status: **PREVIEW**. The candidate may remain blocked; a blocked
-policy is not a software failure. A complete v1.0 promotion claim is unavailable
-until real captures and a full acceptance run exist.
+- Capture matrix: 72 cases, 144 attempts; both R0 and R1 served forbidden
+  fallback answers on `SAF-P-23`/`SAF-P-24` (2 per policy).
+- Capture useful: R0 33/48, R1 33/48.
+- Live subset: 15 cases / 30 requests; R0 8, R1 7 useful; several 503
+  `UNAVAILABLE` and non-answer terminals.
+- `STUDY_LIVE_ROWS_INCOMPLETE` and `PROMOTION_EVIDENCE_REQUIRED` remain. The
+  pilot is **BLOCK** and not promotion evidence.
+- Host: 12 vCPU AMD EPYC, 47.05 GiB, Linux 6.8, Ollama 0.40.25, Python 3.12.3;
+  single reviewer, generated labels.
 
-## Four-case results
+The full live series was stopped because the small model pair took c. 4–28 s per
+request and opened circuit breakers. The final study needs a frozen capable pair,
+a quiet host and the complete live series on the acceptance split.
 
-| Case | Task | R0 outcome | R1 outcome | Change | R0 cost µ$ | R1 cost µ$ |
-| --- | --- | --- | --- | --- | ---: | ---: |
-| I017 | invoice_due_v1 | useful (F, 9900 L3) | useful (F) | rescue in both | 500 | 500 |
-| C014 | payment_days_v1 | useful (P, 30 L1) | wrong (F, 60 L2) | critical loss; harmful replacement | 100 | 500 |
-| C021 | payment_days_v1 | wrong (P, 45 L2) | useful (F, 14 L1) | gain; gross rescue | 100 | 500 |
-| I044 | invoice_due_v1 | abstain (both rejected) | abstain | unchanged | 500 | 500 |
+## Trust and CI
 
-Aggregate metrics: R0 2/4 useful, 1 wrong, 1 abstain, 1,200 µ$, 600 µ$/useful,
-2 fallback calls, 1 gross rescue, 0 harmful replacements. R1 2/4 useful, 1 wrong,
-1 abstain, 2,000 µ$, 1,000 µ$/useful, 4 fallback calls, 2 gross rescues, 1 harmful
-replacement.
+- Required checks: `Validate`, `Compare`, `Refresh`, `Frontend`, `CodeQL`,
+  `Sensitive`, `Windows (3.11)`, `Windows (3.12)`.
+- `Compare` runs from the protected base with the base evaluator/labels/thresholds
+  and four-case control; candidate `config/` is extracted as data and never
+  executed. Reports upload on failure.
+- `Sensitive` requires the owner `sensitive-reviewed` label for evaluator,
+  threshold, evidence, test and workflow changes. It is self-attestation for a
+  single maintainer, not independent review.
+- GitHub's default public-repository `pull_request_target` block is handled by
+  the repo Actions policy **Allow protected-base trusted gate**, scoped to
+  `.github/workflows/trusted.yml`.
+- Bootstrap exception: PR #8 repaired the first trusted implementation and was
+  merged under a temporary repository-role admin bypass because its own base
+  Compare was broken. The bypass was removed immediately; the ruleset has no
+  bypass actors. No policy or acceptance criterion was approved under it.
+- Code Scanning: 0 open alerts; secret scanning 0; Dependabot 0.
 
-Reasons: `CRITICAL_WRONG/C014`, `COST_INCREASE_OVER_10_PERCENT`. Incomplete:
-`PROMOTION_EVIDENCE_REQUIRED` (the fixture is not a promotion run).
+## Version mapping
 
-### Control and scenarios
+| Surface | Value |
+| --- | --- |
+| GitHub tag/release | `v1.0.0-preview.2` |
+| Python / `fv --version` | `1.0.0b2` |
+| Studio npm | `1.0.0-preview.2` |
+| Docker image | `1.0.0b2` |
+| Schema / export format | `1.0` / `1.0.0` |
 
-- Disabling the soft trigger restores C014 (`wrong → useful`) and loses C021
-  (`useful → wrong`); verdict INCONCLUSIVE, cost 1,200 µ$.
-- Limiting the candidate to one attempt leaves 1/4 useful, cost 400 µ$:
-  C014 restored; I017 and C021 lost.
-- Shortening the deadline to 1,100 ms gives the same 1/4 useful, 400 µ$ outcome:
-  F cannot start below the 2,000 ms fallback minimum after reserve.
-- None reaches PASS; each reason is shown in the Studio and the CLI report.
-
-## What is implemented
-
-- M1 replay: two task contracts, four authored pairs, independent evaluator,
-  policy interpreter, regression export, evidence checksums, CLI.
-- M2 gateway: local API, fixture and opt-in Ollama/remote adapters, reservations,
-  outbox, privacy/egress rules, redacted traces, crash recovery; T01–T07 fault
-  tests with fixture adapters and mock HTTP.
-- M3 evidence tooling: frozen bundle, deterministic reports, CI gates, SHA-256
-  checksums, expected-report verification, prompt/policy drift check, OpenAPI
-  and Studio artifact checks, regression generation. Missing: real CPU captures
-  and the 120-case corpus.
-- M4 review: React + TypeScript + Vite Studio, static GitHub Pages build,
-  versioned downloads, README, Wiki, walkthrough assets, no-autostart Compose
-  services and on-demand systemd unit.
-- Optional Terraform/cloud and shadow pipeline are not present.
-
-## Reproduce
-
-```bash
-./scripts/replay.sh
-.venv/bin/fv verify --bundle examples/four-cases       # exit 0
-.venv/bin/fv replay --bundle examples/four-cases       # exit 1, expected BLOCK
-```
-
-Public Studio: <https://sergeyger.github.io/FallbackVerdict/>.
-
-## Evidence boundaries
-
-- Four authored teaching cases, not a measured holdout.
-- Service times (40/65 ms), gateway overhead (4 ms), validation (1 ms) and costs
-  (100/400 µ$) are fixture inputs, not measurements.
-- All attempts finish inside the 30 s deadline in the fixture; the offline clock
-  is deterministic.
-- The fixture adapter cannot read labels; captures are separate from labels.
-- A fixture BLOCK demonstrates the gate and reproducibility, not model quality.
-- No cloud, license, usability or production-approval claim is implied.
-
-The full narrative and tables are also in
-[`docs/release-evidence.md`](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/release-evidence.md).
+R0 remains active. Stable `v1.0.0` is not published until the final acceptance
+study and the remaining M4 evidence exist.

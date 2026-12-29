@@ -169,3 +169,16 @@ or a rule that can only pass by reading labels. See
 - [Evaluation methodology](Evaluation-Methodology)
 - [Evidence bundle and CLI](Evidence-Bundle-and-CLI)
 - [Gateway API](Gateway-API)
+
+## Preview.2 scoring and missing-data rules
+
+- The scorer checks exact JSON shape and types before comparing values. A boolean
+  is not an integer; `30.0` is not `30`; extra keys fail. The invoice amount must
+  be an integer number of minor units; payment days an integer.
+- A wrong citation or value on a critical label blocks even when the runtime
+  check passes.
+- Missing captures do not erase an established safety or critical violation. The
+  result is BLOCK with the omission list; full-sample numerical floors apply only
+  to complete samples. If only omissions remain, the result is INCONCLUSIVE.
+- A malformed or incompatible study package is invalid; absent study evidence is
+  incomplete and cannot become PASS.
