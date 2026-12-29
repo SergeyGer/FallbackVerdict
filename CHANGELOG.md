@@ -18,7 +18,7 @@ this project uses preview releases while the full model study is outstanding.
   without choices, with a consistent trace, event and idempotent replay.
 - Expire cached response bodies after 24 hours independently of 7-day traces.
 - Decouple outbox events from request deletion, retry at most five times and
-  quarantine with an explicit operator requeue path.
+  quarantine; `fv outbox` lists and requeues one with the same event ID.
 - Strict exact types in the independent scorer; fractional and boolean values
   cannot match integer labels.
 - Windows portability for OpenAPI export, Studio generation and regression
@@ -32,15 +32,17 @@ this project uses preview releases while the full model study is outstanding.
 - Deterministic development and acceptance corpus generator, measured study
   schema and live gates, synthetic acceptance control, CPU-study runner and
   methodology.
-- Development-split pilot evidence and separate compliance report.
+- Operator `fv outbox` command for quarantined events and same-event requeue.
+- Development smoke pilot evidence (complete 144-attempt capture matrix and
+  documented 15-case live subset) and a separate compliance report.
 
 ### Changed
 
 - GitHub release tag `v1.0.0-preview.2`; Python distribution and `fv --version`
   are `1.0.0b2`; Studio package is `1.0.0-preview.2`. Schema versions remain
   `1.0`.
-- Unit tests pin R0 and the old promotion helper remains fail-closed for legacy
-  callers; CI uses the protected-base gate.
+- Unit tests are independent of the active policy; the legacy promotion helper
+  remains fail-closed for old callers; CI uses the protected-base gate.
 
 ## [1.0.0-preview.1] — 2026-12-28
 

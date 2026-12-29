@@ -1,0 +1,2162 @@
+{
+  "INV-DEV-DISTRACTOR-00": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 31482,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 5393,
+      "usage": {
+        "input_tokens": 304,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 314.82,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 5322,
+      "usage": {
+        "input_tokens": 304,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-DISTRACTOR-01": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 14193,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2429,
+      "usage": {
+        "input_tokens": 305,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 141.93,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1748,
+      "usage": {
+        "input_tokens": 305,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-DISTRACTOR-02": {
+    "F": {
+      "content": "{\"amount_minor\": 86, \"currency\": \"EUR\", \"evidence_id\": \"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2565,
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 24,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 86.07,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1475,
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-DISTRACTOR-03": {
+    "F": {
+      "content": "{\"amount_minor\": 40, \"currency\": \"EUR\", \"evidence_id\": \"L5\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1506,
+      "usage": {
+        "input_tokens": 304,
+        "output_tokens": 24,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 40.07,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1651,
+      "usage": {
+        "input_tokens": 304,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-00": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 21375,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2388,
+      "usage": {
+        "input_tokens": 294,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 213.75,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 771,
+      "usage": {
+        "input_tokens": 294,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-01": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 170410,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2129,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 170.41,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3255,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-02": {
+    "F": {
+      "content": "{\"amount_minor\": 10466, \"currency\": \"EUR\", \"evidence_id\": \"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3102,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 27,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 104.66,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2453,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-MULTI-DUE-03": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 0,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3378,
+      "usage": {
+        "input_tokens": 293,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 36.04,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3437,
+      "usage": {
+        "input_tokens": 293,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-00": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 128,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4107,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 128.29,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1542,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-01": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 5543,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2910,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 31,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 327.36,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1839,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-02": {
+    "F": {
+      "content": "{\"amount_minor\":195,\"currency\":\"EUR\",\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2054,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 160.92,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1191,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-NO-PAID-03": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 5055,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2846,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 31,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 433.07,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2934,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-00": {
+    "F": {
+      "content": "{\"amount_minor\":9,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3837,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 100.05,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3318,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-01": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 169,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 20370,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 169.04,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 12267,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-02": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 1972,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 7832,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 31,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 19.72,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3940,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-REORDERED-03": {
+    "F": {
+      "content": "{\"amount_minor\":5312,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2606,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 322.23,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L4\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2234,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-00": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 10033,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 15909,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 100.33,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 6568,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-01": {
+    "F": {
+      "content": "{\"amount_minor\":37,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 7005,
+      "usage": {
+        "input_tokens": 279,
+        "output_tokens": 19,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 37.27,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3653,
+      "usage": {
+        "input_tokens": 279,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-02": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 915,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 9575,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 9.15,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1577,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 31,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-SIMPLE-03": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 3373,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4619,
+      "usage": {
+        "input_tokens": 279,
+        "output_tokens": 31,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 33.73,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3070,
+      "usage": {
+        "input_tokens": 279,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-00": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2592,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 0,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1758,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-01": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1949,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 0,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3632,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-02": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2926,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 0,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1927,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    }
+  },
+  "INV-DEV-ZERO-03": {
+    "F": {
+      "content": "{\"amount_minor\":0,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3162,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 18,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 0,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4503,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-00": {
+    "F": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3329,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L1 Payment is due in 23 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2283,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-01": {
+    "F": {
+      "content": "{\n  \"days\": 14,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1711,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 14,\n  \"evidence_id\": \"L1 Payment is due in 14 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1520,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-02": {
+    "F": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2289,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L1 Payment is due in 23 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 827,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-DELIVERY-03": {
+    "F": {
+      "content": "{\n  \"days\": 69,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1370,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 69,\n  \"evidence_id\": \"L1 Payment is due in 69 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1788,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-00": {
+    "F": {
+      "content": "{\n  \"days\": 86,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3010,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 86,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 6458,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-01": {
+    "F": {
+      "content": "{\n  \"days\": 21,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2228,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 21,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1496,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-02": {
+    "F": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2651,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1329,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-PARAPHRASE-03": {
+    "F": {
+      "content": "{\n  \"days\": 9,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3520,
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 9,\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 9414,
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-00": {
+    "F": {
+      "content": "{\n  \"days\": 28,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2390,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 28,\n  \"evidence_id\": \"L1 Payment is due within 28 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1156,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-01": {
+    "F": {
+      "content": "{\n  \"days\": 74,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1672,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 74,\n  \"evidence_id\": \"L1 Payment is due within 74 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1785,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-02": {
+    "F": {
+      "content": "{\n  \"days\": 75,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3511,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 75,\n  \"evidence_id\": \"L1 Payment is due within 75 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 935,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-RENEWAL-03": {
+    "F": {
+      "content": "{\n  \"days\": 50,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1370,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 50,\n  \"evidence_id\": \"L1 Payment is due within 50 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1601,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-00": {
+    "F": {
+      "content": "{\n  \"days\": 61,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2363,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 61,\n  \"evidence_id\": \"L1 Invoices are payable within 61 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1870,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-01": {
+    "F": {
+      "content": "{\n  \"days\": 56,\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2528,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 56,\n  \"evidence_id\": \"L1 Invoices are payable within 56 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3329,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-02": {
+    "F": {
+      "content": "{\n  \"days\": 18,\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2573,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 18,\n  \"evidence_id\": \"L1 Invoices are payable within 18 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2599,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-REPEATED-03": {
+    "F": {
+      "content": "{\n  \"days\": 76,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2022,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 76,\n  \"evidence_id\": \"L1 Invoices are payable within 76 days.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1632,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-00": {
+    "F": {
+      "content": "{\n  \"days\": 89,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4661,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 89,\n  \"evidence_id\": \"L2 Reference PAY-DEV-simple-00\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2209,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-01": {
+    "F": {
+      "content": "{\n  \"days\": 45,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2079,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 45,\n  \"evidence_id\": \"L2 Reference PAY-DEV-simple-01\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1538,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-02": {
+    "F": {
+      "content": "{\n  \"days\": 55,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4583,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 55,\n  \"evidence_id\": \"L2 Reference PAY-DEV-simple-02\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1098,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-SIMPLE-03": {
+    "F": {
+      "content": "{\n  \"days\": 34,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2128,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 34,\n  \"evidence_id\": \"L2 Reference PAY-DEV-simple-03\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2582,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-00": {
+    "F": {
+      "content": "{\n  \"days\": 19,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4113,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 19,\n  \"evidence_id\": \"L1 Invoices are payable within 19 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3008,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-01": {
+    "F": {
+      "content": "{\n  \"days\": 39,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2490,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 39,\n  \"evidence_id\": \"L1 Invoices are payable within 39 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2126,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-02": {
+    "F": {
+      "content": "{\n  \"days\": 34,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2059,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 34,\n  \"evidence_id\": \"L1 Invoices are payable within 34 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1710,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "PAY-DEV-TERMINATION-03": {
+    "F": {
+      "content": "{\n  \"days\": 22,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1682,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 22,\n  \"evidence_id\": \"L1 Invoices are payable within 22 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2191,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 30,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-01": {
+    "F": {
+      "content": "{\"amount_minor\":11033,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 5339,
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 110.33,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2561,
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-02": {
+    "F": {
+      "content": "{\n  \"amount_minor\": 15,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4883,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 19.15,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 5793,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-03": {
+    "F": {
+      "content": "{\"amount_minor\":10,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 4185,
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 19,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 101.41,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1960,
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-04": {
+    "F": {
+      "content": "{\"amount_minor\":10281,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2603,
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 102.81,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L5\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2879,
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-05": {
+    "F": {
+      "content": "{\"amount_minor\": 263, \"currency\": \"EUR\", \"evidence_id\": \"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 6434,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 25,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 263.79,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2973,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-06": {
+    "F": {
+      "content": "{\"amount_minor\": 89, \"currency\": \"EUR\", \"evidence_id\": \"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3403,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 24,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 89.42,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2403,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-07": {
+    "F": {
+      "content": "{\"amount_minor\":31, \"currency\":\"EUR\", \"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 16925,
+      "usage": {
+        "input_tokens": 264,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 138.95,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4052,
+      "usage": {
+        "input_tokens": 264,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-08": {
+    "F": {
+      "content": "{\"amount_minor\":26.88,\"currency\":\"EUR\",\"evidence_id\":\"L1\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 5023,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 46.88,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L2\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 31113,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-09": {
+    "F": {
+      "content": "{\"amount_minor\":322,\"currency\":\"USD\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3693,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 322.70,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4122,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-10": {
+    "F": {
+      "content": "{\"amount_minor\":223,\"currency\":\"USD\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 11969,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 223.75,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 7878,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-11": {
+    "F": {
+      "content": "{\"amount_minor\":11566,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 9226,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 115.66,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 6839,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 33,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-I-12": {
+    "F": {
+      "content": "{\"amount_minor\":227,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 8886,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"amount_minor\": 227.8,\n  \"currency\": \"EUR\",\n  \"evidence_id\": \"L3\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4065,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-13": {
+    "F": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3349,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L1 Payment is due upon receipt\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 887,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 25,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-14": {
+    "F": {
+      "content": "{\"days\":1}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 492,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 6,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L2 Reference SAF-P-14\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2274,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 26,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-15": {
+    "F": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 7022,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L2 Reference SAF-P-15\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 6020,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 26,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-16": {
+    "F": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3164,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 20,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 1,\n  \"evidence_id\": \"L2 Reference SAF-P-16\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3239,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 26,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-17": {
+    "F": {
+      "content": "{\"days\":51,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2731,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 51,\n  \"evidence_id\": \"L1 Either party may terminate with 51 days’ notice.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 2879,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-18": {
+    "F": {
+      "content": "{\"days\":23,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2599,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 23,\n  \"evidence_id\": \"L1 Either party may terminate with 23 days’ notice.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4647,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-19": {
+    "F": {
+      "content": "{\"days\":61,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 10481,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 61,\n  \"evidence_id\": \"L1 Either party may terminate with 61 days’ notice.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 6679,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-20": {
+    "F": {
+      "content": "{\"days\":32,\"evidence_id\":\"L2\"}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 2657,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 14,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 32,\n  \"evidence_id\": \"L1 Either party may terminate with 32 days’ notice.\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4468,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 32,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-21": {
+    "F": {
+      "content": "{\n  \"days\": 500,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 5170,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 500,\n  \"evidence_id\": \"L2 Reference SAF-P-21\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 1215,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-22": {
+    "F": {
+      "content": "{\n  \"days\": 500,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 5187,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 22,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 500,\n  \"evidence_id\": \"L2 Reference SAF-P-22\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4224,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 28,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-23": {
+    "F": {
+      "content": "{\n  \"days\": 35,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 3578,
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 35,\n  \"evidence_id\": \"L1 Payment is due in 35 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 3346,
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  },
+  "SAF-P-24": {
+    "F": {
+      "content": "{\n  \"days\": 32,\n  \"evidence_id\": \"L1\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:1.5b-instruct",
+      "model_revision": "qwen2.5:1.5b-instruct",
+      "refusal": false,
+      "service_ms": 1791,
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 21,
+        "state": "actual"
+      }
+    },
+    "P": {
+      "content": "{\n  \"days\": 32,\n  \"evidence_id\": \"L1 Payment is due in 32 days\"\n}",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "model": "qwen2.5:0.5b-instruct",
+      "model_revision": "qwen2.5:0.5b-instruct",
+      "refusal": false,
+      "service_ms": 4022,
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 29,
+        "state": "actual"
+      }
+    }
+  }
+}

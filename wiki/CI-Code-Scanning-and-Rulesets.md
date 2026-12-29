@@ -4,15 +4,21 @@
 
 | Workflow | Trigger | Jobs / purpose |
 | --- | --- | --- |
-| `CI` (`.github/workflows/ci.yml`) | PR to `main`, push to `main`, manual | `Validate`, `Compare`, `Refresh`, `Frontend` |
-| `CodeQL` (`.github/workflows/codeql.yml`) | PR to `main`, push to `main`, weekly schedule, manual | `CodeQL` for Python and JavaScript/TypeScript |
+| `CI` (`.github/workflows/ci.yml`) | PR to `main`, push to `main`, manual | `Validate`, `Refresh`, `Frontend`, `Windows (3.11)`, `Windows (3.12)` |
+| `Trusted gate` (`.github/workflows/trusted.yml`) | `pull_request_target` on `main`; manual | `Compare` (protected-base control + promotion), `Sensitive` (owner attestation) |
+| `CodeQL` (`.github/workflows/codeql.yml`) | PR to `main`, push to `main`, weekly, manual | CodeQL for Python and JavaScript/TypeScript |
 | `Pages` (`.github/workflows/pages.yml`) | Push to `main`, manual | Build static Studio from CLI artifacts and deploy GitHub Pages |
 
-All actions are pinned to full commit SHAs with version comments. Dependabot
-updates actions, pip, npm and Docker inputs weekly. Workflows use read-only
-`contents` permission unless a job needs a specific scope (CodeQL
-`security-events: write`; Pages `pages: write`, `id-token: write`). No provider
-credentials are available to pull requests.
+All actions are pinned to full commit SHAs. Dependabot updates actions, pip, npm
+and Docker inputs weekly. Workflows use read-only `contents` permission except
+CodeQL (`security-events: write`) and Pages (`pages: write`, `id-token: write`).
+No provider credentials are available to pull requests.
+
+GitHub's 2 December 2026 default block applies to `pull_request_target` in public
+repositories. Repository policy **Allow protected-base trusted gate** allows only
+`pull_request_target` and `workflow_dispatch` for `.github/workflows/trusted.yml`.
+The workflow checks out only the protected base and never executes candidate
+code.
 
 ### Validate
 
@@ -21,24 +27,47 @@ credentials are available to pull requests.
 - verifies frozen bundle checksums and expected report
 - checks OpenAPI and Studio data for drift
 - runs ruff
-- runs the full pytest suite
+- runs the full 240-test pytest suite
 
-### Compare
+### Compare (protected base)
 
-- checks out full history so the protected base policy can be read
-- verifies the expected report and reproduces the expected BLOCK
-- writes a Markdown job summary (`scripts/ci_summary.py`) with verdict, reasons,
-  metrics, gains/losses and case table
-- uploads `compare-report.json` as an artifact
-- runs the **protected-base promotion gate**:
-  - reads `active_policy` from the protected base revision
-  - if the PR changes it, runs the base → candidate comparison and requires a
-    full `PASS`; otherwise fails
-  - an unchanged active policy passes the guard
-  - fixture evidence can never produce PASS, so a data-only promotion is blocked
+Runs from the protected base checkout at
+`${{ github.event.pull_request.base.sha }}`:
 
-The job uses no secrets and makes no provider calls. Replay is offline by
-construction (no HTTP client in that path; a socket-free test covers it).
+- verifies the base revision and reproduces the four-case control BLOCK
+- fetches the candidate commit; the candidate contributes **only** its `config/`
+  tree, extracted with `git archive` after rejecting non-config paths, symlinks
+  and gaps
+- reads the base evaluator, labels, thresholds and evidence; the candidate active
+  policy snapshot must already exist in protected evidence
+- evaluates the base → candidate comparison under `unshare -n` with no secrets
+- exits 0 for unchanged content or PASS, 1 for BLOCK, 3 for invalid/unreadable
+  inputs
+- uploads `compare-report.json`, `promotion-report.json`,
+  `promotion-result.json` and `summary.md` with `if: always()`, including blocked
+  runs
+- the four-case control alone can never promote R1: the fixture is not measured
+  evidence; `PROMOTION_EVIDENCE_REQUIRED` remains until the acceptance study is
+  in the protected base
+
+The legacy `Compare` job and `scripts/check_promotion.py` were removed in
+preview.2. `check_policy_promotion` remains as a fail-closed legacy helper; the
+required gate is `scripts/trusted_compare.py`.
+
+### Sensitive
+
+The `Sensitive` job reads the PR diff and event labels; it never checks out or
+executes candidate code. Changing any of these requires the
+`sensitive-reviewed` label:
+
+- `.github/workflows/`, `.github/CODEOWNERS`
+- `backend/`, `eval/`, `examples/`, `regressions/`, `schemas/`, `scripts/`, `tests/`
+- `pyproject.toml`, `Makefile`
+
+A policy-only change under `config/` passes without the label. The label is
+removed/added triggers a fresh event. In a single-maintainer repository this is
+an explicit **owner self-attestation**, not an independent second review. An
+independent reviewer remains desirable before stable release.
 
 ### Refresh
 
@@ -48,121 +77,112 @@ construction (no HTTP client in that path; a socket-free test covers it).
 - a changed prompt/model/policy needs a reviewed refresh of the bundle and its
   captures; a data-only change cannot silently inherit new provenance
 
-The `check_evidence_freshness.py` script prints JSON with the mismatches. A
-manual trusted capture workflow is not included in this preview; real capture
-requires the protocol in [Evaluation methodology](Evaluation-Methodology).
+`scripts/check_evidence_freshness.py` prints JSON with the mismatches.
 
-### Frontend
+### Frontend and Windows
 
-- `npm ci` with the pinned lockfile
-- `npm audit --audit-level=high`
-- Vitest suite (33 tests)
-- Vite 8 build (base `/FallbackVerdict/`)
+- `Frontend`: `npm ci`, `npm audit --audit-level=high`, 33 Vitest tests, Vite 8
+  build.
+- `Windows (3.11)` and `Windows (3.12)`: repeat acceptance self-test, `fv verify`,
+  OpenAPI/Studio drift, ruff, pytest (240) and the frontend tests/build with
+  pinned versions. The SQLite close before OpenAPI cleanup, LF output for Studio
+  and regression files, and prompt copying instead of symlinks are covered.
 
-Unit tests pin baseline R0 in their fixtures. A candidate branch that changes
-`active_policy` is therefore judged by the protected-base Compare gate, not by
-unrelated baseline assertions. The suite was also run locally with
-`active_policy: R1`: 191 tests pass. `/health/ready` returns a generic storage
-detail so raw SQLite exceptions never reach a caller; a CodeQL
-`py/stack-trace-exposure` finding for this path was fixed.
+The suite is independent of the active policy: promotion tests use a pinned R0
+base root, the same-id helper test pins R0, and the current-candidate test checks
+the active config against frozen four-case evidence. The full 240-test suite
+passes with `active_policy: R1` locally; the R1 demonstration commit passed
+Validate. `/health/ready` returns a generic storage detail; the previous CodeQL
+`py/stack-trace-exposure` finding for this path remains fixed.
 
-### CodeQL
+### CodeQL and Pages
 
-CodeQL is an **advanced workflow** (default setup was disabled before the first
-push) so scanning is versioned with the repository and pinned actions. It scans
-`python` and `javascript-typescript`, ignoring generated fixtures, public Studio
-data, docs, wiki and regressions via `.github/codeql/codeql-config.yml`.
-
-The GitHub repository also has secret scanning and push protection enabled,
-Dependabot alerts/security updates, and Code Scanning alerts available under the
-Security tab. CodeQL runs on PRs and main, and weekly.
-
-### Pages
-
-The Pages workflow regenerates Studio data from the CLI, requires the committed
-data to match (`git diff --exit-code`), runs tests/build, then uses the official
-Pages actions. It deploys without secrets or login. The site is read-only and
-loads only static JSON assets; it has no provider endpoint.
+CodeQL is an advanced workflow with pinned actions, scans Python and
+JavaScript/TypeScript, and ignores generated fixtures, Studio data, docs, wiki and
+regressions. Secret scanning, push protection and Dependabot are enabled. Pages
+regenerates Studio data from the CLI, requires committed data to match
+(`git diff --exit-code`), runs tests/build and deploys the static site.
+`Code Scanning` has 0 open alerts; secret scanning 0; Dependabot 0.
 
 ## Required status checks and the Protect Main ruleset
 
-`main` is protected by a modern GitHub **Repository Ruleset** named
-**Protect Main** (not legacy branch protection):
+`main` is protected by the modern **Repository Ruleset** `Protect Main` (not
+legacy branch protection):
 
 - target: default branch (`main`)
 - enforcement: active
-- bypass actors: none (including administrators)
-- pull request required; at least 0 approving reviews because the repository has
-  one maintainer at bootstrap
-- required review thread resolution enabled; stale approvals dismissed on push
-- merge methods: squash only; linear history required
-- force pushes (non-fast-forward), branch deletion blocked
+- bypass actors: **none**
+- pull request required; 0 approving reviews because one maintainer at bootstrap
+- required review thread resolution; stale approvals dismissed on push
+- squash only; linear history required
+- force pushes and deletion blocked
 - required status checks, strict/up-to-date policy:
   - `Validate`
   - `Compare`
   - `Refresh`
   - `Frontend`
   - `CodeQL`
-- no direct pushes, no merging while a required check is missing, failing or
-  pending, and no merging while the branch is behind `main`
+  - `Sensitive`
+  - `Windows (3.11)`
+  - `Windows (3.12)`
+- no merges while a check is missing, pending or failing, or while behind `main`
 
-The check contexts are the job names shown above. If job names change, update the
-ruleset; otherwise GitHub will wait for checks that no longer exist.
+The contexts are job names; update the ruleset if job names change.
 
-### Bootstrapping and evidence of blocking
+### Bootstrap exception (disclosed)
 
-The initial empty repository required a bootstrap push to `main` before rules
-could reference checks. After the first CI/CodeQL runs, Protect Main was applied.
-Subsequent changes use PRs. To verify enforcement:
+Preview.2 added the trusted gate. The first trusted run hit GitHub's new
+public-repository `pull_request_target` default block and a text/binary
+`git archive` bug; both were fixed in PR #8. Because the broken Compare was
+`main`'s own required gate, PR #8 was merged under a temporary repository-role
+admin bypass. The bypass was removed immediately; no bypass actors remain. No
+policy change or acceptance criterion was approved under the exception. The
+event policy above is a repository setting, not a merge bypass.
 
-1. Open a PR that changes `active_policy: R0 → R1` (or a trivial docs change
-   while checks are pending).
-2. Attempt to merge before the checks complete: GitHub rejects it (required
-   status checks missing/pending).
-3. For the policy change, `Compare` fails on the protected-base promotion gate;
-   merging remains blocked even after other checks pass.
-4. Close the demonstration PR; keep the failing evidence in the pull-request
-   history and use a clean PR for the actual change.
+### Applied and observed on 29 December 2026
 
-### Applied and observed on 28 December 2026
-
-- `Protect Main` (ruleset `30722857`) is active on `~DEFAULT_BRANCH`, with no
-  bypass actors.
-- A negative-control PR changed `active_policy: R0 → R1` on the four-case
-  fixture. Merging while checks were queued returned HTTP 405 with
-  `5 of 5 required status checks are queued`; after the run, `Compare` and
-  `Validate` failed and merging returned HTTP 405 with
-  `3 of 5 required status checks have not succeeded: 2 failing`. The PR was
-  closed unmerged (#3). This control predates the baseline-pinning change, so
-  Validate failed on old tests that assumed R0; Compare failed independently on
-  the missing promotion evidence.
-- CI, CodeQL and Pages pass on the initial and hardening commits. Code Scanning
-  lists 0 open alerts after the readiness fix.
-- Dependabot keeps the dependency update stream small: Python Docker majors and
-  TypeScript / `@types/node` majors are ignored so those lines change
-  deliberately; the grouping and weekly schedule remain.
+- `Protect Main` (ruleset `30722857`) active; 8 required contexts; bypass empty.
+- [PR #9](https://github.com/SergeyGer/FallbackVerdict/pull/9):
+  - commit `5a70141` changed only `config/routes.yaml` to R1. **Compare failed**
+    (`CRITICAL_WRONG/C014`, `COST_INCREASE_OVER_10_PERCENT`,
+    `PROMOTION_EVIDENCE_REQUIRED`); Validate, Refresh, Frontend, CodeQL, Sensitive
+    and Windows 3.11/3.12 **passed**. Merge blocked. The trusted report artifact
+    was uploaded on the failing run ([Trusted gate](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52529630312),
+    [CI](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52529635001)).
+  - commit `f281d86` reverted to R0; all eight required checks passed
+    ([Compare](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530095511),
+    [CI](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530099004),
+    [CodeQL](https://github.com/SergeyGer/FallbackVerdict/actions/runs/52530099031)).
+    The PR remains open, unmerged, with an empty net diff.
+  - Earlier R1 commit `13a9778` failed Validate because a helper test assumed R0
+    was active. [PR #10](https://github.com/SergeyGer/FallbackVerdict/pull/10)
+    pinned that test; the rebased R1 commit passes Validate and all
+    non-Compare checks. The final demonstration has only Compare failing.
+- The earlier preview.1 negative control (#3) predates the baseline-pinning fix;
+  Compare failed there too, but Validate also failed on old R0-assuming tests.
+  That observation is why the policy-independent tests and the new demo exist.
 
 ## CODEOWNERS and review
 
-`.github/CODEOWNERS` assigns the evaluator, tests, workflows, config, evidence and
-scripts to `@SergeyGer`. This auto-requests review on sensitive paths. Code-owner
-approval is **not** required by the bootstrap ruleset because GitHub does not
-allow a sole maintainer to approve their own PR; when a second maintainer joins,
-enable `require_code_owner_review` in Protect Main and keep evaluator/workflow
-changes separately reviewed. Until then, the ruleset's required checks are the
-merge gate and the release owner reviews changes manually.
+`.github/CODEOWNERS` assigns evaluator, tests, workflows, config, evidence and
+scripts to `@SergeyGer`. Code-owner approval is not required by the bootstrap
+ruleset because GitHub does not allow a sole maintainer to approve their own PR.
+When a second maintainer joins, enable `require_code_owner_review` and keep
+evaluator/workflow changes separately reviewed. Until then the ruleset's required
+checks are the merge gate; `sensitive-reviewed` documents owner review.
 
 ## Fork safety
 
 - PR workflows use read-only permissions and no secrets.
-- `pull_request` from a fork cannot read `FV_*` or provider keys because none
-  are configured as repository secrets.
-- CodeQL uploads use the workflow's `security-events: write` permission; no
-  provider credentials are involved.
+- `pull_request` from a fork cannot read provider keys because none are repository
+  secrets.
+- The trusted gate checks out only the base SHA; it fetches candidate commits as
+  data, extracts only `config/`, rejects symlinks/links and runs no candidate
+  code. `actions/checkout` v7's guard for fork PR code is a second layer.
 - Do not add a `pull_request_target` workflow that checks out untrusted code.
   The optional capture/refresh workflow must remain manually dispatched on a
-  trusted revision, with provider credentials kept in a protected environment;
-  it is not part of this preview.
+  trusted revision with provider credentials in a protected environment; it is
+  not part of this preview.
 
 ## Local equivalent
 
@@ -170,7 +190,9 @@ merge gate and the release owner reviews changes manually.
 fv verify --bundle examples/four-cases
 fv replay --bundle examples/four-cases --json > report.json   # exit 1 expected
 python scripts/ci_summary.py report.json
-python scripts/check_promotion.py --base-ref <protected-base-sha> --report report.json
+python scripts/trusted_compare.py --base-root . --base-ref <protected-base-sha> \
+  --candidate-config-dir <candidate-tree> --report-dir reports
+python scripts/check_sensitive.py --base-ref <base> --head-ref <head> --labels ""
 python scripts/check_evidence_freshness.py
 .venv/bin/ruff check backend eval tests scripts
 .venv/bin/pytest -q
@@ -178,6 +200,7 @@ cd frontend && npm test && npm run build
 ```
 
 Required checks block merges only because the ruleset enforces them; green
-checks without rules are only advisory. See
-[ADR 0005](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0005-repository-rulesets-and-required-checks.md)
+checks without rules are advisory. See
+[ADR 0005](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0005-repository-rulesets-and-required-checks.md),
+[ADR 0009](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/adr/0009-protected-base-trusted-promotion.md)
 and [Development and contributing](Development-and-Contributing).

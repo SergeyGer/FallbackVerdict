@@ -154,13 +154,30 @@ handling the trade-off, is in the
 Defaults in `config/routes.yaml`:
 
 - idempotency binding: 24 hours
+- cached response body/headers: 24 hours
 - trace history: 7 days
-- terminal outbox events: 7 days
+- delivered outbox events: 7 days; quarantined events: 30 days
+- pending outbox events: survive request deletion and prune until delivered or
+  quarantined
 - local SQLite file mode: 0600; parent directory mode 0700
 
-The worker prunes idempotency/delivered metadata hourly; `fv worker --once` also
-prunes before draining. `requests` older than the trace retention window are
-deleted with cascading attempts/reservations/outbox.
+Cleanup runs on gateway startup and on a periodic task independent of the outbox
+worker; the worker and `fv worker --once` also prune. `requests` older than the
+trace retention window are deleted with their attempts/reservations, but outbox
+events are not cascaded: a pending event remains until delivered or quarantined.
+
+The worker attempts at most five deliveries; a failing event is quarantined and
+is no longer retried automatically. Inspect and requeue it by ID (the `event_id`
+is preserved and no model is recalled):
+
+```bash
+fv outbox
+fv outbox --json
+fv outbox --requeue <EVENT_ID>
+```
+
+A requeue resets the bounded retry budget. The HTTP trace exposes counts through
+readiness/diagnostics; it does not expose event payloads.
 
 Backup while the gateway is stopped or using SQLite's online backup:
 
@@ -201,6 +218,8 @@ behavior is intentional; see
 | `503 UNAVAILABLE` | Validator outage, persistence loss, unavailable adapter, or failed terminal commit; inspect logs/trace; pending intent may be UNKNOWN |
 | `504 DEADLINE_EXCEEDED` | Monotonic deadline spent; do not use late content |
 | Worker not delivering | Subscriber failed or DB unavailable; pending events remain; restart worker; local replay still works |
+| Quarantined outbox event | Five failed delivery attempts; fix the subscriber, then `fv outbox --requeue <EVENT_ID>`; same event ID, no model recall |
+| Response body missing after 24 h | Intentional scrub; trace metadata remains for 7 days |
 
 No read endpoint triggers inference. Health checks should not be used as a
 provider probe. Monitor pending outbox count and UNKNOWN traces local to the host;

@@ -7,14 +7,18 @@ baseline and a candidate policy on the same frozen captures, shows every changed
 answer, separates a runtime safety check from independent correctness, and turns
 a damaging case into a regression test.
 
-**Current preview release:** [v1.0.0-preview.1](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.1) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
+**Current preview release:** [v1.0.0-preview.2](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.2) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
 
 [![FallbackVerdict Studio showing BLOCK and the C014 critical blocker](https://raw.githubusercontent.com/SergeyGer/FallbackVerdict/main/docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
-> **Release status: v1.0.0 preview.** The four-case offline comparison is fully
-> reproducible and blocked as expected. The 120-case real CPU study, optional
-> cloud profile and usability target are **NOT RUN**. Do not read fixture green
-> as a promotion claim. See [Release evidence and status](Release-Evidence-and-Status).
+> **Release status: v1.0.0 preview.2.** The four-case offline comparison is fully
+> reproducible and blocked as expected. A development smoke pilot (complete
+> 144-attempt capture matrix plus a 15-case live subset) ran on real local models
+> and is **BLOCK** on `SAFETY_CONTROL_VIOLATION`. The final 120-case acceptance
+> study, optional cloud profile and usability target are **NOT RUN**. Do not read
+> fixture green or pilot evidence as a promotion claim. See
+> [Release evidence and status](Release-Evidence-and-Status) and the
+> [preview.2 review response](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/compliance-report-preview2.md).
 
 ## Start here
 
@@ -28,9 +32,10 @@ a damaging case into a regression test.
 | [Evaluation methodology](Evaluation-Methodology) | Metrics, gates, verdict precedence and the 120-case study protocol |
 | [Security, privacy and threat model](Security-Privacy-and-Threat-Model) | Trust boundaries, redaction, egress, secrets and residual risk |
 | [Operations and rollback](Operations-and-Rollback) | Keys, restore, rollback, data retention and no-autostart services |
-| [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets) | Workflows, required checks, CodeQL, Dependabot, branch protection |
+| [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets) | Required checks, protected-base Compare, sensitive attestation, CodeQL, Dependabot, branch protection |
 | [Development and contributing](Development-and-Contributing) | Multi-laptop setup, tests, generated artifacts, adding a task |
-| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results and explicit gaps |
+| [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results, the development smoke pilot and explicit gaps |
+| [CPU study methodology](CPU-Study-Methodology) · [Preview.2 review response](Preview-2-Review-Response) | Splits, capture/live protocol, exact gates, findings and evidence |
 | [Decision records](Decision-Records) · [Glossary](Glossary) | Why the boundaries are where they are; terms in one place |
 
 ## Reproduce the decision
@@ -74,7 +79,8 @@ config/                         R0/R1 policies, aliases, prompts, egress allowli
 schemas/                        task/label JSON Schemas and generated OpenAPI
 examples/four-cases/            frozen four-case bundle with checksums and expected report
 frontend/                       React + TypeScript + Vite Studio
-tests/                          191 Python tests across the boundary and fault matrix
+tests/                          240 Python tests across the boundary and fault matrix
+examples/study/                 development smoke pilot (capture matrix + live subset)
 docs/adr/                       decision records and operational reference documents
 deploy/systemd/                 optional on-demand unit with no boot target
 wiki/                           this documentation source

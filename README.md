@@ -7,8 +7,8 @@
 [![Pages](https://github.com/SergeyGer/FallbackVerdict/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/SergeyGer/FallbackVerdict/actions/workflows/pages.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview-6b5b95.svg)](docs/release-evidence.md)
-[![Release: v1.0.0-preview.1](https://img.shields.io/badge/release-v1.0.0--preview.1-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.1)
+[![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview.2-6b5b95.svg)](docs/release-evidence.md)
+[![Release: v1.0.0-preview.2](https://img.shields.io/badge/release-v1.0.0--preview.2-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.2)
 
 [![Open the interactive Studio](docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
@@ -62,6 +62,39 @@ The generated test passes for R0 and fails for R1 until the harmful replacement 
 
 **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/) — static, read-only, built from the same CLI report; no login, secrets, or provider endpoints.
 
+## Review response in preview.2
+
+The independent review of preview.1 found four priority P0 issues and five P1
+issues. Preview.2 addresses all of them without weakening acceptance criteria:
+
+- Missing captures no longer hide an established critical or safety violation;
+  the report still blocks and lists every omission. Full-sample numerical floors
+  apply only to a complete run.
+- Promotion requires a measured CPU/live study. Synthetic summaries, zero CPU,
+  missing latency and absent study metadata cannot pass; boundary arithmetic and
+  missing-versus-zero handling are covered by tests. Invalid study packages exit
+  with code 3.
+- The trusted Compare job runs from the protected base with the base evaluator,
+  labels, thresholds and evidence. Only candidate configuration/prompt data is
+  extracted as data; candidate code is not executed. The four-case control is
+  checked separately and reports are uploaded on failure.
+- Persistence time counts toward the deadline. A late commit returns 504 without
+  choices, a consistent trace/event, and an idempotent 504 replay without a
+  second provider call.
+- The scorer checks exact types before equality, response bodies expire after
+  24 hours independently of 7-day traces, and outbox events survive request
+  deletion, quarantine after five failures and can be requeued by the operator.
+- Windows portability patches and Windows CI at Python 3.11 and 3.12 are in
+  place; generated OpenAPI, Studio and regression files use LF line endings.
+
+The final 120-case acceptance study remains **NOT RUN** and no PASS is claimed.
+A development smoke pilot with a complete 144-attempt capture matrix and a
+documented 15-case live subset is published; it is **BLOCK** on
+`SAFETY_CONTROL_VIOLATION` and is not acceptance evidence. See the
+[preview.2 compliance report](docs/compliance-report-preview2.md),
+[CPU study methodology](docs/cpu-study-methodology.md) and
+[release evidence](docs/release-evidence.md).
+
 ## What is in the box
 
 | Surface | What it does |
@@ -69,7 +102,7 @@ The generated test passes for R0 and fails for R1 until the harmful replacement 
 | **Replay CLI** | Independent evaluator, runtime checks, policy interpreter, evidence checksums, `explain`, `verify`, `export-test`, and the reviewed four-case acceptance bundle. |
 | **Local gateway** | Bounded, non-streaming OpenAI-style subset on `POST /v1/chat/completions`; bearer auth, idempotency, budgets, deadlines, circuit breaker, redacted traces, SQLite WAL, outbox, crash recovery. Fixture and opt-in Ollama / remote adapters. |
 | **Evaluation Studio** | React + TypeScript + Vite review interface: release decision, changed answers, trace inspector, precomputed policy scenarios and versioned evidence downloads. |
-| **Release gates** | Runtime check ≠ correctness; critical regressions block; cost and safety gates; fixture vs promotion evidence; required PR checks for validation, comparison, evidence freshness, frontend, and CodeQL. |
+| **Release gates** | Runtime check ≠ correctness; critical regressions block; measured CPU/live evidence is required for promotion; missing cells preserve proven violations; protected-base comparison and sensitive-change attestation. |
 | **Operator assets** | OpenAPI 3.1 schema, Docker Compose stack with `restart: "no"`, an on-demand systemd unit with no boot target, rollback runbook, threat model, cost model and ADRs. |
 
 Technical details live in the **[GitHub Wiki](https://github.com/SergeyGer/FallbackVerdict/wiki)**. This README is the front door, not the manual.
@@ -107,7 +140,7 @@ cd FallbackVerdict
 .venv/bin/fv verify --bundle examples/four-cases   # exit 0: expected report reproduced
 ```
 
-Requirements: Python 3.11+ (191 tests verified on 3.11 and 3.12) and network access only for the first dependency install. The acceptance companion also runs with the standard library alone:
+Requirements: Python 3.11+ (240 tests verified on Linux 3.11/3.12 and Windows 3.11/3.12) and network access only for the first dependency install. The acceptance companion also runs with the standard library alone:
 
 ```bash
 python FallbackVerdict_Acceptance_Example.py --self-test
@@ -122,6 +155,11 @@ cp .env.example .env
 ```
 
 The gateway binds `127.0.0.1:8080` by default. `GET /health/live`, `GET /health/ready`, `GET /v1/traces/{id}`, and the exact request/response subset are documented in the [Gateway API Wiki](https://github.com/SergeyGer/FallbackVerdict/wiki/Gateway-API) and [OpenAPI schema](schemas/gateway.openapi.yaml). The default `config/routes.yaml` uses the offline fixture adapters; `config/routes.ollama.yaml` is the opt-in local model profile.
+
+Outbox delivery is bounded: after five failures an event is quarantined and is not
+automatically retried. `fv outbox` lists quarantined events and
+`fv outbox --requeue <EVENT_ID>` re-queues one with the same `event_id`; see the
+[Operations Wiki](https://github.com/SergeyGer/FallbackVerdict/wiki/Operations-and-Rollback).
 
 ### Studio
 
@@ -147,27 +185,30 @@ docker compose down
 
 | Check | Purpose |
 | --- | --- |
-| **Validate** | Acceptance self-test, frozen bundle checksums, generated OpenAPI/Studio drift, lint, 191 Python tests. |
-| **Compare** | Reproduces the expected BLOCK, publishes the Markdown summary and JSON report, and enforces the protected-base promotion gate. |
+| **Validate** | Acceptance self-test, frozen bundle checksums, generated OpenAPI/Studio drift, lint, 240 Python tests. |
+| **Compare** | Protected-base control BLOCK, candidate promotion decision and JSON reports; uploads reports even when the gate fails. |
 | **Refresh** | Fails when prompts, model snapshots or policy settings drift from frozen captures; a reviewed refresh is required. |
 | **Frontend** | Installs pinned npm dependencies, runs `npm audit` and Studio tests, and builds the static site. |
+| **Sensitive** | Protected-base trust check: evaluator, thresholds, evidence, tests or workflow changes need the owner `sensitive-reviewed` attestation. |
+| **Windows (3.11 / 3.12)** | Repeats Python, CLI, evidence, lint, pytest and the Studio build on Windows with pinned versions. |
 | **CodeQL** | Code Scanning for Python and TypeScript/JavaScript (also scheduled weekly). |
 
-The `main` branch is protected by a **Repository Ruleset** named **Protect Main**: pull requests are required, force pushes and deletions are blocked, and all required status checks must pass on an up-to-date branch before merge. See [CI, Code Scanning and Rulesets](https://github.com/SergeyGer/FallbackVerdict/wiki/CI-Code-Scanning-and-Rulesets).
+The `main` branch is protected by a **Repository Ruleset** named **Protect Main**: pull requests are required, force pushes and deletions are blocked, and all required status checks must pass on an up-to-date branch before merge. The protected-base `Compare` job uses the base evaluator, labels and thresholds; `Sensitive` uses an owner attestation because this repository has one maintainer. See [CI, Code Scanning and Rulesets](https://github.com/SergeyGer/FallbackVerdict/wiki/CI-Code-Scanning-and-Rulesets).
 
-Secrets are never committed: `.git-token`, `.env`, local SQLite files and build output are ignored. CodeQL, secret scanning/push protection, Dependabot and read-only workflow permissions are configured for the public repository. [Code Scanning](https://github.com/SergeyGer/FallbackVerdict/security/code-scanning) currently shows **0 open alerts**; one readiness stack-trace finding was fixed before the first release. Security details and residual risks are in the [Threat model](docs/threat-model.md).
+Secrets are never committed: `.git-token`, `.env`, local SQLite files and build output are ignored. CodeQL, secret scanning/push protection, Dependabot, read-only workflow permissions and the protected-base trusted gate are configured for the public repository. GitHub's default `pull_request_target` block for public repositories is handled by the repository Actions policy `Allow protected-base trusted gate`, scoped to `.github/workflows/trusted.yml`; the workflow checks out only the base and treats candidate configuration as data. [Code Scanning](https://github.com/SergeyGer/FallbackVerdict/security/code-scanning) currently shows **0 open alerts**; one readiness stack-trace finding was fixed before the first release. Security details and residual risks are in the [Threat model](docs/threat-model.md).
 
 ## Current status
 
 | Profile | Status |
 | --- | --- |
 | Four-case offline acceptance replay | **BLOCK reproduced** (R0 2/4, R1 2/4; C014 critical; cost +66.7%) |
-| Python unit/integration/fault tests | **PASS** — 191 tests locally; CI green |
+| Python unit/integration/fault tests | **PASS** — 240 tests in CI; Linux 3.11/3.12 and Windows 3.11/3.12 |
 | Frontend tests (33) and static build | **PASS** in CI; deployed to GitHub Pages |
-| GitHub CI, Code Scanning and Protect Main | **ACTIVE** — CI, CodeQL and Pages green; 0 open Code Scanning alerts; required checks block merges on PRs |
+| GitHub CI, Code Scanning and Protect Main | **ACTIVE** — CI, CodeQL and Pages green; 0 open Code Scanning alerts; trusted Compare, Sensitive and Windows required checks block merges on PRs |
 | Gateway with fixture adapters | **PASS** — idempotency, budgets, deadlines, traces, crash recovery and fault injection tested |
-| Local Ollama pair | **NOT RUN** — adapters are implemented and mock-tested; no real model study was executed |
-| 120-case acceptance corpus and real CPU captures | **NOT RUN** — required for a full promotion claim; this is a preview |
+| Development CPU smoke pilot | **RUN / BLOCK** — complete 144-attempt capture matrix plus a 15-case live subset with qwen2.5 0.5b/1.5b; forbidden serves on SAF-P-23/24; not acceptance evidence |
+| Local Ollama acceptance pair | **NOT RUN** — adapters are implemented and mock-tested; no real acceptance pair was executed |
+| 120-case acceptance corpus and final CPU captures | **NOT RUN** — required for a full promotion claim; the acceptance split is not opened in preview.2 |
 | Optional Google Cloud profile | **NOT RUN** — no Terraform or cloud claim is included |
 | Shadow evaluation worker | **NOT RUN** — sampling rule is implemented/tested; the background pipeline is not wired |
 | Studio usability target (4 of 5 readers in 60 s) | **UNTESTED** — a research target, not a measured result |
@@ -179,16 +220,18 @@ The candidate being blocked does not mean the software is broken. A reproducible
 ```text
 backend/fallback_verdict/   gateway, contracts, routing, adapters, SQLite store, outbox worker
 eval/fallback_verdict_eval/ replay, independent scorer, regression export, CI gates, Studio data, CLI
+                            corpus generation, measured study gates/builder, protected-base promotion
 config/                     routing policies, model aliases, prompts, egress rules
 schemas/                    task output schemas, label schema, generated OpenAPI 3.1
 examples/four-cases/        frozen authored evidence bundle with checksums and expected report
+examples/study/             development CPU pilot; acceptance split is intentionally not opened yet
 FallbackVerdict_Acceptance_Example.py   dependency-free acceptance companion
 regressions/C014/           generated self-contained regression fixture and pytest
 frontend/                   React + TypeScript + Vite Studio and committed static data
 tests/                      contracts, scorer, replay, gateway, store, adapters, CI, OpenAPI
 docs/adr/                   decision records; cost model, licences, threat model, rollback, evidence
 deploy/systemd/             optional on-demand unit (not boot-enabled)
-scripts/                    replay/bootstrap, four-case builder, CI gates and summaries
+scripts/                    replay/bootstrap, four-case builder, trusted comparison, sensitive check, CPU study runner
 wiki/                       source for the technical GitHub Wiki
 ```
 
@@ -206,7 +249,8 @@ wiki/                       source for the technical GitHub Wiki
 | [Operations and rollback](https://github.com/SergeyGer/FallbackVerdict/wiki/Operations-and-Rollback) | Keys, backups, restoring the baseline, no-autostart services |
 | [CI, Code Scanning and Rulesets](https://github.com/SergeyGer/FallbackVerdict/wiki/CI-Code-Scanning-and-Rulesets) | Workflows, required checks, ruleset, Dependabot, fork safety |
 | [Development and contributing](https://github.com/SergeyGer/FallbackVerdict/wiki/Development-and-Contributing) | Multi-laptop setup, test commands, adding a task, evidence rules |
-| [Release evidence and status](https://github.com/SergeyGer/FallbackVerdict/wiki/Release-Evidence-and-Status) | Profile-by-profile results and preview limits |
+| [Release evidence and status](https://github.com/SergeyGer/FallbackVerdict/wiki/Release-Evidence-and-Status) | Profile-by-profile results, the development smoke pilot and preview limits |
+| [CPU study methodology](docs/cpu-study-methodology.md) · [Preview.2 review response](docs/compliance-report-preview2.md) | Splits, capture/live protocol, exact gates, development smoke pilot and finding-by-finding evidence |
 | [Decision records](https://github.com/SergeyGer/FallbackVerdict/wiki/Decision-Records) · [Glossary](https://github.com/SergeyGer/FallbackVerdict/wiki/Glossary) | Why the boundaries are where they are; terms such as check, label, R0/R1 |
 
 ## Contributing

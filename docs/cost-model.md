@@ -65,5 +65,11 @@ Local Ollama pricing is zero in the gateway (`local-cpu-v1`), but CPU seconds
 are an operating cost. A live CPU study must report process CPU seconds per
 useful answer separately from simulated or paid microdollars. Shadow, judge and
 benchmark collection are accounted separately and never borrow foreground
-budget. The real CPU study is **NOT RUN** for this preview; see
-[Release evidence](release-evidence.md) and the Wiki.
+budget. The promotion efficiency gate uses live CPU per useful answer
+(≤ 110% of R0), not the fixture's µ$ cost.
+
+The preview.2 development smoke pilot measured gateway plus Ollama process CPU
+on a 12-vCPU host, with a complete capture matrix and a 15-case live subset. It is
+BLOCK on a safety control and is not acceptance evidence. The final 120-case CPU
+study is **NOT RUN**; see [Release evidence](release-evidence.md) and
+[CPU study methodology](cpu-study-methodology.md).

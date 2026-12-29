@@ -2,8 +2,8 @@
 
 ## Supported toolchain
 
-- Python **3.11+** (CI uses 3.12; all runtime and dev dependencies are pinned in
-  `pyproject.toml`).
+- Python **3.11+** (CI uses Linux 3.12 and Windows 3.11/3.12; the suite also runs
+  in a Linux 3.11 container; dependencies are pinned in `pyproject.toml`).
 - Node.js **22** for the React/Vite Studio (`frontend/package-lock.json` pinned).
 - Docker with Compose v2 for the container path (optional).
 
@@ -29,7 +29,8 @@ cp .env.example .env
 ```
 
 On Windows use `scripts/replay.ps1` and `python -m ...` / `npm` commands from a
-PowerShell prompt. Docker Compose or the VS Code Dev Container
+PowerShell prompt. Windows 3.11 and 3.12 CI covers the same Python checks and the
+Studio build. Docker Compose or the VS Code Dev Container
 (`.devcontainer/devcontainer.json`) are the most reproducible cross-laptop options.
 
 ## Everyday commands
@@ -39,6 +40,7 @@ PowerShell prompt. Docker Compose or the VS Code Dev Container
 .venv/bin/fv verify --bundle examples/four-cases
 .venv/bin/fv explain --bundle examples/four-cases --case C014
 .venv/bin/fv export-test --bundle examples/four-cases --case C014 --out regressions
+.venv/bin/fv verify --bundle examples/study/development-pilot
 .venv/bin/ruff check backend eval tests scripts
 .venv/bin/pytest -q
 cd frontend && npm test && npm run build
@@ -63,6 +65,7 @@ python FallbackVerdict_Acceptance_Example.py --self-test
 | `examples/four-cases/expected_report.json`, `checksums.sha256` | `python scripts/build_four_cases.py` | `fv verify`, Validate |
 | `frontend/public/data/**` | `fv studio-data --out frontend/public/data` | Validate, Pages, `--check` |
 | `regressions/C014/` | `fv export-test ...` | Tests and review |
+| `examples/study/development-pilot/` | `scripts/run_cpu_study.py run --split development ...` | `tests/test_development_pilot.py`, `fv verify` |
 
 Do not hand-edit generated artifacts. If prompts/models/policy snapshots change,
 the Refresh job (`scripts/check_evidence_freshness.py`) fails until the frozen
@@ -79,8 +82,11 @@ captures; an authored fixture cannot silently inherit new provenance.
 5. Explain in the PR what changed and why labels were not weakened.
 
 For a real model study, follow the full capture protocol in
-[Evaluation methodology](Evaluation-Methodology); do not edit fixture labels to
-fit a candidate.
+[Evaluation methodology](Evaluation-Methodology) and
+[CPU study methodology](https://github.com/SergeyGer/FallbackVerdict/blob/main/docs/cpu-study-methodology.md);
+do not edit fixture labels to fit a candidate. The preview.2 development smoke
+pilot is a complete capture matrix plus a documented live subset; it is not
+acceptance evidence. The acceptance split is intentionally not generated or run.
 
 ## Extending the system
 
@@ -110,16 +116,23 @@ synthetic catalogue gate. Never add a client-selected endpoint.
 ## Git workflow and review rules
 
 - Work on a branch, open a pull request into `main`, and keep the PR focused.
-- `main` is protected by the **Protect Main** ruleset; required checks must pass
-  on an up-to-date branch. Direct pushes, force pushes and deletion are blocked.
+- `main` is protected by the **Protect Main** ruleset; required checks are
+  Validate, Compare, Refresh, Frontend, CodeQL, Sensitive, Windows (3.11) and
+  Windows (3.12). Direct pushes, force pushes and deletion are blocked; the
+  ruleset has no bypass actors.
 - CODEOWNERS assigns evaluator, tests, workflows, config and evidence paths to
   `@SergeyGer`. With one maintainer, code-owner approval is not required at
   bootstrap; enable that review requirement when a second maintainer joins.
-- A data-only PR must not weaken tests, labels, checks, thresholds or workflows.
-  Keep a restrictive evidence fix in the same PR as the candidate change only
-  when the change is legitimate and explained.
-- A PR that changes `active_policy` must earn a full `PASS` from the Compare
-  promotion guard; a fixture BLOCK never authorizes promotion.
+- A policy PR should change only `config/`. The trusted Compare extracts its
+  config as data and runs the protected-base evaluator; candidate code/tests are
+  not used for promotion.
+- Evaluator, thresholds, evidence, tests, schemas or workflow changes require the
+  owner `sensitive-reviewed` label (self-attestation for one maintainer).
+- A PR that changes `active_policy` must earn a full measured `PASS` from the
+  protected-base Compare job. A fixture BLOCK, a development pilot, synthetic
+  control or missing acceptance evidence never authorizes promotion.
+- Add/reproduce a failing case before changing a rule; keep the historical
+  negative fixture intact. Do not edit tests to make a policy promotion pass.
 - Never commit `.git-token`, `.env`, provider keys, captured customer data or
   local SQLite files. Use synthetic fixtures or review a redacted capture.
 

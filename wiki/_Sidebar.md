@@ -12,6 +12,8 @@
 - [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets)
 - [Development and contributing](Development-and-Contributing)
 - [Release evidence and status](Release-Evidence-and-Status)
+- [Preview.2 review response](Preview-2-Review-Response)
+- [CPU study methodology](CPU-Study-Methodology)
 - [Decision records](Decision-Records)
 - [Glossary](Glossary)
 
