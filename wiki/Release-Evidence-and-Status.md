@@ -1,5 +1,13 @@
 # FallbackVerdict release evidence — preview.4
 
+> **Update (2026-12-30):** the final acceptance run and the separate RULES_ONLY
+> extension are complete. R0/R1 frozen verdict **BLOCK** (`EFFICIENCY_GATE`,
+> `NO_BENEFIT`); R1 not promoted; R0 active; RULES_ONLY **120/120 useful, 0
+> wrong, 24/24 safety, 0 LLM calls**; no stable `v1.0.0`; human review pending.
+> See the [final acceptance report](final-acceptance-report.md). The preview.4
+> release evidence below is the historical record at the tag.
+
+
 **Version:** `v1.0.0-preview.4` (prerelease; **not** stable `v1.0.0`) ·
 **Date:** 2026-12-30
 **Stage:** Acceptance Readiness · **Harness / `fv --version`:** `1.0.0b4` ·
