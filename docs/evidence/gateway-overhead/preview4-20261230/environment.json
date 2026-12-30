@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "scripts/run_gateway_overhead.py",
+    "--config",
+    "config/routes.gateway-overhead.yaml",
+    "--out",
+    "var/overhead/preview4-20261230",
+    "--worker-modes",
+    "online,offline",
+    "--warmups",
+    "100",
+    "--requests",
+    "1000",
+    "--concurrency",
+    "8",
+    "--run-id",
+    "preview4-gateway-overhead-20261230"
+  ],
+  "commit": "0c8a5d1732b5cce43158082cdd22da22c6639872",
+  "config": "config/routes.gateway-overhead.yaml",
+  "config_sha256": "e259cfb0700fb9bd3c1b173c889f07279deeb1984ece6744664ccf384cdab41d",
+  "cpu_model": "AMD EPYC Processor (with IBPB)",
+  "dirty": false,
+  "fixture_source_id": "OVH-001",
+  "fixture_source_sha256": "454770b7f9db46c534f25828e8b953058f8e243c06db64adf063d373080fbd2c",
+  "hostname": "vmd217536",
+  "httpx": "0.29.0",
+  "limits": {
+    "cgroup": "0::/system.slice/fv-overhead-preview4-1798628468.scope",
+    "cpu.max": "400000 100000",
+    "cpus_allowed_list": "0-11",
+    "cpuset.cpus.effective": "0-11",
+    "memory.max": "8589934592",
+    "memory.swap.max": "0"
+  },
+  "memory_total_bytes": 50514505728,
+  "model_time_ms": 0,
+  "nproc": 12,
+  "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "run_started_at": "2026-12-30T11:01:08.726354Z"
+}
