@@ -59,14 +59,14 @@ bypass remains documented; the current ruleset has no bypass actors.
   [`docs/evidence/gateway-overhead/preview4-20261230/`](evidence/gateway-overhead/preview4-20261230/).
 - **Final acceptance preparation:** private 128-bit seed (commitment only
   published); closed 144-case corpus (120 answerable + 24 safety, 24 critical);
-  commitment `0805b2e5...` binding code `6128918`/code tree, P/F model digests,
+  commitment `c521264b...` binding code `a703459`/code tree, P/F model digests,
   config/prompts/policies, host, thresholds, bootstrap and labels; pre-model
   preflight verifies everything before the first model call; final run not
   started. See [readiness](preview4-acceptance-readiness.md) and
   [final plan](preview4-acceptance-plan.md).
 - **Independent label review:** two separate independent **automated**
   reviewers; **144 agree / 0 disagree**, both approved, 0 unresolved; review
-  record `0c8d6a5d...`; raw artifacts private. **No human independent reviewer
+  record `635ed6b4...`; raw artifacts private. **No human independent reviewer
   participated** (`human_reviewer_count: 0`); not a human review claim. Owner
   must decide whether human review is additionally required before stable.
 - **Demo video:** 60 s, 1920x1080, captions + local ambient bed, no voiceover;
