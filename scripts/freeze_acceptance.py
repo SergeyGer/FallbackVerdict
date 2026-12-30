@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from fallback_verdict.policy import PolicyRegistry
@@ -55,7 +56,17 @@ def _verify(
     corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
     seed = _read_seed(seed_file) if seed_file is not None else None
     config_path = (ROOT / (config or commitment.get("config_path", DEFAULT_CONFIG))).resolve()
-    registry = PolicyRegistry(config_path) if config_path.is_file() else None
+    registry = None
+    if config_path.is_file():
+        # Use the commitment's actual model revisions for the policy digest
+        # check; the final-run preflight separately validates live /api/tags.
+        tags = commitment.get("model_tags", {})
+        digests = commitment.get("model_digests", {})
+        os.environ["FV_PRIMARY_MODEL"] = str(tags.get("P", ""))
+        os.environ["FV_PRIMARY_MODEL_REVISION"] = str(digests.get("P", ""))
+        os.environ["FV_FALLBACK_MODEL"] = str(tags.get("F", ""))
+        os.environ["FV_FALLBACK_MODEL_REVISION"] = str(digests.get("F", ""))
+        registry = PolicyRegistry(config_path)
     errors = validate_commitment_static(
         commitment,
         corpus,

@@ -229,7 +229,25 @@ def build_commitment(
     code_commit, code_dirty = git_state(repo)
     if purpose == "final" and code_dirty:
         raise SystemExit("final acceptance commitment requires a clean git worktree")
-    registry = PolicyRegistry(config_path)
+    # The policy digest binds the actual model revisions (the same values the
+    # final acceptance run sets before creating its PolicyRegistry).  Do not
+    # silently bind only the tag defaults.
+    model_env = {
+        "FV_PRIMARY_MODEL": primary_model,
+        "FV_PRIMARY_MODEL_REVISION": model_digests[primary_model],
+        "FV_FALLBACK_MODEL": fallback_model,
+        "FV_FALLBACK_MODEL_REVISION": model_digests[fallback_model],
+    }
+    previous_model_env = {key: os.environ.get(key) for key in model_env}
+    os.environ.update(model_env)
+    try:
+        registry = PolicyRegistry(config_path)
+    finally:
+        for key, value in previous_model_env.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
     if primary_model != registry.config.providers["local_p"].model or fallback_model != registry.config.providers["local_f"].model:
         raise ValueError("primary/fallback tags must match the selected study config's local_p/local_f models")
     r0 = registry.snapshot("R0")

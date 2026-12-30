@@ -798,6 +798,15 @@ def _acceptance_preflight(args: argparse.Namespace, repo: Path, config_path: Pat
         raise SystemExit("acceptance preflight refused: primary model tag does not match the commitment")
     if args.fallback_model != commitment.get("model_tags", {}).get("F"):
         raise SystemExit("acceptance preflight refused: fallback model tag does not match the commitment")
+    # Policy digests bind the actual model revisions.  Set the committed
+    # revision values before constructing the registry; actual /api/tags values
+    # are checked immediately after the static preflight, before any dispatch.
+    _set_model_env(
+        args.primary_model,
+        args.fallback_model,
+        commitment["model_digests"]["P"],
+        commitment["model_digests"]["F"],
+    )
     registry = PolicyRegistry(config_path)
     errors = validate_review_record(review, corpus, commitment_sha256=commitment_sha)
     errors += validate_commitment_static(
