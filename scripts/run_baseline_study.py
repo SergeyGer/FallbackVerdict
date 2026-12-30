@@ -59,9 +59,10 @@ def _conditions_digest(
     code_dirty: bool,
     model_revisions: dict[str, str],
     policy_digests: dict[str, str],
+    policies: tuple[str, ...],
 ) -> str:
     payload = {
-        "runner_revision": "fallback-verdict-baseline-runner-v2",
+        "runner_revision": "fallback-verdict-baseline-runner-v3",
         "harness_version": runner.HARNESS_VERSION,
         "source_study_sha256": full_study_sha256,
         "config_profile": BASELINE_CONFIG,
@@ -71,7 +72,7 @@ def _conditions_digest(
         "code_dirty": code_dirty,
         "model_revisions": model_revisions,
         "policy_digests": policy_digests,
-        "selection": {"cases": "all_development", "policies": list(ALL_POLICIES)},
+        "selection": {"cases": "all_development", "policies": list(policies)},
     }
     return runner._sha256_bytes(runner.canonical_json(payload).encode("utf-8"))
 
@@ -283,6 +284,11 @@ def _run(args: argparse.Namespace) -> int:
     if digests[primary] != full_primary_revision or digests[fallback] != full_fallback_revision:
         raise SystemExit("actual Ollama digests no longer match the frozen full study")
     runner._set_model_env(primary, fallback, digests[primary], digests[fallback])
+    requested = tuple(item.strip() for item in args.policies.split(",") if item.strip())
+    unknown_policies = [item for item in requested if item not in ALL_POLICIES]
+    if not requested or unknown_policies:
+        raise SystemExit(f"--policies must select from {', '.join(ALL_POLICIES)}")
+    run_policies = requested
     config_path = (ROOT / args.config).resolve()
     registry = PolicyRegistry(config_path)
     for policy_id in ("R0", "R1"):
@@ -316,6 +322,7 @@ def _run(args: argparse.Namespace) -> int:
         code_dirty=code_dirty,
         model_revisions={"P": digests[primary], "F": digests[fallback]},
         policy_digests=policy_digests,
+        policies=run_policies,
     )
     run_id = args.run_id or f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
     if not all(character.isalnum() or character in "._-" for character in run_id):
@@ -356,9 +363,9 @@ def _run(args: argparse.Namespace) -> int:
             },
         )
     rows = _load_json(work_dir / "rows.json", []) if resuming else []
-    rows = [row for row in rows if row["policy_id"] in ALL_POLICIES]
+    rows = [row for row in rows if row["policy_id"] in run_policies]
     ollama_pid = args.ollama_pid or runner._find_ollama_pid()
-    for offset, policy_id in enumerate(ALL_POLICIES):
+    for offset, policy_id in enumerate(run_policies):
         rows = _run_policy(
             policy_id=policy_id,
             registry=registry,
@@ -393,11 +400,11 @@ def _run(args: argparse.Namespace) -> int:
             raise SystemExit(f"baseline policy snapshot changed after run: {policy_id}")
     metrics_bundle = MetricsBundle(snapshots)
     rows_by_policy: dict[str, list[dict[str, Any]]] = {
-        policy_id: [row for row in rows if row["policy_id"] == policy_id] for policy_id in ALL_POLICIES
+        policy_id: [row for row in rows if row["policy_id"] == policy_id] for policy_id in run_policies
     }
     metrics = {
         policy_id: _metrics(rows_by_policy[policy_id], bundle=metrics_bundle, policy_id=policy_id)
-        for policy_id in ALL_POLICIES
+        for policy_id in run_policies
     }
     descriptions = {
         "R0": "Base policy measured live in this ladder: transport/schema/citation fallback, no soft trigger",
@@ -409,7 +416,7 @@ def _run(args: argparse.Namespace) -> int:
         "RULES_ONLY": "Deterministic extractor only; no LLM call, explicit abstention on ambiguity",
     }
     summary = {
-        policy_id: _summary(metrics[policy_id], descriptions[policy_id]) for policy_id in ALL_POLICIES
+        policy_id: _summary(metrics[policy_id], descriptions[policy_id]) for policy_id in run_policies
     }
     out_dir = Path(args.out).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -430,7 +437,7 @@ def _run(args: argparse.Namespace) -> int:
             "F": {"model": fallback, "revision": digests[fallback]},
         },
         "measurement": {
-            "method": "fresh all-policy live ladder (R0, R1, P_ONLY, F_ONLY, TRANSPORT_ONLY, TRANSPORT_SCHEMA, RULES_ONLY) measured sequentially on the same CPU host; frozen full study supplies corpus/labels/snapshots only",
+            "method": "live development baseline rows measured sequentially on the same CPU host; frozen full study supplies corpus/labels/snapshots only",
             "cpu_method": "sum of /proc utime+stime for the selected gateway, ollama serve and helper processes",
             "warmup_requests_per_policy": len(runner.WARMUP_EXAMPLES),
             "warmup_examples": [
@@ -442,9 +449,9 @@ def _run(args: argparse.Namespace) -> int:
             "full_study_live_requests": 0,
             "baseline_live_requests": len(rows),
             "total_live_requests_referenced": len(rows),
-            "note": "All seven policies are measured live in this ladder. Historical full-study and preview.3 baseline rows are preserved separately and are not copied here; RULES_ONLY makes no model call.",
+            "note": "Rows are newly measured under the selected policies; historical full-study and preview.3 baseline rows are preserved separately and are not copied here. RULES_ONLY makes no model call.",
         },
-        "policies": {policy_id: registry.snapshot(policy_id).to_dict() for policy_id in ALL_POLICIES},
+        "policies": {policy_id: registry.snapshot(policy_id).to_dict() for policy_id in run_policies},
         "summary": summary,
         "metrics": metrics,
         "rows": rows_by_policy,
@@ -454,7 +461,7 @@ def _run(args: argparse.Namespace) -> int:
         f"{_sha256_file(out_dir / 'baselines.json')}  baselines.json\n", encoding="utf-8"
     )
     print(f"Wrote {out_dir / 'baselines.json'} ({len(rows)} new baseline live rows)")
-    for policy_id in ALL_POLICIES:
+    for policy_id in run_policies:
         item = summary[policy_id]
         print(
             f"{policy_id}: useful={item['useful']}/48 fallback={item['fallback_calls']} "
@@ -475,6 +482,7 @@ def main() -> int:
     parser.add_argument("--port-base", type=int, default=18190)
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--policies", default=",".join(ALL_POLICIES), help="Comma-separated policy ids to run live.")
     args = parser.parse_args()
     return _run(args)
 
