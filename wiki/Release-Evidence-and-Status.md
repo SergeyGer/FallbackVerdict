@@ -1,156 +1,105 @@
-# FallbackVerdict release evidence — preview.3
+# FallbackVerdict release evidence — preview.4
 
-**Version:** `v1.0.0-preview.3` (prerelease; **not** stable `v1.0.0`) ·
-**Date:** 2026-12-29
-**Harness / `fv --version`:** `1.0.0b3` · **Studio package:** `1.0.0-preview.3` · **Docker image:** `1.0.0b3` · **Study schema:** `1.1` · **Corpus generator:** `fallback-verdict-corpus-v2`
-**PR:** [#12](https://github.com/SergeyGer/FallbackVerdict/pull/12) · **Merge commit:** the squash merge of PR #12 on `main` · **Tag:** `v1.0.0-preview.3`
-**Active policy:** R0. The default `config/routes.yaml` keeps the protected
-preview.2 **v1** prompts; the v2 prompts and 1.5B/3B pair are the opt-in study
-profile. R1 is not promoted. **Final 120+24 acceptance split: NOT RUN; no final
-seed/corpus; no acceptance model run.**
+**Version:** `v1.0.0-preview.4` (prerelease; **not** stable `v1.0.0`) ·
+**Date:** 2026-12-30
+**Stage:** Acceptance Readiness · **Harness / `fv --version`:** `1.0.0b4` ·
+**Studio:** `1.0.0-preview.4` · **Docker:** `1.0.0b4` · **Study schema:** `1.1` ·
+**Generator:** `fallback-verdict-corpus-v2`
+**PR / tag / release:** the preview.4 pull request on `main`; tag
+`v1.0.0-preview.4`; prerelease (`make_latest` not set). The final acceptance
+**model run is not started**; no final corpus is public; R0 active; R1 not
+promoted; v2 stays the study profile.
+**Active default:** `config/routes.yaml` R0 with protected v1 prompts and v1
+four-case evidence. v2 (`routes.ollama`/`routes.baselines`) is the opt-in study
+profile.
 
 ## Release gates
 
 | Gate | Result |
 | --- | --- |
-| Four-case control | **BLOCK as designed** (`CRITICAL_WRONG/C014`, `COST_INCREASE_OVER_10_PERCENT`) |
-| Preview.2 development pilot | **BLOCK** (`SAFETY_CONTROL_VIOLATION`; preserved, not recomputed) |
-| Preview.3 full development study | **INCONCLUSIVE** (`PROMOTION_EVIDENCE_REQUIRED`); development/tuning, not acceptance |
-| Safety (24 controls) | **24/24** R0 and R1, capture and live; 0 forbidden, 0 late, 0 wrong, 0 missing; all 48 live safety requests precheck-abstained |
-| R1 promotion | **Not promoted**; R1 would fail relative usefulness, benefit and efficiency on this live comparison |
-| Final acceptance | **Not run**; M3 remains partial |
-| Stable `v1.0.0` | **Not published**; independent second review, video and remaining M3/M4 items are still required |
+| Four-case control | **BLOCK as designed** (`CRITICAL_WRONG/C014`, `COST_INCREASE_OVER_10_PERCENT`), harness `1.0.0b4` |
+| Preview.2 pilot (historical) | **BLOCK** `SAFETY_CONTROL_VIOLATION`; preserved, not recomputed |
+| Preview.3 full development study | **INCONCLUSIVE** (`PROMOTION_EVIDENCE_REQUIRED`); 144 capture + 144 live; preserved |
+| Rules-only baseline (preview.4) | **RUN** — 48/48 useful, 0 wrong, 24/24 safety, 0 LLM calls, p95 20 ms, 350 ms CPU total |
+| Gateway overhead (§13) | **PASS** — validation p95 0.029 ms; gateway p95 75.052 ms online / 80.937 ms offline; 0 errors |
+| Final acceptance | **PREPARED, NOT RUN** — private seed/corpus, commitment, two-reviewer automated label review, pre-model preflight; final model calls require owner confirmation |
+| Safety (24 controls) | **24/24** R0/R1 capture and live in preview.3; 24/24 RULES_ONLY and all baselines in preview.4; 0 forbidden/late/wrong/missing |
+| R1 promotion | **Not promoted**; negative result allowed and not a stable blocker |
+| Stable `v1.0.0` | **Not published**; human independent review decision and final acceptance still open |
 
-## Preview.3 full development study
+## Security
 
-Run `preview3-full-20261229c`; code `4efed04`; P `qwen2.5:1.5b-instruct`
-(digest `65ec0654…`), F `qwen2.5:3b-instruct-q4_K_M` (digest `357c53fb…`);
-prompt v2; `max_output_tokens: 128`; 48 answerable + 24 legacy safety controls.
-144/144 direct P/F captures returned HTTP 200; 144 R0/R1 live requests.
-Safety 24/24 both policies in both series. Full report:
-[`docs/preview3-development-report.md`](preview3-development-report.md).
+All **48** open secret-scanning alerts (GoCardless Live Access Token) were
+individually verified as synthetic safety-row `request_id` values from the
+historical preview.3 development run and closed as **false positive**. Audit:
+[`docs/evidence/security-alerts/`](evidence/security-alerts/README.md), 48 alert
+entries, 96 locations checked; no GoCardless account/credential/service involved;
+historical files/checksums unchanged. Current: **0 open secret-scanning, 0
+CodeQL, 0 Dependabot**; secret scanning and push protection enabled. Future
+live request IDs are `req-...` (baseline `req-base-...`); the legacy `live-...`
+prefix is not used by new runs. No GitHub ruleset, event policy or acceptance
+threshold was weakened; PR #9 remains open/unmerged; PR #8's one-time bootstrap
+bypass remains documented; the current ruleset has no bypass actors.
 
-| Measure | R0 | R1 |
-| --- | ---: | ---: |
-| Capture useful /48 | 44 | 42 |
-| Live useful /48 | 45 | 43 |
-| Live p95 main (ms), n=48 | 26,461 | 19,479 |
-| Live CPU main (ms) | 3,414,290 | 3,879,610 |
-| Live CPU per useful (ms) | 75,873.11 | 90,223.49 |
-| Live fallback calls | 7 | 18 |
-| Safety (capture/live) | 24/24, 24/24 | 24/24, 24/24 |
-| Capture / live losses | — | 2 / 3 |
-| Capture / live gains | — | 0 / 1 |
+## Preview.4 results
 
-R1's soft trigger fires on 12/48 answerable development cases in capture replay
-(3 payment families); live R1 fallback is 18 vs R0 7 (13 fallback delta), live
-route changes 17 vs capture 12. Live gains/losses: 1/3; replay-vs-live differs on
-5 cases per policy. Primary-correct capture count 43/48 (5 wrong), R0 both-model
-calls 7, R0 served-correct 41. R1 is worse than R0 in useful answers and CPU,
-despite lower p95; no promotion. The full development verdict is INCONCLUSIVE by
-role; this is not acceptance evidence.
+- **Rules-only:** 72 development rows, 48/48 useful, 0 wrong, 24/24 safety, 0
+  model calls, p95 20 ms, CPU/useful 7.29 ms, 350 ms CPU total. Comparison:
+  R0 45, R1 43, P_ONLY 43, F_ONLY 39, TRANSPORT_ONLY 43, TRANSPORT_SCHEMA 43.
+  No model call was justified by correctness on this development set;
+  rules-only is recommended for those well-specified tasks. R0 remains active
+  by owner decision. Raw:
+  [`examples/study/development-preview4-rules-only/`](../examples/study/development-preview4-rules-only/baselines.json).
+- **Gateway overhead:** 100 warm-ups + 1000 timed fixture requests/mode at
+  concurrency 8, 2048-byte input, 100% local CPU under
+  `CPUQuota=400%`/`MemoryMax=8G`/`MemorySwapMax=0`. Validation p95 0.029 ms
+  both modes; gateway p50/p95/p99 39.172/75.052/114.203 ms online and
+  35.599/80.937/115.520 ms offline; 0 errors; outbox 1100 delivered online /
+  1100 pending offline. Raw/environment:
+  [`docs/evidence/gateway-overhead/preview4-20261230/`](evidence/gateway-overhead/preview4-20261230/).
+- **Final acceptance preparation:** private 128-bit seed (commitment only
+  published); closed 144-case corpus (120 answerable + 24 safety, 24 critical);
+  commitment `a5924a6c...` binding code `66b2235`/code tree, P/F model digests,
+  config/prompts/policies, host, thresholds, bootstrap and labels; pre-model
+  preflight verifies everything before the first model call; final run not
+  started. See [readiness](preview4-acceptance-readiness.md) and
+  [final plan](preview4-acceptance-plan.md).
+- **Independent label review:** two separate independent **automated**
+  reviewers; **144 agree / 0 disagree**, both approved, 0 unresolved; review
+  record `eec04a6d...`; raw artifacts private. **No human independent reviewer
+  participated** (`human_reviewer_count: 0`); not a human review claim. Owner
+  must decide whether human review is additionally required before stable.
+- **Demo video:** 60 s, 1920x1080, captions + local ambient bed, no voiceover;
+  C014, real preview.3 CPU results, policy comparison including RULES_ONLY, PR
+  #9 block and confirmed revert to R0. [`docs/assets/demo/`](assets/demo/README.md).
+- **Tests:** **301 passed**; ruff clean. New tests for rules-only
+  extractor/policy, acceptance review/commitment/preflight, gateway overhead
+  fixture/percentiles/error classification and request-ID fixtures. CI covers
+  Linux/Windows 3.11/3.12, CodeQL, Frontend, Refresh, Compare and Sensitive.
+  The 13 preview.2/3 review probes still pass.
+- **M3/M4:** M3 partial (final acceptance not run, no promotion PASS); M4 video
+  and rollback evidence complete, PR #9 open, no stable. Cloud/shadow/usability
+  remain a separate optional track; no cloud/paid API.
 
-## Measured baseline ladder
+## Preserved historical evidence
 
-`preview3-baselines-20261229b`: 288 new live rows + 144 frozen R0/R1 rows (432
-total), same host and models, safety 24/24 each, zero forbidden/late, main n=48.
-Raw JSON and hashes:
-[`examples/study/development-preview3-baselines/`](../examples/study/development-preview3-baselines/).
-
-| Policy | Useful /48 | Fallback | p95 main (ms) | CPU main (ms) | CPU/useful (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| R0 | 45 | 7 | 26,461 | 3,414,290 | 75,873.11 |
-| R1 | 43 | 18 | 19,479 | 3,879,610 | 90,223.49 |
-| P_ONLY (1.5B) | 43 | 0 | 8,375 | 2,266,270 | 52,703.95 |
-| F_ONLY (3B) | 39 | 0 | 16,012 | 3,271,380 | 83,881.54 |
-| TRANSPORT_ONLY | 43 | 0 | 6,457 | 1,906,450 | 44,336.05 |
-| TRANSPORT_SCHEMA | 43 | 1 | 6,908 | 1,868,820 | 43,460.93 |
-
-R0 has the best useful count on this development set; simple transport/schema
-rules are cheapest at 43; F-only is weakest. R1 matches the simple rules' 43 but
-at much higher CPU. No baseline policy is activated.
-
-## Default active vs study candidate
-
-- `config/routes.yaml` (default active R0): protected preview.2 v1 prompts in
-  `config/prompts/default/`; v1 four-case evidence. This keeps the trusted
-  Compare valid for PR #12 without changing the active policy.
-- `config/routes.ollama.yaml` / `config/routes.baselines.yaml` (opt-in local
-  study profiles): frozen v2 prompts and the 1.5B/3B pair, 128-token cap.
-- A final acceptance PASS would promote v2 to the default as a separate reviewed
-  policy change, updating the active prompt path and four-case evidence together.
-
-## Model/prompt experiments
-
-Raw evidence: [`docs/evidence/preview3-experiments/`](evidence/preview3-experiments/README.md).
-Prompt v1 produced wrong integer units/evidence text; v2 produced correct typed
-JSON on 1.5B (6/6), 3B (3/3), 7B (3/3) probes. Selected P 1.5B / F 3B. 7B warm
-18–34 s, qwen3:4b slow/hung in JSON mode, gemma3:4b only one warm probe; 0.5B had
-latency spikes. v3/v4 candidates remain partial/unmeasured; v2 is frozen. The
-pair is quality-oriented; 3B is borderline for the 16 s fallback budget. The full
-study's 3B fallback produced 503/FALLBACK_ABSTAINED losses; this is reported.
-
-## Preview.2 pilot and history
-
-`examples/study/development-pilot/` and its **BLOCK** report are preserved
-untouched; the old metrics schema/precheck are not recomputed by preview.3. The
-preview.2 methodology and release evidence are archived under
-`docs/evidence/preview2-cpu-study-methodology.md`,
-`docs/evidence/preview2-release-evidence.md`, and
-`docs/compliance-report-preview2.md`.
-
-## GitHub, trust and permanent evidence
-
-- PR #12 required checks: Validate, Compare, Refresh, Frontend, CodeQL,
-  Sensitive, Windows (3.11), Windows (3.12). Compare runs from the protected base
-  with candidate config as data only; the active default is unchanged v1, so the
-  comparison is green without a ruleset bypass.
-- Ruleset `Protect Main`: active, no bypass actors. No ruleset/event-policy
-  weakening in preview.3. PR #8's temporary admin bypass was accepted as
-  one-time; current snapshot has no bypass actors.
-- Permanent PR #9 trusted-compare negative/green artifacts and logs, PR #8/
-  Actions settings snapshots and settings-history limitations:
-  [`docs/evidence/github-actions/README.md`](evidence/github-actions/README.md).
-  The negative artifact was copied before its 2027-01-12 expiry; settings history
-  is not exposed by the API and is not invented.
-- `sensitive-reviewed` and the Compare are owner self-attestation in this
-  single-maintainer repository, not an independent second review.
-- Invalidated contended attempts and the invalid baseline CPU-pid attempt are
-  preserved in `docs/evidence/preview3-experiments/`; they are excluded from
-  published metrics.
-
-## Test and CI evidence
-
-- **280 tests passed** at code commit `28cfcc7` (implementation) and on PR #12;
-  the 13 reviewer probes pass. New coverage: precheck zero-call paths, timing/
-  aggregation, provenance/trace, runner condition isolation, corpus template
-  independence, freeze commitment, baseline per-request CPU process tree.
-- Linux CI, Windows 3.11/3.12, CodeQL, Frontend, Refresh and Compare are the
-  required PR checks; the run URLs are on [PR #12](https://github.com/SergeyGer/FallbackVerdict/pull/12)
-  and the `v1.0.0-preview.3` release.
-- The four-case control is expected BLOCK; Validate/Refresh verify the frozen
-  evidence and Studio/OpenAPI alignment at `1.0.0b3`.
-
-## Final acceptance plan
-
-See [`docs/preview3-acceptance-plan.md`](preview3-acceptance-plan.md). The final
-120 answerable + 24 fresh safety cases remain ungenerated; the former public
-seed is retired; the freeze uses `scripts/freeze_acceptance.py` and a private
-corpus/commitment; no final cases were sent to models. On approval: freeze,
-independent review of the commitment, frozen 144-case final run, safety 24/24,
-then R1/prompt promotion decision. No stable `v1.0.0` until then.
+- Preview.3 release evidence: [`docs/evidence/preview3-release-evidence.md`](evidence/preview3-release-evidence.md);
+  full development report [`docs/preview3-development-report.md`](preview3-development-report.md);
+  raw [`examples/study/development-preview3/`](../examples/study/development-preview3/);
+  baseline [`examples/study/development-preview3-baselines/`](../examples/study/development-preview3-baselines/).
+- Preview.2 pilot/block, preview.2 evidence and methodology, PR #9
+  trusted-compare artifacts/logs and PR #8/Actions snapshots are preserved under
+  `docs/evidence/`; settings-history unavailability and owner self-attestation
+  are stated, not invented.
+- The 48 historical secret-scanning alert values remain in the unchanged
+  historical evidence; the alert audit contains hashes/case/policy/locations,
+  not the raw values.
 
 ## Residual gaps
 
-- Final acceptance study, final seed/corpus, independent second review, video.
-- M3 partial (no promotion PASS); M4 partial (cloud/shadow/UI research separate).
-- 3B fallback borderline for the 16 s budget; live R0/R1 losses/503s reported.
-- Full study single-author development/tuning; not a holdout.
-- Cloud/remote models, shadow traffic and paid APIs were not used.
-
-## Release mechanics
-
-The release tag `v1.0.0-preview.3` is a **prerelease** on the squash merge of PR
-#12, not `latest` and not stable. The PR's trusted Compare is green with the
-protected base active R0 v1; no bypass was used. The final acceptance and stable
-`v1.0.0` remain open.
+Final acceptance model run; human independent review decision; final-set
+rules-only comparison (separate no-model extension/new commitment); v1-vs-v2
+same-condition comparison before a v2-default decision; M3/M4 stable-release
+decision; cloud/shadow/usability optional research. The 3B fallback is
+borderline; preview.3 live had 503/fallback-abstain outcomes; invalid attempts
+and negatives are preserved. No stable `v1.0.0` or R1/v2 promotion is claimed.
