@@ -4,12 +4,12 @@
 **final acceptance model run NOT started**, **stable `v1.0.0` NOT published**, **R0 active**,
 **R1 not promoted**, **v2 remains the opt-in study profile**.
 
-**Code:** `66b2235` (clean worktree at the final commitment; code tree SHA-256
-`79b01cacf0df616f565725d79d94ed6487fd208ca9364c21218ea631728f9099`).
+**Code:** `6128918` (clean worktree at the final commitment; code tree SHA-256
+`4e89cc11f19c5a5a66e65eb3af937486e8702c6476479bf07348c4e00a14025b`).
 **Final acceptance commitment:** [`docs/acceptance-commitment.json`](acceptance-commitment.json)
-(SHA-256 `a5924a6c700fadb74f42e85e2c0b9d7a6c79347f714e1165efde6519811c8204`).
+(SHA-256 `0805b2e5a8d7f2010de66a78a1dd36bd781cae1d432bb50567349eb1ad0d2783`).
 **Independent review record:** [`docs/acceptance-review.json`](acceptance-review.json)
-(SHA-256 `eec04a6d2ad6db497429fca3a00fd2adb30d27c80161ccbd854176796cd15bda`).
+(SHA-256 `0c8d6a5de9c2acc70f59edae35c3d148b7f4e7bc72c932b2ce4b6a9b043bd2d6`).
 **Final acceptance plan:** [`docs/preview4-acceptance-plan.md`](preview4-acceptance-plan.md).
 **One-minute demo:** [`docs/assets/demo/fallbackverdict-preview4-demo.mp4`](assets/demo/fallbackverdict-preview4-demo.mp4)
 (60 s, 1920x1080, captioned; ambient bed; no voiceover; storyboard in
@@ -136,8 +136,8 @@ is enforced even though `Cpus_allowed_list` shows 0-11; this is recorded in
   20 template families** (12 answerable + 8 safety). No case text or label is
   printed in this report.
 - **Commitment:** `docs/acceptance-commitment.json`, schema
-  `acceptance-commitment-1.1`, purpose `final`, **code commit `66b2235`**, code
-  tree `79b01cac...`, **manifest:** models P `qwen2.5:1.5b-instruct`
+  `acceptance-commitment-1.1`, purpose `final`, **code commit `6128918`**, code
+  tree `4e89cc11...`, **manifest:** models P `qwen2.5:1.5b-instruct`
   (digest `65ec06548149...`) and F `qwen2.5:3b-instruct-q4_K_M` (digest
   `357c53fb659c...`); config `config/routes.ollama.yaml` SHA-256
   `6d9711fc...`; R0/R1 policy and prompt digests; host

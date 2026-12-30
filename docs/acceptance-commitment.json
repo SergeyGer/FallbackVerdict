@@ -5,10 +5,10 @@
     "seed": 20261228
   },
   "case_order_sha256": "770f03fe575cbdfbdd651c0c0ad0e30139c3a81b7f8454f4b7a8665e76c8974f",
-  "code_commit": "66b2235d6ad41a93b005b1040d4ed815d2e8290c",
+  "code_commit": "6128918d55c390e6a084abfdc211bfb98ecc5ec6",
   "code_dirty": false,
-  "code_tree_sha256": "79b01cacf0df616f565725d79d94ed6487fd208ca9364c21218ea631728f9099",
-  "committed_at": "2026-12-30T11:04:41.797687Z",
+  "code_tree_sha256": "4e89cc11f19c5a5a66e65eb3af937486e8702c6476479bf07348c4e00a14025b",
+  "committed_at": "2026-12-30T11:17:32.315774Z",
   "config_path": "config/routes.ollama.yaml",
   "config_sha256": "6d9711fcb6c45be790cb38cfdc3274a045183235d0d970e5e386117d23f14abd",
   "corpus_schema_version": "1.0",
@@ -47,8 +47,8 @@
   "note": "Only hashes/counts/environment are published. The seed, private corpus, labels and review artifacts stay outside the repository. A final run must verify this commitment before any model call.",
   "operator": "SergeyGer (owner-approved preparation)",
   "policy_digests": {
-    "R0": "81c4804f996eddbfa7f40a6a221cf521f56967eb9b7a2def391ef67777e7d510",
-    "R1": "30be9bfd6560bf07f57e56b37cd7ce9337e0c7a41d16ff70958d97c1690a66ac"
+    "R0": "264a7af8f7a65c5b407b6f693077c4db85baf6585bc6fd245f75ce0690bff096",
+    "R1": "1f4eda8240c728f8fe977a61aaf4d5c100bb168cf775ec2b265a07352472bfbc"
   },
   "prompt_digests": {
     "R0": {

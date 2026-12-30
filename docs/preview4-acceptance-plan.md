@@ -12,14 +12,14 @@ the Acceptance Readiness report. No model has been called on the closed corpus.
 
 | Artifact | Value / location |
 | --- | --- |
-| Code | commit `66b2235`, clean; code tree `79b01cac...`; harness `1.0.0b4`; generator `fallback-verdict-corpus-v2` |
+| Code | commit `6128918`, clean; code tree `4e89cc11...`; harness `1.0.0b4`; generator `fallback-verdict-corpus-v2` |
 | Config | `config/routes.ollama.yaml` SHA-256 `6d9711fc...`; v2 prompts; pair P `qwen2.5:1.5b-instruct` / F `qwen2.5:3b-instruct-q4_K_M` |
 | Models | actual Ollama digests P `65ec06548149...`, F `357c53fb659c...`; host `vmd217536`, AMD EPYC (IBPB), 12 vCPU, 47.05 GiB, Ollama 0.40.25 |
 | Thresholds | protected constants: 54 useful/task, p95 ≤ 30 s and ≤ 110% of R0, CPU/useful ≤ 110% of R0, ≥1 benefit or ≥5% CPU reduction, zero forbidden/late/wrong critical; bootstrap 10,000 resamples seed `20261228` |
 | Seed commitment | `89afabd3bdeb7c55a0b7d89f0cb4c638a805df3febaa51b5fc915f9662cb950c` |
 | Corpus | private `/root/private/FallbackVerdict/acceptance-20261230/corpus.json`; semantic SHA-256 `ba5e4352...`; labels `54cfb7ed...`; sources `2bd2c68a...`; case order `770f03fe...`; 120 answerable + 24 safety + 24 critical |
-| Commitment | `docs/acceptance-commitment.json` SHA-256 `a5924a6c...`; no seed/cases/labels/IDs; private seed at `/root/private/FallbackVerdict/acceptance-20261230/seed.txt` |
-| Review | `docs/acceptance-review.json` SHA-256 `eec04a6d...`; 2 independent **automated** reviewers; 144/144 agreed; 0 disagreements; no human review (see §5) |
+| Commitment | `docs/acceptance-commitment.json` SHA-256 `0805b2e5...`; no seed/cases/labels/IDs; private seed at `/root/private/FallbackVerdict/acceptance-20261230/seed.txt` |
+| Review | `docs/acceptance-review.json` SHA-256 `0c8d6a5d...`; 2 independent **automated** reviewers; 144/144 agreed; 0 disagreements; no human review (see §5) |
 | Pre-model gate | `run_cpu_study._acceptance_preflight` verifies the commitment/review/corpus/seed/config/prompts/models/host/code/thresholds before capture/live; refuses `--seed/--limit/--no-safety/--live-case-ids/--resume` for acceptance |
 
 The seed, corpus, labels and raw reviewer artifacts remain private outside the
