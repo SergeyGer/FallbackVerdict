@@ -7,7 +7,7 @@ baseline and a candidate policy on the same frozen captures, shows every changed
 answer, separates a runtime safety check from independent correctness, and turns
 a damaging case into a regression test.
 
-**Current preview release:** [v1.0.0-preview.3](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.3) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
+**Current preview release:** [v1.0.0-preview.4](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.4) · **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/)
 
 [![FallbackVerdict Studio showing BLOCK and the C014 critical blocker](https://raw.githubusercontent.com/SergeyGer/FallbackVerdict/main/docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
@@ -105,3 +105,14 @@ Technical source of truth: the
 
 Those are release criteria, not marketing footnotes. See
 [Release evidence and status](Release-Evidence-and-Status).
+
+
+## Preview.4 — Acceptance Readiness
+
+- [Preview.4 acceptance readiness](Preview-4-Acceptance-Readiness)
+- [Preview.4 final acceptance plan](Preview-4-Acceptance-Plan)
+- [Preview.4 compliance report](Compliance-Report-Preview-4)
+- [Security alerts audit](Security-Alerts-Audit)
+- [Gateway overhead §13](Gateway-Overhead-Preview-4)
+- [Preview.4 demo video and storyboard](Preview-4-Demo)
+- [Preview.4 review protocol](Preview-4-Review-Protocol)

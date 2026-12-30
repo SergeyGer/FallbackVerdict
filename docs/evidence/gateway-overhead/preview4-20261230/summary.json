@@ -1,0 +1,142 @@
+{
+  "all_gates_passed": true,
+  "config": "config/routes.gateway-overhead.yaml",
+  "environment": {
+    "argv": [
+      "scripts/run_gateway_overhead.py",
+      "--config",
+      "config/routes.gateway-overhead.yaml",
+      "--out",
+      "var/overhead/preview4-20261230",
+      "--worker-modes",
+      "online,offline",
+      "--warmups",
+      "100",
+      "--requests",
+      "1000",
+      "--concurrency",
+      "8",
+      "--run-id",
+      "preview4-gateway-overhead-20261230"
+    ],
+    "commit": "0c8a5d1732b5cce43158082cdd22da22c6639872",
+    "config": "config/routes.gateway-overhead.yaml",
+    "config_sha256": "e259cfb0700fb9bd3c1b173c889f07279deeb1984ece6744664ccf384cdab41d",
+    "cpu_model": "AMD EPYC Processor (with IBPB)",
+    "dirty": false,
+    "fixture_source_id": "OVH-001",
+    "fixture_source_sha256": "454770b7f9db46c534f25828e8b953058f8e243c06db64adf063d373080fbd2c",
+    "hostname": "vmd217536",
+    "httpx": "0.29.0",
+    "limits": {
+      "cgroup": "0::/system.slice/fv-overhead-preview4-1798628468.scope",
+      "cpu.max": "400000 100000",
+      "cpus_allowed_list": "0-11",
+      "cpuset.cpus.effective": "0-11",
+      "memory.max": "8589934592",
+      "memory.swap.max": "0"
+    },
+    "memory_total_bytes": 50514505728,
+    "model_time_ms": 0,
+    "nproc": 12,
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "run_started_at": "2026-12-30T11:01:08.726354Z"
+  },
+  "fixture": "examples/gateway-overhead",
+  "generated_at": "2026-12-30T11:01:23.990509Z",
+  "input_bytes": 2048,
+  "modes": {
+    "offline": {
+      "all_gates_passed": true,
+      "concurrency": 8,
+      "gates": {
+        "gateway_p95_le_100ms": true,
+        "validation_p95_le_50ms": true,
+        "zero_errors": true
+      },
+      "gateway_ms": {
+        "max": 191.893,
+        "n": 1000,
+        "p50": 35.599,
+        "p95": 80.937,
+        "p99": 115.52
+      },
+      "mode": "offline",
+      "model_ms": 0,
+      "outbox": {
+        "delivered": 0,
+        "pending": 1100,
+        "quarantined": 0,
+        "total": 1100
+      },
+      "raw_file": "raw-samples-offline.jsonl",
+      "requests": 1000,
+      "server_log": "server-offline.log",
+      "timed": {
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 1000
+      },
+      "validation_file": "validation-samples-offline.jsonl",
+      "validation_ms": {
+        "max": 15.97,
+        "n": 1000,
+        "p50": 0.011,
+        "p95": 0.029,
+        "p99": 0.065
+      },
+      "validation_samples": 1000,
+      "warmup_errors": 0,
+      "warmups": 100,
+      "worker_enabled": false
+    },
+    "online": {
+      "all_gates_passed": true,
+      "concurrency": 8,
+      "gates": {
+        "gateway_p95_le_100ms": true,
+        "validation_p95_le_50ms": true,
+        "zero_errors": true
+      },
+      "gateway_ms": {
+        "max": 168.1,
+        "n": 1000,
+        "p50": 39.172,
+        "p95": 75.052,
+        "p99": 114.203
+      },
+      "mode": "online",
+      "model_ms": 0,
+      "outbox": {
+        "delivered": 1100,
+        "pending": 0,
+        "quarantined": 0,
+        "total": 1100
+      },
+      "raw_file": "raw-samples-online.jsonl",
+      "requests": 1000,
+      "server_log": "server-online.log",
+      "timed": {
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 1000
+      },
+      "validation_file": "validation-samples-online.jsonl",
+      "validation_ms": {
+        "max": 0.808,
+        "n": 1000,
+        "p50": 0.011,
+        "p95": 0.029,
+        "p99": 0.085
+      },
+      "validation_samples": 1000,
+      "warmup_errors": 0,
+      "warmups": 100,
+      "worker_enabled": true
+    }
+  },
+  "run_id": "preview4-gateway-overhead-20261230",
+  "schema_version": "gateway-overhead-1.0",
+  "section": "technical specification 13 gateway overhead"
+}

@@ -3,6 +3,58 @@
 All notable changes are documented here. The format follows Keep a Changelog;
 this project uses preview releases while the full model study is outstanding.
 
+## [1.0.0-preview.4] — 2026-12-30
+
+### Added
+
+- Independent review of the preview.3 security alerts: all **48** open
+  GoCardless-looking secret-scanning alerts were individually verified as
+  synthetic safety-row `request_id` values and closed as **false positive**;
+  audit in `docs/evidence/security-alerts/`; historical evidence and checksums
+  unchanged; secret scanning and push protection remain enabled.
+- Full **RULES_ONLY** baseline (no LLM): deterministic explicit-invoice/payment
+  extractor through the real gateway precheck/checks/independent scorer;
+  `config/routes.baselines.yaml`, provider type `rules`, 72 live development
+  rows: **48/48 useful, 0 wrong, 24/24 safety, 0 LLM calls, p95 20 ms, 350 ms
+  CPU total**; compared with R0/R1/P_ONLY/F_ONLY/TRANSPORT_ONLY/TRANSPORT_SCHEMA.
+- Section 13 **gateway overhead** benchmark: 100 warm-ups + 1000 timed fixture
+  requests per worker mode, concurrency 8, 2048-byte input, 4 vCPU/8 GiB scope;
+  validation and gateway p50/p95/p99, errors, outbox delivery and raw samples in
+  `docs/evidence/gateway-overhead/preview4-20261230/`; code
+  `scripts/run_gateway_overhead.py`, `scripts/overhead_server.py`.
+- Final acceptance preparation: private 128-bit seed and 144-case closed corpus;
+  `acceptance-commitment-1.1` binding models, prompts, config, host, code tree,
+  thresholds, bootstrap and labels; pre-model preflight in `run_cpu_study.py`
+  (rejects `--seed/--limit/--no-safety/--live-case-ids/--resume`; verifies the
+  review, hashes, regeneration, config/prompts/policies, code, host and actual
+  model digests before capture/live; uses the frozen corpus).
+- Independent review of all 144 final labels by two separate automated
+  reviewers (144 agree / 0 disagree, approved; `docs/acceptance-review.json`,
+  protocol and private artifacts); **no human review claimed** — the record
+  reports `human_reviewer_count: 0`.
+- 60-second professional M4 demo video (C014, real CPU study, policy comparison
+  with RULES_ONLY, PR #9 block, confirmed revert to R0) with captioned storyboard
+  in `docs/assets/demo/`; `docs/preview4-acceptance-readiness.md`,
+  `docs/preview4-acceptance-plan.md`, `docs/compliance-report-preview4.md`.
+- New tests (301 total) for rules-only extractor/policy, acceptance
+  review/commitment/preflight, gateway overhead fixture/percentiles/error
+  classification and request-id fixtures; 13 review probes still pass.
+
+### Changed
+
+- Future live request IDs use `req-`; baseline request IDs use `req-base-`;
+  the alert-producing historical `live-...` values are preserved only in
+  historical evidence.
+- Version bump: tag `v1.0.0-preview.4`; Python/harness `1.0.0b4`; Studio
+  `1.0.0-preview.4`; Docker `1.0.0b4`; four-case/Studio evidence regenerated at
+  `1.0.0b4`. Default active profile remains R0 with protected v1 prompts; v2
+  remains the study profile; R1 not promoted.
+- `run_baseline_study.py` can select policies; the preview.4 rules-only baseline
+  is a separate clean run; the preview.3 baseline and full study are preserved.
+- Tests now 301; final acceptance still **NOT RUN**; no stable `v1.0.0`, no
+  final model call, no cloud/paid API, no GitHub ruleset/event-policy weakening,
+  PR #9 unmerged.
+
 ## [1.0.0-preview.3] — 2026-12-29
 
 ### Fixed

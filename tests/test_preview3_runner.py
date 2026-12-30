@@ -28,6 +28,10 @@ def _args(tmp_path: Path, **overrides) -> argparse.Namespace:
         "ollama_pid": None,
         "port_base": 18090,
         "seed": None,
+        "commitment": None,
+        "corpus": None,
+        "seed_file": None,
+        "review": None,
         "run_id": "conditions-test",
         "resume": False,
         "limit": None,
@@ -155,13 +159,28 @@ def test_resume_refuses_changed_conditions(tmp_path: Path, monkeypatch) -> None:
         runner._run(_args(tmp_path, work_dir=str(work_dir), resume=True))
 
 
-def test_acceptance_run_requires_explicit_seed(tmp_path: Path) -> None:
-    with pytest.raises(SystemExit, match="explicit --seed"):
+def test_acceptance_run_requires_preflight_artifacts(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit, match="requires --commitment"):
         runner._run(
             _args(
                 tmp_path,
                 split="acceptance",
                 promotion_evidence=True,
-                seed=None,
+            )
+        )
+
+
+def test_acceptance_run_rejects_development_only_flags(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit, match="--limit is not allowed"):
+        runner._run(
+            _args(
+                tmp_path,
+                split="acceptance",
+                promotion_evidence=True,
+                limit=1,
+                commitment="c.json",
+                corpus="corpus.json",
+                seed_file="seed.txt",
+                review="review.json",
             )
         )

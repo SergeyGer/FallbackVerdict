@@ -177,7 +177,62 @@ policies:
     daily_budget_microusd: 2000000
 
 
+  # Deterministic rules-only extractor: no LLM calls, same gateway precheck,
+  # citation/task checks and independent scorer. Ambiguity is an explicit
+  # abstention; max_attempts=1 guarantees no escalation.
+  RULES_ONLY:
+    version: 1
+    id: RULES_ONLY
+    tasks: [invoice_due_v1, payment_days_v1]
+    primary: rules_p
+    fallback: rules_f
+    max_attempts: 1
+    deadline_ms: 30000
+    attempt_timeout_ms: [5000]
+    finalize_reserve_ms: 500
+    fallback_min_ms: 2000
+    fallback_on: []
+    escalate_on_multiple_durations: false
+    egress: local_only
+    shadow_basis_points: 0
+    external_budget_microusd: 0
+    request_budget_microusd: 2000
+    daily_budget_microusd: 2000000
+
+
 providers:
+  rules_p:
+    type: rules
+    model: rules-extractor-v1
+    model_revision: rules-extractor-v1
+    destination: local
+    tasks: [invoice_due_v1, payment_days_v1]
+    max_input_tokens: 8192
+    max_output_tokens: 512
+    max_concurrency: 1
+    pricing:
+      unit: simulated_microusd
+      revision: rules-zero-v1
+      fixed_microusd: 0
+      input_microusd_per_million: 0
+      output_microusd_per_million: 0
+
+  rules_f:
+    type: rules
+    model: rules-extractor-v1
+    model_revision: rules-extractor-v1
+    destination: local
+    tasks: [invoice_due_v1, payment_days_v1]
+    max_input_tokens: 8192
+    max_output_tokens: 512
+    max_concurrency: 1
+    pricing:
+      unit: simulated_microusd
+      revision: rules-zero-v1
+      fixed_microusd: 0
+      input_microusd_per_million: 0
+      output_microusd_per_million: 0
+
   local_p:
     type: ollama
     model: ${FV_PRIMARY_MODEL:-qwen2.5:1.5b-instruct}

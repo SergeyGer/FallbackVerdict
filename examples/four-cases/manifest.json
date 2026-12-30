@@ -6,7 +6,7 @@
   "evidence_type": "authored_fixture",
   "evidence_label": "Authored teaching fixtures · all attempts on time · simulated microdollars",
   "spec_version": "1.0",
-  "harness_version": "1.0.0b3",
+  "harness_version": "1.0.0b4",
   "license": "Apache-2.0",
   "provenance": "Authored for FallbackVerdict specification v1.0 sections 01 and 09. Not a measured holdout; no model inference is implied.",
   "review_status": "Authored teaching fixture; not an independently reviewed holdout.",

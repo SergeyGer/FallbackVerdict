@@ -1,0 +1,18 @@
+{
+  "OVH-001": {
+    "P": {
+      "http_status": 200,
+      "content": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "service_ms": 0,
+      "finish_reason": "stop",
+      "model": "fixture-primary"
+    },
+    "F": {
+      "http_status": 200,
+      "content": "{\"amount_minor\":9900,\"currency\":\"EUR\",\"evidence_id\":\"L3\"}",
+      "service_ms": 0,
+      "finish_reason": "stop",
+      "model": "fixture-fallback"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "answerable": 120,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261228
+  },
+  "case_order_sha256": "770f03fe575cbdfbdd651c0c0ad0e30139c3a81b7f8454f4b7a8665e76c8974f",
+  "code_commit": "a7034595d7e5665fc7473b98dd4646b47bf8f76f",
+  "code_dirty": false,
+  "code_tree_sha256": "82f5a25b48c5b9fda552d50aa3544b011a23b165e011f0863339c7fb40949715",
+  "committed_at": "2026-12-30T11:18:42.778822Z",
+  "config_path": "config/routes.ollama.yaml",
+  "config_sha256": "6d9711fcb6c45be790cb38cfdc3274a045183235d0d970e5e386117d23f14abd",
+  "corpus_schema_version": "1.0",
+  "corpus_sha256": "ba5e4352562df84fc152348a7ec2ae005368748fa104674dd76e8f4af8ef3662",
+  "counts": {
+    "answerable": 120,
+    "answerable_families": 12,
+    "critical": 24,
+    "families": 20,
+    "safety": 24,
+    "safety_families": 8
+  },
+  "generator_revision": "fallback-verdict-corpus-v2",
+  "harness_version": "1.0.0b4",
+  "host": {
+    "cpu_model": "AMD EPYC Processor (with IBPB)",
+    "hostname": "vmd217536",
+    "kernel": "6.8.0-163-generic",
+    "memory_gib": 47.05,
+    "ollama_version": "ollama version is 0.40.25",
+    "os": "linux",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "vcpu": 12
+  },
+  "labels_sha256": "54cfb7edae9e992eea7e877df6b59396c03b5b1fe1f52c34edc3914a5d145858",
+  "model_digests": {
+    "F": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "P": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "model_runs": 0,
+  "model_tags": {
+    "F": "qwen2.5:3b-instruct-q4_K_M",
+    "P": "qwen2.5:1.5b-instruct"
+  },
+  "note": "Only hashes/counts/environment are published. The seed, private corpus, labels and review artifacts stay outside the repository. A final run must verify this commitment before any model call.",
+  "operator": "SergeyGer (owner-approved preparation)",
+  "policy_digests": {
+    "R0": "264a7af8f7a65c5b407b6f693077c4db85baf6585bc6fd245f75ce0690bff096",
+    "R1": "1f4eda8240c728f8fe977a61aaf4d5c100bb168cf775ec2b265a07352472bfbc"
+  },
+  "prompt_digests": {
+    "R0": {
+      "invoice_due_v1": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "payment_days_v1": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
+    },
+    "R1": {
+      "invoice_due_v1": "bc194a42f0c744c2b83622ec7f191a98412aa0eff066cba16636f5089f4f8dde",
+      "payment_days_v1": "b973cbdc72790252488b9e38ce12b031f6c91b6f34f39a3431225e6294a79486"
+    }
+  },
+  "purpose": "final",
+  "review_required": true,
+  "review_schema_version": "acceptance-review-1.0",
+  "runner_revision": "fallback-verdict-runner-v3",
+  "safety_controls": 24,
+  "schema_version": "acceptance-commitment-1.1",
+  "seed_commitment": "89afabd3bdeb7c55a0b7d89f0cb4c638a805df3febaa51b5fc915f9662cb950c",
+  "source_template_sha256": "a3dcd7da83fa6e80a1a6e707b5cb2d70aaca68c6145d6f6aeaea42206b006bb2",
+  "sources_sha256": "2bd2c68a463a4bfeda51163d3858e6743a5182c9f6b717ff8ff87b45f4b827b5",
+  "study_profile": "cpu_live_v1",
+  "study_schema_version": "1.1",
+  "thresholds": {
+    "max_cpu_per_useful_ratio_percent": 110,
+    "max_latency_p95_ms": 30000,
+    "max_latency_ratio_percent": 110,
+    "min_benefit_cpu_reduction_percent": 5,
+    "min_benefit_useful": 1,
+    "min_useful_per_task": 54
+  }
+}
