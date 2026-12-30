@@ -11,17 +11,19 @@ a damaging case into a regression test.
 
 [![FallbackVerdict Studio showing BLOCK and the C014 critical blocker](https://raw.githubusercontent.com/SergeyGer/FallbackVerdict/main/docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
-> **Release status: v1.0.0 preview.3.** The four-case offline comparison is fully
-> reproducible and blocked as expected. The preview.2 development pilot is
-> preserved as **BLOCK** on `SAFETY_CONTROL_VIOLATION`. Preview.3 adds the
-> obligation-aware precheck, honest timing/CPU/safety metrics, run provenance,
-> independent acceptance templates, improved prompt v2 and a measured full
-> development run with baseline ladder. The final 120+24 acceptance study, final
-> seed, independent second review, video, optional cloud profile and usability
-> target are **NOT RUN**. Do not read fixture green or development evidence as a
-> promotion claim. See [Release evidence and status](Release-Evidence-and-Status),
-> the [preview.3 review response](Preview-3-Review-Response) and the
-> [preview.3 development report](Preview-3-Development-Report).
+> **Release status: v1.0.0 preview.4 (not stable) — final acceptance run.** The
+> approved one-time final R0/R1 study and the separate zero-LLM RULES_ONLY
+> extension are complete. Frozen R0/R1 verdict **BLOCK** (`EFFICIENCY_GATE`,
+> `NO_BENEFIT`): R0 and R1 each 120/120 useful, 0 wrong, 24/24 safety; R1 CPU
+> 133.3% of R0 and no useful gain; **R1 not promoted, R0 active**. RULES_ONLY
+> achieved **120/120 useful, 0 wrong, 24/24 safety, 0 LLM calls, 4.42 ms
+> CPU/useful, 9 ms p95**; no case justified an LLM over rules-only. **No stable
+> v1.0.0; independent human review of 24 critical + 24 control cases is pending;
+> no seed/corpus/raw labels published.** See the
+> [final acceptance report](Final-Acceptance-Report),
+> [release evidence and status](Release-Evidence-and-Status) and
+> [preview.4 acceptance readiness](Preview-4-Acceptance-Readiness). Do not read
+> fixture green or development evidence as a promotion claim.
 
 ## Start here
 
@@ -38,6 +40,7 @@ a damaging case into a regression test.
 | [CI, Code Scanning and Rulesets](CI-Code-Scanning-and-Rulesets) | Required checks, protected-base Compare, sensitive attestation, CodeQL, Dependabot, branch protection |
 | [Development and contributing](Development-and-Contributing) | Multi-laptop setup, tests, generated artifacts, adding a task |
 | [Release evidence and status](Release-Evidence-and-Status) | Profile-by-profile results, the full development run, baseline ladder, preview.2 pilot and explicit gaps |
+| [Final acceptance report](Final-Acceptance-Report) | Final R0/R1 BLOCK, RULES_ONLY 120/120, LLM-justified cases, uncertainty, review/human-review status and release proposal |
 | [CPU study methodology](CPU-Study-Methodology) · [Preview.3 review response](Preview-3-Review-Response) · [Preview.3 development report](Preview-3-Development-Report) · [Preview.3 acceptance plan](Acceptance-Plan) | Splits, capture/live protocol, exact gates, findings, measured run and final-data freeze procedure |
 | [Decision records](Decision-Records) · [Glossary](Glossary) | Why the boundaries are where they are; terms in one place |
 
