@@ -237,10 +237,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     from fallback_verdict.policy import PolicyRegistry
     from fallback_verdict_eval.study import _metrics
 
-    from scripts import run_baseline_study as baseline
-
     script = Path(__file__).resolve()
     base = Path(args.base_repo).resolve()
+    if str(base) not in sys.path:
+        sys.path.insert(0, str(base))
+    from scripts import run_baseline_study as baseline
+
     ext, corpus, _seed, hashes, files = _verify_common(
         base=base,
         corpus_path=Path(args.corpus).resolve(),
