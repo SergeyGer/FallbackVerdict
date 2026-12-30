@@ -1,7 +1,7 @@
 {
-  "code_commit": "66b2235d6ad41a93b005b1040d4ed815d2e8290c",
-  "code_tree_sha256": "79b01cacf0df616f565725d79d94ed6487fd208ca9364c21218ea631728f9099",
-  "commitment_sha256": "a5924a6c700fadb74f42e85e2c0b9d7a6c79347f714e1165efde6519811c8204",
+  "code_commit": "a7034595d7e5665fc7473b98dd4646b47bf8f76f",
+  "code_tree_sha256": "82f5a25b48c5b9fda552d50aa3544b011a23b165e011f0863339c7fb40949715",
+  "commitment_sha256": "c521264b24f0a3b970c97f04029bc66669b3b9566f926e8a2975a2b663e76cda",
   "corpus_sha256": "ba5e4352562df84fc152348a7ec2ae005368748fa104674dd76e8f4af8ef3662",
   "disagreements": 0,
   "fallback_model": "qwen2.5:3b-instruct-q4_K_M",
@@ -25,8 +25,12 @@
     "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
   },
   "note": "Metadata-only preflight: validates commitment/review/corpus/seed/config/prompts/models/host/code/thresholds and /api/tags. No capture or live request was sent; the final acceptance model run is not started.",
+  "policy_digests": {
+    "R0": "264a7af8f7a65c5b407b6f693077c4db85baf6585bc6fd245f75ce0690bff096",
+    "R1": "1f4eda8240c728f8fe977a61aaf4d5c100bb168cf775ec2b265a07352472bfbc"
+  },
   "primary_model": "qwen2.5:1.5b-instruct",
-  "review_record_sha256": "eec04a6d2ad6db497429fca3a00fd2adb30d27c80161ccbd854176796cd15bda",
+  "review_record_sha256": "635ed6b4dfc9cb488ec52b0a001498f4928bb23a402d37dc208d4b2f87043a8a",
   "reviewer_count": 2,
   "schema_version": "acceptance-preflight-dry-run-1.0",
   "status": "passed",
