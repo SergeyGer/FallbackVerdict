@@ -1,5 +1,6 @@
 # Final Acceptance & Comparative Evaluation — report
 
+**Pull request:** [PR #14](https://github.com/SergeyGer/FallbackVerdict/pull/14).
 **Date:** 2026-12-30 (Europe/Berlin). **Final run:** 17:12–17:37 local
 (16:12–16:37Z). **Base revision:** `cc0e08b5700fbcb17d36e5b75cb51a5f7ed480ff`.
 **Stage:** Final Acceptance & Comparative Evaluation, preview.4 code.

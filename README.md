@@ -73,7 +73,7 @@ RULES_ONLY achieved **120/120 useful, 0 wrong, 24/24 safety with 0 LLM calls,
 4.42 ms CPU/useful and 9 ms p95**; no case was found where an LLM was justified
 over rules-only. The R1 negative remains; no stable `v1.0.0`, no active-policy
 change, no seed/corpus/raw-label publication. Full report:
-[docs/final-acceptance-report.md](docs/final-acceptance-report.md); summary:
+[docs/final-acceptance-report.md](docs/final-acceptance-report.md) ([PR #14](https://github.com/SergeyGer/FallbackVerdict/pull/14)); summary:
 [docs/evidence/final-acceptance/summary.json](docs/evidence/final-acceptance/summary.json);
 human review (24 critical + 24 control) is pending before any stable decision.
 
