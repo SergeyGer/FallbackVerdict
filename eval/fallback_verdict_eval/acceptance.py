@@ -351,19 +351,12 @@ def validate_commitment_static(
     if commitment.get("host") != current_host:
         errors.append("host/hardware differs from the commitment")
     recorded_commit = commitment.get("code_commit")
-    if not isinstance(recorded_commit, str) or not recorded_commit:
-        errors.append("code commit missing")
-    else:
-        ancestor = subprocess.run(
-            ["git", "-C", str(repo), "merge-base", "--is-ancestor", recorded_commit, "HEAD"],
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        if ancestor.returncode == 1:
-            errors.append("recorded code commit is not an ancestor of HEAD")
-        elif ancestor.returncode not in {0, 1}:
-            errors.append("cannot verify recorded code commit ancestry")
+    if not isinstance(recorded_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", recorded_commit):
+        errors.append("code commit missing or invalid")
+    # The exact code tree (all backend/eval/scripts/config/schemas/frontend
+    # code) is the freeze authority.  A squash merge changes the commit hash
+    # while preserving the tree; the recorded commit remains provenance, and
+    # the tree hash is what must match before any model call.
     if commitment.get("code_tree_sha256") != code_tree_sha256(repo):
         errors.append("code tree differs from the commitment")
     _, dirty = git_state(repo)
