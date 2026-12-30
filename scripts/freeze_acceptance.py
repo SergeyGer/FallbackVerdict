@@ -1,59 +1,35 @@
 #!/usr/bin/env python3
-"""Commit to a private acceptance corpus without publishing its cases or seed.
+"""Commit to a private acceptance corpus and verify an acceptance preflight.
 
-The commitment contains counts and hashes only.  The acceptance corpus, seed and
-seed commitment preimage stay in a private directory outside the repository until
-after the frozen acceptance run.  This script never calls a model.
+The commitment contains only hashes, counts, environment and policy metadata.
+The seed, corpus, labels and review artifacts stay outside the repository.  This
+script never calls a model; ``ollama_model_digests`` reads /api/tags metadata
+only.  A final acceptance run must pass the same commitment checks in
+``run_cpu_study.py`` before its first model call.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import os
-import re
-from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
 
-from fallback_verdict import __version__ as HARNESS_VERSION
-from fallback_verdict.utils import canonical_json
+from fallback_verdict.policy import PolicyRegistry
+from fallback_verdict_eval.acceptance import (
+    build_commitment,
+    expected_bootstrap,
+    expected_thresholds,
+    ollama_model_digests,
+    sha256_file,
+    validate_commitment_static,
+    validate_review_record,
+)
 from fallback_verdict_eval.corpus import generate_corpus
-from fallback_verdict_eval.study import corpus_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
-SEED_DOMAIN = "fallback-verdict-acceptance-seed:"
-
-
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def _template_signature(text: str) -> tuple[str, ...]:
-    lines: list[str] = []
-    for line in text.splitlines():
-        body = line.split(" ", 1)[1] if re.match(r"^L\d+ ", line) else line
-        if body.lower().startswith("reference "):
-            continue
-        lines.append(re.sub(r"\d+", "#", body.lower().strip()))
-    return tuple(sorted(lines))
-
-
-def _source_template_sha256(corpus: dict[str, Any]) -> str:
-    payload = {
-        cid: list(_template_signature(corpus["sources"][cid]["text"]))
-        for cid in corpus["case_order"]
-    }
-    return _sha256_bytes(canonical_json(payload).encode())
-
-
-def _case_order_sha256(corpus: dict[str, Any]) -> str:
-    return _sha256_bytes(canonical_json(corpus["case_order"]).encode())
-
-
-def _seed_commitment(seed: int) -> str:
-    return _sha256_bytes(f"{SEED_DOMAIN}{seed}".encode())
+DEFAULT_CONFIG = "config/routes.ollama.yaml"
+DEFAULT_PRIMARY_MODEL = "qwen2.5:1.5b-instruct"
+DEFAULT_FALLBACK_MODEL = "qwen2.5:3b-instruct-q4_K_M"
 
 
 def _read_seed(seed_file: Path) -> int:
@@ -66,71 +42,47 @@ def _read_seed(seed_file: Path) -> int:
         raise SystemExit("seed file must contain one integer") from exc
 
 
-def _git_version() -> tuple[str, bool]:
-    import subprocess
-
-    head = subprocess.run(
-        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True, capture_output=True, check=False
-    )
-    status = subprocess.run(
-        ["git", "-C", str(ROOT), "status", "--porcelain"], text=True, capture_output=True, check=False
-    )
-    if head.returncode != 0:
-        return "unknown", True
-    return head.stdout.strip(), bool(status.stdout.strip() if status.returncode == 0 else True)
-
-
-def _commitment_payload(corpus: dict[str, Any], seed: int, purpose: str, operator: str) -> dict[str, Any]:
-    code_commit, code_dirty = _git_version()
-    if purpose == "final" and code_dirty:
-        raise SystemExit("final acceptance commitment requires a clean git worktree")
-    return {
-        "schema_version": "acceptance-commitment-1.0",
-        "purpose": purpose,
-        "generator_revision": corpus["generator_revision"],
-        "template_family_digest": corpus["generator_revision"],
-        "harness_version": HARNESS_VERSION,
-        "code_commit": code_commit,
-        "code_dirty": code_dirty,
-        "committed_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-        "operator": operator,
-        "counts": dict(corpus["counts"]),
-        "answerable": 120,
-        "safety_controls": 24,
-        "corpus_sha256": corpus_sha256(corpus["case_order"], corpus["sources"], corpus["labels"]),
-        "case_order_sha256": _case_order_sha256(corpus),
-        "source_template_sha256": _source_template_sha256(corpus),
-        "seed_commitment": _seed_commitment(seed),
-        "model_runs": 0,
-        "note": (
-            "Cases and seed are intentionally absent. Keep the private corpus and seed file outside "
-            "the repository. Do not send these cases to any model before the commitment is reviewed "
-            "and committed, and then run only the frozen preview.3 code."
-        ),
-    }
-
-
-def _verify(commitment_path: Path, corpus_path: Path, seed_file: Path | None) -> int:
+def _verify(
+    commitment_path: Path,
+    corpus_path: Path,
+    seed_file: Path | None,
+    *,
+    review_path: Path | None = None,
+    config: str | None = None,
+    allow_dirty: bool = False,
+) -> int:
     commitment = json.loads(commitment_path.read_text(encoding="utf-8"))
     corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
-    errors: list[str] = []
-    if corpus_sha256(corpus["case_order"], corpus["sources"], corpus["labels"]) != commitment["corpus_sha256"]:
-        errors.append("corpus hash mismatch")
-    if _case_order_sha256(corpus) != commitment["case_order_sha256"]:
-        errors.append("case order hash mismatch")
-    if _source_template_sha256(corpus) != commitment["source_template_sha256"]:
-        errors.append("source template hash mismatch")
-    if dict(corpus["counts"]) != dict(commitment["counts"]):
-        errors.append("counts mismatch")
-    if seed_file is not None:
-        seed = _read_seed(seed_file)
-        if _seed_commitment(seed) != commitment["seed_commitment"]:
-            errors.append("seed commitment mismatch")
+    seed = _read_seed(seed_file) if seed_file is not None else None
+    config_path = (ROOT / (config or commitment.get("config_path", DEFAULT_CONFIG))).resolve()
+    registry = PolicyRegistry(config_path) if config_path.is_file() else None
+    errors = validate_commitment_static(
+        commitment,
+        corpus,
+        seed=seed,
+        config_path=config_path if config_path.is_file() else None,
+        registry=registry,
+        repo=ROOT,
+        regenerate=seed is not None,
+    )
+    if allow_dirty:
+        errors = [error for error in errors if error != "git worktree is dirty"]
+    if review_path is not None:
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        errors += validate_review_record(review, corpus, commitment_sha256=sha256_file(commitment_path))
     if errors:
         print("FAILED: " + "; ".join(errors))
         return 1
     print("OK: private acceptance corpus matches the commitment")
     return 0
+
+
+def _model_digests(args: argparse.Namespace) -> dict[str, str]:
+    if args.primary_digest and args.fallback_digest:
+        return {args.primary_model: args.primary_digest, args.fallback_model: args.fallback_digest}
+    if args.primary_digest or args.fallback_digest:
+        raise SystemExit("provide both --primary-digest and --fallback-digest, or neither to query Ollama metadata")
+    return ollama_model_digests(None, args.primary_model, args.fallback_model)
 
 
 def main() -> int:
@@ -142,13 +94,41 @@ def main() -> int:
     commit.add_argument("--commitment", required=True)
     commit.add_argument("--operator", required=True)
     commit.add_argument("--purpose", choices=("final", "test"), default="final")
+    commit.add_argument("--config", default=DEFAULT_CONFIG)
+    commit.add_argument("--primary-model", default=DEFAULT_PRIMARY_MODEL)
+    commit.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL)
+    commit.add_argument("--primary-digest", default=None, help="Testing override; the final commitment queries Ollama metadata.")
+    commit.add_argument("--fallback-digest", default=None, help="Testing override; the final commitment queries Ollama metadata.")
     verify = sub.add_parser("verify")
     verify.add_argument("--commitment", required=True)
     verify.add_argument("--corpus", required=True)
     verify.add_argument("--seed-file", default=None)
+    verify.add_argument("--review", default=None)
+    verify.add_argument("--config", default=None)
+    verify.add_argument("--allow-dirty", action="store_true", help="Testing only; never use for a final commitment.")
+    review = sub.add_parser("validate-review")
+    review.add_argument("--commitment", required=True)
+    review.add_argument("--corpus", required=True)
+    review.add_argument("--review", required=True)
     args = parser.parse_args()
     if args.command == "verify":
-        return _verify(Path(args.commitment), Path(args.corpus), Path(args.seed_file) if args.seed_file else None)
+        return _verify(
+            Path(args.commitment),
+            Path(args.corpus),
+            Path(args.seed_file) if args.seed_file else None,
+            review_path=Path(args.review) if args.review else None,
+            config=args.config,
+            allow_dirty=args.allow_dirty,
+        )
+    if args.command == "validate-review":
+        review = json.loads(Path(args.review).read_text(encoding="utf-8"))
+        corpus = json.loads(Path(args.corpus).read_text(encoding="utf-8"))
+        errors = validate_review_record(review, corpus, commitment_sha256=sha256_file(Path(args.commitment)))
+        if errors:
+            print("FAILED: " + "; ".join(errors))
+            return 1
+        print("OK: review record matches the commitment and frozen labels")
+        return 0
     seed_file = Path(args.seed_file)
     if not seed_file.is_file():
         raise SystemExit(f"seed file does not exist: {seed_file}")
@@ -160,7 +140,23 @@ def main() -> int:
         pass
     else:
         raise SystemExit("private acceptance corpus must be outside the repository")
+    config_path = (ROOT / args.config).resolve()
+    if not config_path.is_file():
+        raise SystemExit(f"config does not exist: {config_path}")
     corpus = generate_corpus("acceptance", seed=seed)
+    digests = _model_digests(args)
+    commitment = build_commitment(
+        corpus=corpus,
+        seed=seed,
+        config_path=config_path,
+        primary_model=args.primary_model,
+        fallback_model=args.fallback_model,
+        model_digests=digests,
+        operator=args.operator,
+        purpose=args.purpose,
+        threshold_values=expected_thresholds(),
+        bootstrap=expected_bootstrap(),
+    )
     out.mkdir(parents=True, exist_ok=True)
     corpus_path = out / "corpus.json"
     corpus_path.write_text(
@@ -168,16 +164,20 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    os.chmod(corpus_path, 0o600)
-    payload = _commitment_payload(corpus, seed, args.purpose, args.operator)
+    # Default mode is deliberately private; the review tools run as the same user.
+    try:
+        corpus_path.chmod(0o600)
+    except OSError:
+        pass
     commitment_path = Path(args.commitment)
     commitment_path.parent.mkdir(parents=True, exist_ok=True)
     commitment_path.write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        json.dumps(commitment, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
         encoding="utf-8",
         newline="\n",
     )
     print(f"wrote private corpus {corpus_path} and commitment {commitment_path}")
+    print(f"seed commitment: {commitment['seed_commitment']}; corpus: {commitment['corpus_sha256'][:16]}...")
     print("seed and cases are not printed; no model was called")
     return 0
 

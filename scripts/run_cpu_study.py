@@ -35,6 +35,14 @@ from fallback_verdict.adapters import AdapterRegistry, ProviderError
 from fallback_verdict.contracts import parse_source
 from fallback_verdict.policy import PolicyRegistry
 from fallback_verdict.utils import canonical_json
+from fallback_verdict_eval.acceptance import (
+    host_fingerprint,
+    ollama_model_digests,
+    validate_commitment_static,
+    validate_model_binding,
+    validate_review_record,
+)
+from fallback_verdict_eval.acceptance import sha256_file as acceptance_sha256_file
 from fallback_verdict_eval.corpus import generate_corpus, write_corpus
 from fallback_verdict_eval.study import corpus_sha256
 from fallback_verdict_eval.study_bundle import build_study_bundle
@@ -43,7 +51,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = "config/routes.ollama.yaml"
 DEFAULT_PRIMARY_MODEL = "qwen2.5:1.5b-instruct"
 DEFAULT_FALLBACK_MODEL = "qwen2.5:3b-instruct-q4_K_M"
-RUNNER_REVISION = "fallback-verdict-runner-v2"
+RUNNER_REVISION = "fallback-verdict-runner-v3"
 WARMUP_EXAMPLES = (
     (
         "invoice_due_v1",
@@ -170,6 +178,7 @@ def _conditions_digest(
     primary_revision: str,
     fallback_revision: str,
     selection: dict[str, Any] | None = None,
+    acceptance_context: dict[str, Any] | None = None,
 ) -> str:
     payload = {
         "runner_revision": RUNNER_REVISION,
@@ -190,6 +199,7 @@ def _conditions_digest(
         "primary_revision": primary_revision,
         "fallback_revision": fallback_revision,
         "selection": selection or {},
+        "acceptance": acceptance_context or None,
     }
     return _sha256_bytes(canonical_json(payload).encode("utf-8"))
 
@@ -629,7 +639,7 @@ def _live_run(
                     pid, port = ports[policy_id]
                     pids = [pid, ollama_pid, *_process_tree(ollama_pid)]
                     before = _cpu_snapshot(pids)
-                    request_id = f"live-{run_id}-{index:04d}-{case_id}-{policy_id}"
+                    request_id = f"req-{run_id}-{index:04d}-{case_id}-{policy_id}"
                     key = f"study-{run_id}-{index:04d}-{case_id}-{policy_id}"
                     started = time.perf_counter()
                     response = client.post(
@@ -721,32 +731,157 @@ def _price_card(registry: PolicyRegistry) -> dict[str, Any]:
     return {"unit": unit or "microusd", "revision": revision or "local-cpu-v1", "per_attempt_microusd": charges}
 
 
+def _read_seed_file(path: Path) -> int:
+    raw = path.read_text(encoding="utf-8").strip()
+    if not raw:
+        raise SystemExit("acceptance seed file is empty")
+    try:
+        return int(raw, 0)
+    except ValueError as exc:
+        raise SystemExit("acceptance seed file must contain one integer") from exc
+
+
+def _acceptance_preflight(args: argparse.Namespace, repo: Path, config_path: Path) -> dict[str, Any]:
+    """Verify commitment, frozen corpus, seed, review and models before any inference.
+
+    Static refusals (flags, hashes, review, config, host, code, thresholds) happen
+    before the /api/tags metadata read.  The only Ollama call here is metadata;
+    any capture/model dispatch starts after this function returns.
+    """
+
+    forbidden: list[tuple[str, Any]] = [
+        ("--seed", args.seed is not None),
+        ("--limit", args.limit is not None),
+        ("--live-case-ids", args.live_case_ids is not None),
+        ("--no-safety", not args.include_safety),
+        ("--resume", bool(args.resume)),
+    ]
+    for name, present in forbidden:
+        if present:
+            raise SystemExit(f"acceptance preflight refused: {name} is not allowed for the final acceptance run")
+    missing = [
+        name
+        for name, value in (
+            ("--commitment", args.commitment),
+            ("--corpus", args.corpus),
+            ("--seed-file", args.seed_file),
+            ("--review", args.review),
+        )
+        if not value
+    ]
+    if missing:
+        raise SystemExit("acceptance preflight requires " + ", ".join(missing))
+    commitment_path = Path(args.commitment).resolve()
+    corpus_path = Path(args.corpus).resolve()
+    seed_path = Path(args.seed_file).resolve()
+    review_path = Path(args.review).resolve()
+    for label, path in (
+        ("commitment", commitment_path),
+        ("corpus", corpus_path),
+        ("seed file", seed_path),
+        ("review", review_path),
+    ):
+        if not path.is_file():
+            raise SystemExit(f"acceptance preflight: {label} does not exist: {path}")
+    commitment_bytes = commitment_path.read_bytes()
+    commitment = json.loads(commitment_bytes.decode("utf-8"))
+    corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    seed = _read_seed_file(seed_path)
+    commitment_sha = _sha256_bytes(commitment_bytes)
+    review_sha = acceptance_sha256_file(review_path)
+    if commitment.get("purpose") != "final":
+        raise SystemExit("acceptance preflight refused: commitment purpose is not final")
+    if args.config != commitment.get("config_path"):
+        raise SystemExit("acceptance preflight refused: --config does not match the commitment")
+    if args.primary_model != commitment.get("model_tags", {}).get("P"):
+        raise SystemExit("acceptance preflight refused: primary model tag does not match the commitment")
+    if args.fallback_model != commitment.get("model_tags", {}).get("F"):
+        raise SystemExit("acceptance preflight refused: fallback model tag does not match the commitment")
+    registry = PolicyRegistry(config_path)
+    errors = validate_review_record(review, corpus, commitment_sha256=commitment_sha)
+    errors += validate_commitment_static(
+        commitment,
+        corpus,
+        seed=seed,
+        config_path=config_path,
+        registry=registry,
+        repo=repo,
+        host=host_fingerprint(),
+    )
+    if errors:
+        raise SystemExit("acceptance preflight refused: " + "; ".join(errors))
+    actual_digests = ollama_model_digests(None, args.primary_model, args.fallback_model)
+    binding_errors = validate_model_binding(commitment, actual_digests)
+    if binding_errors:
+        raise SystemExit("acceptance preflight refused: " + "; ".join(binding_errors))
+    _set_model_env(args.primary_model, args.fallback_model, actual_digests[args.primary_model], actual_digests[args.fallback_model])
+    return {
+        "commitment": commitment,
+        "commitment_sha256": commitment_sha,
+        "review": review,
+        "review_sha256": review_sha,
+        "corpus": corpus,
+        "seed": seed,
+        "registry": registry,
+        "primary": args.primary_model,
+        "fallback": args.fallback_model,
+        "digests": actual_digests,
+        "acceptance_context": {
+            "commitment_sha256": commitment_sha,
+            "review_record_sha256": review_sha,
+            "corpus_sha256": commitment["corpus_sha256"],
+            "labels_sha256": commitment["labels_sha256"],
+            "case_order_sha256": commitment["case_order_sha256"],
+            "host": commitment["host"],
+            "thresholds": commitment["thresholds"],
+            "bootstrap": commitment["bootstrap"],
+            "reviewer_count": review["summary"]["reviewer_count"],
+            "independent_human_reviewer_count": review["summary"]["independent_human_reviewer_count"],
+            "disagreements": review["summary"]["disagreements"],
+            "unresolved": review["summary"]["unresolved"],
+        },
+    }
+
+
 def _run(args: argparse.Namespace) -> int:
     repo = Path(args.root).resolve()
     config_path = (repo / args.config).resolve()
     split = args.split
-    if split == "acceptance" and not args.promotion_evidence:
-        raise SystemExit("the acceptance split must be explicitly marked --promotion-evidence")
-    if split == "development" and args.promotion_evidence:
-        raise SystemExit("development evidence cannot be promotion evidence")
-    if split == "acceptance" and args.seed is None:
-        raise SystemExit(
-            "the acceptance split requires an explicit --seed; the final seed is not a public default"
-        )
-    if args.limit is not None and args.run_id is None:
-        args.run_id = f"smoke-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
-    primary = args.primary_model
-    fallback = args.fallback_model
-    base_url = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-    digests_by_tag = _ollama_model_digests(base_url, primary, fallback)
+    acceptance_context: dict[str, Any] | None = None
+    review: dict[str, Any] | None = None
+    review_sha256: str | None = None
+    if split == "acceptance":
+        if not args.promotion_evidence:
+            raise SystemExit("the acceptance split must be explicitly marked --promotion-evidence")
+        preflight = _acceptance_preflight(args, repo, config_path)
+        primary = preflight["primary"]
+        fallback = preflight["fallback"]
+        digests_by_tag = preflight["digests"]
+        registry = preflight["registry"]
+        corpus = preflight["corpus"]
+        review = preflight["review"]
+        review_sha256 = preflight["review_sha256"]
+        acceptance_context = preflight["acceptance_context"]
+        cases = list(corpus["case_order"])
+        live_cases = cases
+    else:
+        if args.promotion_evidence:
+            raise SystemExit("development evidence cannot be promotion evidence")
+        if args.limit is not None and args.run_id is None:
+            args.run_id = f"smoke-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
+        primary = args.primary_model
+        fallback = args.fallback_model
+        base_url = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+        digests_by_tag = _ollama_model_digests(base_url, primary, fallback)
+        _set_model_env(primary, fallback, digests_by_tag[primary], digests_by_tag[fallback])
+        registry = PolicyRegistry(config_path)
+        corpus = generate_corpus(split, seed=args.seed, include_safety=args.include_safety)
+        corpus = _limit_corpus(corpus, args.limit)
+        cases = list(corpus["case_order"])
+        live_cases = cases
     primary_revision = digests_by_tag[primary]
     fallback_revision = digests_by_tag[fallback]
-    _set_model_env(primary, fallback, primary_revision, fallback_revision)
-    registry = PolicyRegistry(config_path)
-    corpus = generate_corpus(split, seed=args.seed, include_safety=args.include_safety)
-    corpus = _limit_corpus(corpus, args.limit)
-    cases = list(corpus["case_order"])
-    live_cases = cases
     if args.live_case_ids:
         live_cases = [item.strip() for item in args.live_case_ids.split(",") if item.strip()]
         unknown = [case_id for case_id in live_cases if case_id not in cases]
@@ -770,6 +905,7 @@ def _run(args: argparse.Namespace) -> int:
         primary_revision=primary_revision,
         fallback_revision=fallback_revision,
         selection={"limit": args.limit, "live_case_ids": live_cases},
+        acceptance_context=acceptance_context,
     )
     run_id = args.run_id or f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
     if not all(character.isalnum() or character in "._-" for character in run_id):
@@ -811,6 +947,8 @@ def _run(args: argparse.Namespace) -> int:
                 "policy_digests": {
                     policy_id: registry.snapshot(policy_id).digest for policy_id in ("R0", "R1")
                 },
+        "acceptance": acceptance_context or None,
+        "review_record_sha256": review_sha256,
             },
         )
     out = Path(args.out).resolve()
@@ -912,18 +1050,68 @@ def _run(args: argparse.Namespace) -> int:
             else "Development CPU study · 48 answerable + 24 safety controls · full capture and live series"
         )
     )
-    provenance = (
-        f"{split} CPU study on {socket.gethostname()}; run={run_id}; code={code_commit[:12]}"
-        f"{' (dirty)' if code_dirty else ''}; models P={primary} ({primary_revision[:19]}) "
-        f"F={fallback} ({fallback_revision[:19]}); config={args.config}; "
-        "single-author labels; measured capture matrix and live series"
-        + (" (live subset explicitly recorded)." if partial_live else ".")
-    )
-    review_status = (
-        "Single-author acceptance study; not an independently reviewed holdout."
-        if split == "acceptance"
-        else "Single-author development study; tuning data, not a holdout."
-    )
+    if split == "acceptance":
+        assert review is not None and review_sha256 is not None and acceptance_context is not None
+        summary = review["summary"]
+        review_meta = {
+            "schema_version": review["schema_version"],
+            "reviewer_count": summary["reviewer_count"],
+            "single_reviewer": summary["single_reviewer"],
+            "label_revision": review["label_revision"],
+            "adjudication": summary["adjudication"],
+            "human_reviewer_count": summary["human_reviewer_count"],
+            "model_reviewer_count": summary["model_reviewer_count"],
+            "independent_reviewer_count": summary["independent_reviewer_count"],
+            "independent_human_reviewer_count": summary["independent_human_reviewer_count"],
+            "reviewers": [
+                {
+                    "id": item.get("id"),
+                    "type": item.get("type"),
+                    "is_author": item.get("is_author"),
+                    "independent_of_author": item.get("independent_of_author"),
+                }
+                for item in review["reviewers"]
+            ],
+            "protocol": review["protocol"],
+            "coverage": review["coverage"],
+            "approval": review["approval"],
+            "review_record_sha256": review_sha256,
+            "commitment_sha256": acceptance_context["commitment_sha256"],
+            "disagreements": summary["disagreements"],
+            "resolved": summary["resolved"],
+            "unresolved": summary["unresolved"],
+        }
+        provenance = (
+            f"{split} CPU study on {socket.gethostname()}; run={run_id}; code={code_commit[:12]}"
+            f"{' (dirty)' if code_dirty else ''}; models P={primary} ({primary_revision[:19]}) "
+            f"F={fallback} ({fallback_revision[:19]}); config={args.config}; "
+            f"commitment={acceptance_context['commitment_sha256'][:12]}; review={review_sha256[:12]}; "
+            f"labels independently reviewed by {summary['independent_reviewer_count']} reviewers "
+            f"({summary['independent_human_reviewer_count']} human, {summary['model_reviewer_count']} model); "
+            "measured capture matrix and live series."
+        )
+        review_status = (
+            f"Independent label review: {summary['independent_reviewer_count']} independent reviewers "
+            f"({summary['independent_human_reviewer_count']} human, {summary['model_reviewer_count']} model); "
+            f"disagreements={summary['disagreements']}, resolved={summary['resolved']}, "
+            f"unresolved={summary['unresolved']}; label_origin={review['protocol']['label_origin']}; "
+            f"adjudication: {summary['adjudication']}"
+        )
+    else:
+        review_meta = {
+            "reviewer_count": 1,
+            "single_reviewer": True,
+            "label_revision": corpus["generator_revision"],
+            "adjudication": "Single-author development labels; no second reviewer in this study.",
+        }
+        provenance = (
+            f"{split} CPU study on {socket.gethostname()}; run={run_id}; code={code_commit[:12]}"
+            f"{' (dirty)' if code_dirty else ''}; models P={primary} ({primary_revision[:19]}) "
+            f"F={fallback} ({fallback_revision[:19]}); config={args.config}; "
+            "single-author labels; measured capture matrix and live series"
+            + (" (live subset explicitly recorded)." if partial_live else ".")
+        )
+        review_status = "Single-author development study; tuning data, not a holdout."
     report = build_study_bundle(
         out,
         corpus=corpus,
@@ -938,12 +1126,7 @@ def _run(args: argparse.Namespace) -> int:
         promotion_evidence=bool(args.promotion_evidence),
         host=_host_metadata(),
         models=models,
-        review={
-            "reviewer_count": 1,
-            "single_reviewer": True,
-            "label_revision": corpus["generator_revision"],
-            "adjudication": "Single-author development labels; no second reviewer in this study.",
-        },
+        review=review_meta,
         measurement=measurement,
         price_card=_price_card(registry),
         timing={
@@ -954,14 +1137,18 @@ def _run(args: argparse.Namespace) -> int:
         study_id=f"{split}-cpu-study-{run_id}",
         bundle_id=f"{split}-cpu-study-{run_id}",
         title=(
-            "FallbackVerdict development CPU pilot"
-            if partial_live
-            else "FallbackVerdict development CPU study"
+            "FallbackVerdict acceptance CPU study"
+            if split == "acceptance"
+            else (
+                "FallbackVerdict development CPU pilot"
+                if partial_live
+                else "FallbackVerdict development CPU study"
+            )
         ),
         description=(
             "Measured local CPU study evidence. Development study uses tuning data; no acceptance holdout claim."
             if split == "development"
-            else "Measured local CPU study evidence for the acceptance split."
+            else "Measured local CPU study evidence for the acceptance split with an independently reviewed label record; run only after the owner's separate confirmation."
         ),
         provenance=provenance,
         review_status=review_status,
@@ -987,6 +1174,17 @@ def _run(args: argparse.Namespace) -> int:
             "config_sha256": config_sha256,
             "code_commit": code_commit,
             "code_dirty": code_dirty,
+            **(
+                {
+                    "labels_sha256": acceptance_context["labels_sha256"],
+                    "case_order_sha256": acceptance_context["case_order_sha256"],
+                    "commitment_sha256": acceptance_context["commitment_sha256"],
+                    "review_record_sha256": review_sha256,
+                    "corpus_sha256": acceptance_context["corpus_sha256"],
+                }
+                if split == "acceptance" and acceptance_context is not None
+                else {}
+            ),
         },
         run_id=run_id,
     )
@@ -1017,7 +1215,11 @@ def main() -> int:
     run_parser.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL)
     run_parser.add_argument("--ollama-pid", type=int, default=None)
     run_parser.add_argument("--port-base", type=int, default=18090)
-    run_parser.add_argument("--seed", type=int, default=None, help="Corpus seed; required explicitly for an acceptance run.")
+    run_parser.add_argument("--seed", type=int, default=None, help="Development corpus seed; forbidden for the final acceptance run.")
+    run_parser.add_argument("--commitment", default=None, help="Approved acceptance commitment JSON (required for acceptance).")
+    run_parser.add_argument("--corpus", default=None, help="Frozen private acceptance corpus JSON (required for acceptance).")
+    run_parser.add_argument("--seed-file", default=None, help="Private acceptance seed file; verified against the commitment before any model call.")
+    run_parser.add_argument("--review", default=None, help="Approved independent label-review record (required for acceptance).")
     run_parser.add_argument("--run-id", default=None, help="Stable run identifier; used in request keys and cache isolation.")
     run_parser.add_argument("--resume", action="store_true", help="Continue the same run only if every condition digest matches.")
     run_parser.add_argument("--limit", type=int, default=None, help="Limit cases for a small smoke run; do not publish the result.")

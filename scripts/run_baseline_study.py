@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Run the preview.3 local-CPU baseline ladder on the development split.
+"""Run the preview.4 local-CPU baseline ladder on the development split.
 
-The full development study already measured R0 and R1.  This runner measures the
-four comparison policies (P alone, F alone, transport-only fallback and
-transport+schema fallback) live on the same host, then combines them with the
-R0/R1 live rows from the frozen full study.  It never touches acceptance data
-and never sends a request to a remote model.
+This runner measures all comparison policies live on the same host: R0, R1,
+P_ONLY, F_ONLY, TRANSPORT_ONLY, TRANSPORT_SCHEMA and the deterministic
+RULES_ONLY extractor.  The frozen full development study supplies the corpus,
+labels and policy snapshots; its historical rows are not copied into this new
+bundle, so no historical request_id is republished.  It never touches acceptance
+data and never sends a request to a remote model.
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ from scripts import run_cpu_study as runner
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE_CONFIG = "config/routes.baselines.yaml"
-BASELINE_POLICIES = ("P_ONLY", "F_ONLY", "TRANSPORT_ONLY", "TRANSPORT_SCHEMA")
+BASELINE_POLICIES = ("P_ONLY", "F_ONLY", "TRANSPORT_ONLY", "TRANSPORT_SCHEMA", "RULES_ONLY")
 ALL_POLICIES = ("R0", "R1", *BASELINE_POLICIES)
 
 
@@ -60,7 +61,7 @@ def _conditions_digest(
     policy_digests: dict[str, str],
 ) -> str:
     payload = {
-        "runner_revision": "fallback-verdict-baseline-runner-v1",
+        "runner_revision": "fallback-verdict-baseline-runner-v2",
         "harness_version": runner.HARNESS_VERSION,
         "source_study_sha256": full_study_sha256,
         "config_profile": BASELINE_CONFIG,
@@ -70,7 +71,7 @@ def _conditions_digest(
         "code_dirty": code_dirty,
         "model_revisions": model_revisions,
         "policy_digests": policy_digests,
-        "selection": {"cases": "all_development", "policies": list(BASELINE_POLICIES)},
+        "selection": {"cases": "all_development", "policies": list(ALL_POLICIES)},
     }
     return runner._sha256_bytes(runner.canonical_json(payload).encode("utf-8"))
 
@@ -176,7 +177,7 @@ def _run_policy(
                 # start after the gateway warm-up, and must be included in CPU.
                 pids = [process.pid, ollama_pid, *runner._process_tree(ollama_pid)]
                 before = runner._cpu_snapshot(pids)
-                request_id = f"base-{run_id}-{policy_id}-{index:04d}-{case_id}"
+                request_id = f"req-base-{run_id}-{policy_id}-{index:04d}-{case_id}"
                 key = f"base-{run_id}-{index:04d}-{case_id}-{policy_id}"
                 started = time.perf_counter()
                 response = client.post(
@@ -355,11 +356,9 @@ def _run(args: argparse.Namespace) -> int:
             },
         )
     rows = _load_json(work_dir / "rows.json", []) if resuming else []
-    # The full study's R0/R1 rows are the frozen reference pair, not rerun here.
-    full_rows = list(study["live_series"]["rows"])
-    rows = [row for row in rows if row["policy_id"] in BASELINE_POLICIES]
+    rows = [row for row in rows if row["policy_id"] in ALL_POLICIES]
     ollama_pid = args.ollama_pid or runner._find_ollama_pid()
-    for offset, policy_id in enumerate(BASELINE_POLICIES):
+    for offset, policy_id in enumerate(ALL_POLICIES):
         rows = _run_policy(
             policy_id=policy_id,
             registry=registry,
@@ -376,7 +375,7 @@ def _run(args: argparse.Namespace) -> int:
             existing=rows,
         )
     # Reject incomplete or trace-unverified rows instead of publishing them.
-    for row in [*full_rows, *rows]:
+    for row in rows:
         if row.get("trace_verified") is not True:
             raise SystemExit(
                 f"trace verification failed for {row['case_id']}/{row['policy_id']}: refusing to build baseline report"
@@ -390,24 +389,24 @@ def _run(args: argparse.Namespace) -> int:
 
     snapshots = {policy_id: registry.snapshot(policy_id) for policy_id in ALL_POLICIES}
     for policy_id in ("R0", "R1"):
-        snapshots[policy_id] = bundle.policy_snapshots[policy_id]
+        if snapshots[policy_id].digest != bundle.policy_snapshots[policy_id].digest:
+            raise SystemExit(f"baseline policy snapshot changed after run: {policy_id}")
     metrics_bundle = MetricsBundle(snapshots)
-    rows_by_policy: dict[str, list[dict[str, Any]]] = {}
-    for policy_id in ("R0", "R1"):
-        rows_by_policy[policy_id] = [row for row in full_rows if row["policy_id"] == policy_id]
-    for policy_id in BASELINE_POLICIES:
-        rows_by_policy[policy_id] = [row for row in rows if row["policy_id"] == policy_id]
+    rows_by_policy: dict[str, list[dict[str, Any]]] = {
+        policy_id: [row for row in rows if row["policy_id"] == policy_id] for policy_id in ALL_POLICIES
+    }
     metrics = {
         policy_id: _metrics(rows_by_policy[policy_id], bundle=metrics_bundle, policy_id=policy_id)
         for policy_id in ALL_POLICIES
     }
     descriptions = {
-        "R0": "Frozen full-study base: transport/schema/citation fallback, no soft trigger",
-        "R1": "Frozen full-study candidate: R0 plus soft trigger on multiple durations",
+        "R0": "Base policy measured live in this ladder: transport/schema/citation fallback, no soft trigger",
+        "R1": "Candidate measured live in this ladder: R0 plus soft trigger on multiple durations",
         "P_ONLY": "Primary model only; no fallback attempt",
         "F_ONLY": "Fallback model only; no primary attempt",
         "TRANSPORT_ONLY": "Retry only on transport-class failures",
         "TRANSPORT_SCHEMA": "Retry on transport plus malformed/schema-invalid output",
+        "RULES_ONLY": "Deterministic extractor only; no LLM call, explicit abstention on ambiguity",
     }
     summary = {
         policy_id: _summary(metrics[policy_id], descriptions[policy_id]) for policy_id in ALL_POLICIES
@@ -431,7 +430,7 @@ def _run(args: argparse.Namespace) -> int:
             "F": {"model": fallback, "revision": digests[fallback]},
         },
         "measurement": {
-            "method": "live R0/R1 rows from the full development study plus live P_ONLY/F_ONLY/TRANSPORT_ONLY/TRANSPORT_SCHEMA rows measured sequentially on the same CPU host",
+            "method": "fresh all-policy live ladder (R0, R1, P_ONLY, F_ONLY, TRANSPORT_ONLY, TRANSPORT_SCHEMA, RULES_ONLY) measured sequentially on the same CPU host; frozen full study supplies corpus/labels/snapshots only",
             "cpu_method": "sum of /proc utime+stime for the selected gateway, ollama serve and helper processes",
             "warmup_requests_per_policy": len(runner.WARMUP_EXAMPLES),
             "warmup_examples": [
@@ -440,10 +439,10 @@ def _run(args: argparse.Namespace) -> int:
             ],
             "answerable_cases": 48,
             "safety_controls": 24,
-            "full_study_live_requests": 144,
+            "full_study_live_requests": 0,
             "baseline_live_requests": len(rows),
-            "total_live_requests_referenced": 144 + len(rows),
-            "note": "R0/R1 are the full study's interleaved paired rows, not rerun in this ladder; P/F/T/S are additional measured live requests.",
+            "total_live_requests_referenced": len(rows),
+            "note": "All seven policies are measured live in this ladder. Historical full-study and preview.3 baseline rows are preserved separately and are not copied here; RULES_ONLY makes no model call.",
         },
         "policies": {policy_id: registry.snapshot(policy_id).to_dict() for policy_id in ALL_POLICIES},
         "summary": summary,

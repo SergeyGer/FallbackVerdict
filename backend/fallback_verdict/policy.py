@@ -118,7 +118,7 @@ class Pricing(BaseModel):
 class ProviderConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    type: Literal["fixture", "ollama", "openai_compatible", "gemini"]
+    type: Literal["fixture", "ollama", "openai_compatible", "gemini", "rules"]
     model: str = Field(min_length=1, max_length=200)
     model_revision: str | None = Field(default=None, max_length=200)
     destination: Literal["local", "remote"]
@@ -156,6 +156,17 @@ class ProviderConfig(BaseModel):
                 raise ValueError("fixture providers require lane and fixture_bundle")
             if self.base_url or self.api_key_env:
                 raise ValueError("fixture providers cannot set base_url or api_key_env")
+        elif self.type == "rules":
+            if self.destination != "local" or self.lane is not None:
+                raise ValueError("rules providers must be local and must not set lane")
+            if self.fixture_bundle or self.base_url or self.api_key_env:
+                raise ValueError("rules providers cannot set fixture_bundle, base_url or api_key_env")
+            if (
+                self.pricing.fixed_microusd
+                or self.pricing.input_microusd_per_million
+                or self.pricing.output_microusd_per_million
+            ):
+                raise ValueError("rules providers must have zero pricing")
         elif self.type == "ollama":
             if self.destination != "local" or self.lane is not None:
                 raise ValueError("ollama providers must be local and must not set lane")

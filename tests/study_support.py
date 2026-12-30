@@ -160,7 +160,7 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
                     answer = _wrong_answer_for_special(label, source["text"])
                 rows.append(
                     {
-                        "request_id": f"live-{case_id}-{policy_id}",
+                        "request_id": f"req-{case_id}-{policy_id}",
                         "case_id": case_id,
                         "policy_id": policy_id,
                         "http_status": 200,
@@ -185,7 +185,7 @@ def build_pass_control(out: Path, *, missing_cpu: bool = False) -> tuple[Path, d
             else:
                 rows.append(
                     {
-                        "request_id": f"live-{case_id}-{policy_id}",
+                        "request_id": f"req-{case_id}-{policy_id}",
                         "case_id": case_id,
                         "policy_id": policy_id,
                         "http_status": 422,

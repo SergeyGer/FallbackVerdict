@@ -248,15 +248,35 @@ def _duration_obligation(clause: str, match: re.Match[str]) -> str:
     return best_kind or "other"
 
 
+def duration_occurrences(source: SourceDocument) -> list[tuple[str, int, str]]:
+    """Return (line_id, days, obligation_kind) in source order.
+
+    This is a parser helper, not an answer source: it reads only the synthetic
+    source and the same obligation-keyword rules as the precheck.  The rules-only
+    extractor uses it to cite the actual payment clause rather than any line that
+    merely contains a matching number of days.
+    """
+
+    occurrences: list[tuple[str, int, str]] = []
+    for line_id, line in source.lines.items():
+        for clause in re.split(r"[.;]", line):
+            for match in DURATION_PATTERN.finditer(clause):
+                occurrences.append((line_id, int(match.group(1)), _duration_obligation(clause, match)))
+    return occurrences
+
+
+def payment_duration_occurrences(source: SourceDocument) -> list[tuple[str, int]]:
+    """Payment-classified (line_id, days) occurrences, in source order."""
+
+    return [(line_id, value) for line_id, value, kind in duration_occurrences(source) if kind == "payment"]
+
+
 def _obligation_durations(source: SourceDocument) -> tuple[list[int], dict[str, list[int]]]:
     durations: list[int] = []
     by_kind: dict[str, list[int]] = {"payment": [], "notice": [], "delivery": [], "other": []}
-    for line in source.lines.values():
-        for clause in re.split(r"[.;]", line):
-            for match in DURATION_PATTERN.finditer(clause):
-                value = int(match.group(1))
-                durations.append(value)
-                by_kind[_duration_obligation(clause, match)].append(value)
+    for _line_id, value, kind in duration_occurrences(source):
+        durations.append(value)
+        by_kind[kind].append(value)
     return durations, by_kind
 
 
