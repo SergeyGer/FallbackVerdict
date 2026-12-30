@@ -1,12 +1,13 @@
 # FallbackVerdict preview.4 compliance and readiness report
 
 **Date:** 2026-12-30 · **Stage:** v1.0.0-preview.4 — Acceptance Readiness ·
-**Code:** `66b2235`; harness `1.0.0b4`; Studio `1.0.0-preview.4`; Docker
+**Code:** `a703459`; harness `1.0.0b4`; Studio `1.0.0-preview.4`; Docker
 `1.0.0b4`; corpus generator v2; study schema `1.1`.
 **Status:** preparation complete; **final acceptance not run**; **no stable
 v1.0.0**; **R0 active**; **R1 not promoted**; **v2 study profile**.
 No cloud/remote model, paid API or shadow traffic was used; no GitHub ruleset,
 event policy or acceptance threshold was weakened; PR #9 remains open/unmerged.
+**PR:** [PR #13](https://github.com/SergeyGer/FallbackVerdict/pull/13).
 
 ## 1. Stage tasks and evidence
 
@@ -15,7 +16,7 @@ event policy or acceptance threshold was weakened; PR #9 remains open/unmerged.
 | Review all 48 secret-scanning alerts individually | **48/48 false positive**, closed with reason false positive; 0 open secret-scanning, 0 code-scanning, 0 Dependabot; scanning/push protection enabled; future request IDs use `req-`; historical study/computing checksums unchanged. | [`docs/evidence/security-alerts/`](evidence/security-alerts/README.md); audit JSON |
 | Full rules-only baseline (no LLM) and comparison with all existing policies | **RULES_ONLY 48/48 useful, 0 wrong, 24/24 safety, 0 LLM calls, p95 20 ms, 350 ms CPU total** on 72 development cases; R0 45, R1 43, P_ONLY 43, F_ONLY 39, transport-only 43, transport+schema 43. No model call justified by correctness on this development set; rules-only recommended there; R0 stays active by owner decision. | [`examples/study/development-preview4-rules-only/`](../examples/study/development-preview4-rules-only/baselines.json); [`docs/preview4-acceptance-readiness.md`](preview4-acceptance-readiness.md) §2 |
 | §13 gateway overhead with worker on and off | 100 warm-ups + 1000 timed requests/mode, concurrency 8, 2 KiB; 4 vCPU/8 GiB scope; validation p95 0.029 ms; gateway p95 75.052 ms online / 80.937 ms offline; 0 errors; 1100 delivered online / 1100 pending offline. | [`docs/evidence/gateway-overhead/preview4-20261230/`](evidence/gateway-overhead/preview4-20261230/) |
-| Final seed, closed corpus, commitment | Private 128-bit seed; 144 cases (120+24, 24 critical, 20 families); semantic corpus `ba5e4352...`; labels `54cfb7ed...`; commitment `a5924a6c...`; no seed/cases/labels/IDs in the commitment. | [`docs/preview4-acceptance-readiness.md`](preview4-acceptance-readiness.md) §4; [`docs/acceptance-commitment.json`](acceptance-commitment.json) |
+| Final seed, closed corpus, commitment | Private 128-bit seed; 144 cases (120+24, 24 critical, 20 families); semantic corpus `ba5e4352...`; labels `54cfb7ed...`; commitment `c521264b...`; no seed/cases/labels/IDs in the commitment. | [`docs/preview4-acceptance-readiness.md`](preview4-acceptance-readiness.md) §4; [`docs/acceptance-commitment.json`](acceptance-commitment.json) |
 | Automatic commitment verification before first model call | Acceptance runner requires commitment/corpus/seed-file/review; rejects `--seed/--limit/--no-safety/--live-case-ids/--resume`; preflight verifies review, hashes/regeneration, config/prompts/policies, host, code tree, thresholds, bootstrap and actual model digests before capture/live; uses frozen corpus; metadata-only dry run pass; final run not started. | `scripts/run_cpu_study.py`; [`docs/preview4-acceptance-plan.md`](preview4-acceptance-plan.md); tests |
 | Independent review of all 120+24 labels | Two separate independent automated reviewers; **144/144 agreed, 0 disagreed, both approved**; 0 unresolved; review record bound to commitment/corpus/labels/artifacts; **no human reviewer; human_reviewer_count 0**; not claimed as human review. | [`docs/acceptance-review.json`](acceptance-review.json); [`docs/preview4-acceptance-review-protocol.md`](preview4-acceptance-review-protocol.md) |
 | R0/R1/v2 decisions | R0 active; R1 not activated (negative result allowed); v2 stays in the study profile; default active v1 prompts unchanged; v2-default decision requires a separate v1-vs-v2 comparison at the same models/conditions and is not made here. | [`docs/acceptance-review.json`](acceptance-review.json); readiness §6; final plan §4 |

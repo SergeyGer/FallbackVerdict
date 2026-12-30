@@ -7,6 +7,7 @@
 v1.0.0**; **R0 active**; **R1 not promoted**; **v2 study profile**.
 No cloud/remote model, paid API or shadow traffic was used; no GitHub ruleset,
 event policy or acceptance threshold was weakened; PR #9 remains open/unmerged.
+**PR:** [PR #13](https://github.com/SergeyGer/FallbackVerdict/pull/13).
 
 ## 1. Stage tasks and evidence
 

@@ -5,10 +5,11 @@
 **Stage:** Acceptance Readiness · **Harness / `fv --version`:** `1.0.0b4` ·
 **Studio:** `1.0.0-preview.4` · **Docker:** `1.0.0b4` · **Study schema:** `1.1` ·
 **Generator:** `fallback-verdict-corpus-v2`
-**PR / tag / release:** the preview.4 pull request on `main`; tag
-`v1.0.0-preview.4`; prerelease (`make_latest` not set). The final acceptance
-**model run is not started**; no final corpus is public; R0 active; R1 not
-promoted; v2 stays the study profile.
+**PR / tag / release:** [PR #13](https://github.com/SergeyGer/FallbackVerdict/pull/13)
+(squash merge on `main`); [tag `v1.0.0-preview.4`](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.4);
+prerelease (`make_latest` not set). The final acceptance **model run is not
+started**; no final corpus is public; R0 active; R1 not promoted; v2 stays the
+study profile.
 **Active default:** `config/routes.yaml` R0 with protected v1 prompts and v1
 four-case evidence. v2 (`routes.ollama`/`routes.baselines`) is the opt-in study
 profile.
@@ -59,14 +60,14 @@ bypass remains documented; the current ruleset has no bypass actors.
   [`docs/evidence/gateway-overhead/preview4-20261230/`](evidence/gateway-overhead/preview4-20261230/).
 - **Final acceptance preparation:** private 128-bit seed (commitment only
   published); closed 144-case corpus (120 answerable + 24 safety, 24 critical);
-  commitment `a5924a6c...` binding code `66b2235`/code tree, P/F model digests,
+  commitment `c521264b...` binding code `a703459`/code tree, P/F model digests,
   config/prompts/policies, host, thresholds, bootstrap and labels; pre-model
   preflight verifies everything before the first model call; final run not
   started. See [readiness](preview4-acceptance-readiness.md) and
   [final plan](preview4-acceptance-plan.md).
 - **Independent label review:** two separate independent **automated**
   reviewers; **144 agree / 0 disagree**, both approved, 0 unresolved; review
-  record `eec04a6d...`; raw artifacts private. **No human independent reviewer
+  record `635ed6b4...`; raw artifacts private. **No human independent reviewer
   participated** (`human_reviewer_count: 0`); not a human review claim. Owner
   must decide whether human review is additionally required before stable.
 - **Demo video:** 60 s, 1920x1080, captions + local ambient bed, no voiceover;

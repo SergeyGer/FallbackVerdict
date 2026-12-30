@@ -5,10 +5,11 @@
 **Stage:** Acceptance Readiness · **Harness / `fv --version`:** `1.0.0b4` ·
 **Studio:** `1.0.0-preview.4` · **Docker:** `1.0.0b4` · **Study schema:** `1.1` ·
 **Generator:** `fallback-verdict-corpus-v2`
-**PR / tag / release:** the preview.4 pull request on `main`; tag
-`v1.0.0-preview.4`; prerelease (`make_latest` not set). The final acceptance
-**model run is not started**; no final corpus is public; R0 active; R1 not
-promoted; v2 stays the study profile.
+**PR / tag / release:** [PR #13](https://github.com/SergeyGer/FallbackVerdict/pull/13)
+(squash merge on `main`); [tag `v1.0.0-preview.4`](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.4);
+prerelease (`make_latest` not set). The final acceptance **model run is not
+started**; no final corpus is public; R0 active; R1 not promoted; v2 stays the
+study profile.
 **Active default:** `config/routes.yaml` R0 with protected v1 prompts and v1
 four-case evidence. v2 (`routes.ollama`/`routes.baselines`) is the opt-in study
 profile.

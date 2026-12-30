@@ -4,13 +4,14 @@
 **final acceptance model run NOT started**, **stable `v1.0.0` NOT published**, **R0 active**,
 **R1 not promoted**, **v2 remains the opt-in study profile**.
 
-**Code:** `66b2235` (clean worktree at the final commitment; code tree SHA-256
-`79b01cacf0df616f565725d79d94ed6487fd208ca9364c21218ea631728f9099`).
+**Code:** `a703459` (clean worktree at the final commitment; code tree SHA-256
+`82f5a25b48c5b9fda552d50aa3544b011a23b165e011f0863339c7fb40949715`).
 **Final acceptance commitment:** [`docs/acceptance-commitment.json`](acceptance-commitment.json)
-(SHA-256 `a5924a6c700fadb74f42e85e2c0b9d7a6c79347f714e1165efde6519811c8204`).
+(SHA-256 `c521264b24f0a3b970c97f04029bc66669b3b9566f926e8a2975a2b663e76cda`).
 **Independent review record:** [`docs/acceptance-review.json`](acceptance-review.json)
-(SHA-256 `eec04a6d2ad6db497429fca3a00fd2adb30d27c80161ccbd854176796cd15bda`).
+(SHA-256 `635ed6b4dfc9cb488ec52b0a001498f4928bb23a402d37dc208d4b2f87043a8a`).
 **Final acceptance plan:** [`docs/preview4-acceptance-plan.md`](preview4-acceptance-plan.md).
+**Pull request:** [PR #13](https://github.com/SergeyGer/FallbackVerdict/pull/13).
 **One-minute demo:** [`docs/assets/demo/fallbackverdict-preview4-demo.mp4`](assets/demo/fallbackverdict-preview4-demo.mp4)
 (60 s, 1920x1080, captioned; ambient bed; no voiceover; storyboard in
 [`docs/assets/demo/README.md`](assets/demo/README.md)).
@@ -136,8 +137,8 @@ is enforced even though `Cpus_allowed_list` shows 0-11; this is recorded in
   20 template families** (12 answerable + 8 safety). No case text or label is
   printed in this report.
 - **Commitment:** `docs/acceptance-commitment.json`, schema
-  `acceptance-commitment-1.1`, purpose `final`, **code commit `66b2235`**, code
-  tree `79b01cac...`, **manifest:** models P `qwen2.5:1.5b-instruct`
+  `acceptance-commitment-1.1`, purpose `final`, **code commit `a703459`**, code
+  tree `82f5a25b...`, **manifest:** models P `qwen2.5:1.5b-instruct`
   (digest `65ec06548149...`) and F `qwen2.5:3b-instruct-q4_K_M` (digest
   `357c53fb659c...`); config `config/routes.ollama.yaml` SHA-256
   `6d9711fc...`; R0/R1 policy and prompt digests; host

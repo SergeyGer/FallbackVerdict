@@ -11,6 +11,7 @@
 **Independent review record:** [`docs/acceptance-review.json`](acceptance-review.json)
 (SHA-256 `635ed6b4dfc9cb488ec52b0a001498f4928bb23a402d37dc208d4b2f87043a8a`).
 **Final acceptance plan:** [`docs/preview4-acceptance-plan.md`](preview4-acceptance-plan.md).
+**Pull request:** [PR #13](https://github.com/SergeyGer/FallbackVerdict/pull/13).
 **One-minute demo:** [`docs/assets/demo/fallbackverdict-preview4-demo.mp4`](assets/demo/fallbackverdict-preview4-demo.mp4)
 (60 s, 1920x1080, captioned; ambient bed; no voiceover; storyboard in
 [`docs/assets/demo/README.md`](assets/demo/README.md)).
