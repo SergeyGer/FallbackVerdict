@@ -1,0 +1,36 @@
+{
+  "base_revision": "cc0e08b5700fbcb17d36e5b75cb51a5f7ed480ff",
+  "case_order_sha256": "770f03fe575cbdfbdd651c0c0ad0e30139c3a81b7f8454f4b7a8665e76c8974f",
+  "code_commit": "a7034595d7e5665fc7473b98dd4646b47bf8f76f",
+  "code_tree_sha256": "82f5a25b48c5b9fda552d50aa3544b011a23b165e011f0863339c7fb40949715",
+  "commitment_sha256": "c521264b24f0a3b970c97f04029bc66669b3b9566f926e8a2975a2b663e76cda",
+  "corpus_sha256": "ba5e4352562df84fc152348a7ec2ae005368748fa104674dd76e8f4af8ef3662",
+  "host": {
+    "cpu_model": "AMD EPYC Processor (with IBPB)",
+    "hostname": "vmd217536",
+    "kernel": "6.8.0-163-generic",
+    "memory_gib": 47.05,
+    "ollama_version": "ollama version is 0.40.25",
+    "os": "linux",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "vcpu": 12
+  },
+  "labels_sha256": "54cfb7edae9e992eea7e877df6b59396c03b5b1fe1f52c34edc3914a5d145858",
+  "model_calls_made": 0,
+  "model_digests": {
+    "qwen2.5:1.5b-instruct": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "model_tags": {
+    "F": "qwen2.5:3b-instruct-q4_K_M",
+    "P": "qwen2.5:1.5b-instruct"
+  },
+  "notes": "Clean cc0e08b checkout; Ollama server address matched to the listening process 3583245; no P/F model call. New private output/work directories. Command and protocol for the one-time final run.",
+  "ollama_base_url": "http://127.0.0.1:11436",
+  "ollama_server_pid": 3583245,
+  "review_record_sha256": "635ed6b4dfc9cb488ec52b0a001498f4928bb23a402d37dc208d4b2f87043a8a",
+  "schema_version": "final-acceptance-preflight-1.0",
+  "seed_commitment": "89afabd3bdeb7c55a0b7d89f0cb4c638a805df3febaa51b5fc915f9662cb950c",
+  "status": "passed"
+}

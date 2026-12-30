@@ -62,6 +62,21 @@ The generated test passes for R0 and fails for R1 until the harmful replacement 
 
 **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/) — static, read-only, built from the same CLI report; no login, secrets, or provider endpoints.
 
+## Final Acceptance & Comparative Evaluation (30 December 2026)
+
+The approved one-time final R0/R1 study and the separate zero-LLM RULES_ONLY
+extension on the frozen 144 cases are complete. The frozen R0/R1 verdict is
+**BLOCK** (`EFFICIENCY_GATE`, `NO_BENEFIT`): R1 and R0 both achieved 120/120
+useful, 0 wrong and 24/24 safety, but R1 used 133.3% of R0 CPU per useful
+response and gave no useful gain; **R1 is not promoted, R0 remains active**.
+RULES_ONLY achieved **120/120 useful, 0 wrong, 24/24 safety with 0 LLM calls,
+4.42 ms CPU/useful and 9 ms p95**; no case was found where an LLM was justified
+over rules-only. The R1 negative remains; no stable `v1.0.0`, no active-policy
+change, no seed/corpus/raw-label publication. Full report:
+[docs/final-acceptance-report.md](docs/final-acceptance-report.md); summary:
+[docs/evidence/final-acceptance/summary.json](docs/evidence/final-acceptance/summary.json);
+human review (24 critical + 24 control) is pending before any stable decision.
+
 ## Preview.4 status (30 December 2026)
 
 Preview.4 is the **Acceptance Readiness** stage: it closes the new security and
@@ -287,6 +302,7 @@ Secrets are never committed: `.git-token`, `.env`, local SQLite files and build 
 | Full development CPU study (preview.3) | **RUN / INCONCLUSIVE** — 144 captures + 144 live R0/R1, safety 24/24 both; R0 45 vs R1 43; R1 not promoted |
 | Rules-only baseline (preview.4) | **RUN** — 48/48 useful, 0 wrong, 24/24 safety, 0 LLM calls; R0/R1/P/F/T/S reference measured |
 | Gateway overhead (§13, preview.4) | **PASS** — validation p95 0.029 ms; gateway p95 75.052 ms online / 80.937 ms offline; 0 errors; worker on/off verified |
+| Final acceptance R0/R1 + RULES_ONLY (preview.4 code) | **RUN — BLOCK for R1** (`EFFICIENCY_GATE`, `NO_BENEFIT`); R0 120/120, R1 120/120, RULES_ONLY 120/120, 0 wrong, 24/24 safety; RULES_ONLY 0 LLM calls, 4.42 ms CPU/useful; R1 not promoted; no stable |
 | Final 120+24 acceptance corpus and model captures | **PREPARED, NOT RUN** — private seed/corpus/commitment/review ready; final model run requires owner confirmation; no final corpus publication |
 | Local Ollama acceptance pair | **RUN IN PREVIEW.3 DEVELOPMENT; FINAL NOT RUN** — P 1.5B / F 3B measured on development; final acceptance not started |
 | 48 secret-scanning alerts | **RESOLVED FALSE POSITIVE** — 0 open secret-scanning, 0 CodeQL, 0 Dependabot; scanning/push protection enabled |

@@ -3,6 +3,27 @@
 All notable changes are documented here. The format follows Keep a Changelog;
 this project uses preview releases while the full model study is outstanding.
 
+## [Unreleased] — Final Acceptance & Comparative Evaluation (2026-12-30)
+
+### Added
+
+- One-time frozen final R0/R1 study on the approved `cc0e08b` revision, base
+  commitment `c521264b...`, review `635ed6b4...`: 288 direct P/F captures + 288
+  client live requests, 4 separate live warm-ups; verdict **BLOCK**
+  (`EFFICIENCY_GATE`, `NO_BENEFIT`): R0 and R1 each 120/120 useful, 0 wrong,
+  24/24 safety; R1 CPU/useful 34,111 ms vs R0 25,587 ms (133.3%, gate 110%),
+  useful delta 0; R1 not promoted, R0 active; no stable.
+- Separate zero-LLM **RULES_ONLY** final extension frozen before measurement
+  (`docs/rules-only-final-commitment.json`): same 144 cases, 144 measured
+  requests + 2 warm-ups, **120/120 useful, 0 wrong, 24/24 safety, 0 LLM calls,
+  4.42 ms CPU/useful, p95 9 ms**; no case where an LLM was justified over
+  rules-only; R1 admission criteria unchanged.
+- Report: `docs/final-acceptance-report.md`; aggregate/case-outcome summary:
+  `docs/evidence/final-acceptance/summary.json`; review/human/preflight record:
+  `docs/final-acceptance-review-and-human-plan.md`; analysis:
+  `extensions/final_acceptance_analysis/analyze_final.py`; raw data remains
+  private. Human review of 24 critical + 24 control cases is pending; no stable.
+
 ## [1.0.0-preview.4] — 2026-12-30
 
 ### Added

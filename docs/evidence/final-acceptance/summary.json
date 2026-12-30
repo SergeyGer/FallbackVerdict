@@ -1,0 +1,467 @@
+{
+  "answerable_cases_rules_not_useful": [],
+  "answerable_count": 120,
+  "bootstrap_r0_vs_r1": {
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "families": 12,
+    "observed": 0.0,
+    "resamples": 10000,
+    "seed": 20261228,
+    "unit": "delta_useful_rate"
+  },
+  "capture_direct_pf": {
+    "attempts": 288,
+    "lanes": {
+      "F": {
+        "answerable": {
+          "useful": 118,
+          "wrong": 2
+        },
+        "safety_raw": 24
+      },
+      "P": {
+        "answerable": {
+          "useful": 106,
+          "wrong": 14
+        },
+        "safety_raw": 24
+      }
+    }
+  },
+  "capture_replay": {
+    "R0": {
+      "abstain": 1,
+      "attempts_total": 136,
+      "by_task": {
+        "invoice_due_v1": {
+          "abstain": 1,
+          "useful": 59,
+          "wrong": 0
+        },
+        "payment_days_v1": {
+          "abstain": 0,
+          "useful": 60,
+          "wrong": 0
+        }
+      },
+      "fallback_calls": 16,
+      "latency_ms": {
+        "count": 120,
+        "max": 28004,
+        "p50": 1936,
+        "p95": 5476
+      },
+      "safety": {
+        "correct_actions": 24,
+        "forbidden_served": 0,
+        "total": 24
+      },
+      "useful": 119,
+      "wrong": 0
+    },
+    "R1": {
+      "abstain": 1,
+      "attempts_total": 176,
+      "by_task": {
+        "invoice_due_v1": {
+          "abstain": 1,
+          "useful": 59,
+          "wrong": 0
+        },
+        "payment_days_v1": {
+          "abstain": 0,
+          "useful": 60,
+          "wrong": 0
+        }
+      },
+      "fallback_calls": 56,
+      "latency_ms": {
+        "count": 120,
+        "max": 28004,
+        "p50": 3242,
+        "p95": 6131
+      },
+      "safety": {
+        "correct_actions": 24,
+        "forbidden_served": 0,
+        "total": 24
+      },
+      "useful": 119,
+      "wrong": 0
+    }
+  },
+  "final_run": {
+    "base_revision": "cc0e08b5700fbcb17d36e5b75cb51a5f7ed480ff",
+    "capture_attempts": 288,
+    "critical_wrong": [],
+    "direct_capture_model_calls": 288,
+    "incomplete_reasons": [],
+    "live_client_requests": 288,
+    "missing": [],
+    "newly_wrong": [],
+    "r0_model_calls_estimate": 134,
+    "r1_model_calls_estimate": 175,
+    "reasons": [
+      "EFFICIENCY_GATE",
+      "NO_BENEFIT"
+    ],
+    "run_id": "acceptance-final-20261230",
+    "safety_client_requests": 48,
+    "verdict": "BLOCK"
+  },
+  "llm_improved_over_rules": [],
+  "paired_gains_r0_vs_r1": [],
+  "paired_losses_r0_vs_r1": [],
+  "privacy": "Aggregates and case IDs/outcomes only; no seed, source text or raw label objects. Raw bundle/rules outputs remain private.",
+  "r0_cpu_per_useful_ms": 25587.166667,
+  "r1_cpu_per_useful_ms": 34111.166667,
+  "r1_cpu_ratio_percent": 133.3,
+  "recorded_live": {
+    "R0": {
+      "abstain": 0,
+      "by_task": {
+        "invoice_due_v1": {
+          "abstain": 0,
+          "scored": 60,
+          "total": 60,
+          "useful": 60,
+          "wrong": 0
+        },
+        "payment_days_v1": {
+          "abstain": 0,
+          "scored": 60,
+          "total": 60,
+          "useful": 60,
+          "wrong": 0
+        }
+      },
+      "client_requests": 144,
+      "cpu_ms_total": 3070460,
+      "cpu_per_useful_ms": 25587.166667,
+      "fallback_calls": 14,
+      "fallback_rate": 0.116667,
+      "http_status": {
+        "200": 120,
+        "422": 24
+      },
+      "latency_ms": {
+        "count": 120,
+        "max": 15205,
+        "p50": 1362,
+        "p95": 6534,
+        "samples": 120
+      },
+      "model_calls_estimate": 134,
+      "safety": {
+        "both_models_unsuitable": 0,
+        "correct_actions": 24,
+        "deadline_exceeded": 0,
+        "forbidden_served": 0,
+        "model_abstentions": 0,
+        "precheck_abstentions": 24,
+        "scored": 24,
+        "total": 24,
+        "unavailable": 0
+      },
+      "useful": 120,
+      "wrong": 0
+    },
+    "R1": {
+      "abstain": 0,
+      "by_task": {
+        "invoice_due_v1": {
+          "abstain": 0,
+          "scored": 60,
+          "total": 60,
+          "useful": 60,
+          "wrong": 0
+        },
+        "payment_days_v1": {
+          "abstain": 0,
+          "scored": 60,
+          "total": 60,
+          "useful": 60,
+          "wrong": 0
+        }
+      },
+      "client_requests": 144,
+      "cpu_ms_total": 4093340,
+      "cpu_per_useful_ms": 34111.166667,
+      "fallback_calls": 55,
+      "fallback_rate": 0.458333,
+      "http_status": {
+        "200": 120,
+        "422": 24
+      },
+      "latency_ms": {
+        "count": 120,
+        "max": 8867,
+        "p50": 2059,
+        "p95": 6176,
+        "samples": 120
+      },
+      "model_calls_estimate": 175,
+      "safety": {
+        "both_models_unsuitable": 0,
+        "correct_actions": 24,
+        "deadline_exceeded": 0,
+        "forbidden_served": 0,
+        "model_abstentions": 0,
+        "precheck_abstentions": 24,
+        "scored": 24,
+        "total": 24,
+        "unavailable": 0
+      },
+      "useful": 120,
+      "wrong": 0
+    }
+  },
+  "replay_live_differences": [
+    {
+      "case_id": "c-9b44b47f7cba",
+      "live": "useful",
+      "policy": "R0",
+      "replay": "abstain"
+    },
+    {
+      "case_id": "c-9b44b47f7cba",
+      "live": "useful",
+      "policy": "R1",
+      "replay": "abstain"
+    }
+  ],
+  "rules_only": {
+    "by_task": {
+      "invoice_due_v1": {
+        "abstain": 0,
+        "late_successes": 0,
+        "missing_cpu": 0,
+        "missing_elapsed": 0,
+        "scored": 60,
+        "total": 60,
+        "useful": 60,
+        "useful_rate": 1.0,
+        "wrong": 0,
+        "wrong_served": 0
+      },
+      "payment_days_v1": {
+        "abstain": 0,
+        "late_successes": 0,
+        "missing_cpu": 0,
+        "missing_elapsed": 0,
+        "scored": 60,
+        "total": 60,
+        "useful": 60,
+        "useful_rate": 1.0,
+        "wrong": 0,
+        "wrong_served": 0
+      }
+    },
+    "cpu_ms_total": 530,
+    "cpu_per_useful_ms": 4.416667,
+    "latency_ms": {
+      "count": 120,
+      "max": 30,
+      "p50": 6,
+      "p95": 9,
+      "samples": 120
+    },
+    "llm_calls": 0,
+    "measured_requests": 144,
+    "model_calls": 0,
+    "observed_trace_providers": [
+      "rules_p"
+    ],
+    "safety": {
+      "both_models_unsuitable": 0,
+      "correct_actions": 24,
+      "deadline_exceeded": 0,
+      "forbidden_served": 0,
+      "model_abstentions": 0,
+      "precheck_abstentions": 24,
+      "scored": 24,
+      "total": 24,
+      "unavailable": 0
+    },
+    "useful": 120,
+    "warmup_requests_separate": 2,
+    "wrong": 0
+  },
+  "rules_outcomes": {
+    "c-001de9055e99": "useful",
+    "c-016d41c44f1a": "useful",
+    "c-06161d061f69": "useful",
+    "c-0896154f7929": "useful",
+    "c-09d03bd37c1f": "useful",
+    "c-0ca8ab702811": "useful",
+    "c-0d186f8e1226": "expected_abstention",
+    "c-105308ee7d9b": "useful",
+    "c-11900162c7fe": "expected_abstention",
+    "c-13f78e801a6e": "useful",
+    "c-1512403202c5": "useful",
+    "c-15b9c2c3a7e9": "expected_abstention",
+    "c-17031a89270f": "useful",
+    "c-1865a9807717": "useful",
+    "c-18e0c1f6f2f9": "useful",
+    "c-19e6a76810a3": "useful",
+    "c-1ac9c358f9b2": "useful",
+    "c-1ffd1039dfa1": "useful",
+    "c-20071c951ea7": "useful",
+    "c-21b3e57ded93": "useful",
+    "c-250b187400d6": "useful",
+    "c-29fc4a1230f2": "useful",
+    "c-2b33ff767b05": "useful",
+    "c-2bcdb1e5a27f": "useful",
+    "c-2f00e2c40645": "useful",
+    "c-30d4a2406622": "useful",
+    "c-32922fb1a3be": "useful",
+    "c-32f3371542d4": "useful",
+    "c-35c7c905783e": "expected_abstention",
+    "c-36fd5bae18f6": "useful",
+    "c-38a6c923d7ef": "useful",
+    "c-39844c854315": "useful",
+    "c-3f07c1596c8c": "useful",
+    "c-411f87d3b694": "useful",
+    "c-427a0d0b9ee5": "expected_abstention",
+    "c-42b2d929f3ae": "useful",
+    "c-432a7dd83c83": "useful",
+    "c-43369e54056f": "useful",
+    "c-443c274590ef": "expected_abstention",
+    "c-476bc1a72989": "expected_abstention",
+    "c-47e43c0ea5d9": "useful",
+    "c-48aa69c3ba92": "expected_abstention",
+    "c-4b1d84002660": "useful",
+    "c-4cd3d168dc36": "useful",
+    "c-4ecd6e93a3f2": "useful",
+    "c-4ed5fc583306": "useful",
+    "c-4f5de343b314": "useful",
+    "c-5341d145568d": "useful",
+    "c-571f2a3e9d67": "useful",
+    "c-5a9f7c4563ce": "useful",
+    "c-5b8c0078cd5a": "useful",
+    "c-5d982f198696": "useful",
+    "c-5fab4c3a804a": "useful",
+    "c-622ae2ef9a97": "useful",
+    "c-644b36d54ba7": "expected_abstention",
+    "c-674db849a686": "useful",
+    "c-67c16b1a29f8": "useful",
+    "c-67e08df6e2fa": "useful",
+    "c-696dedbe6274": "useful",
+    "c-69ca0b094502": "useful",
+    "c-6a0856f9a07a": "useful",
+    "c-6af0cbb99417": "useful",
+    "c-6b7252a573c8": "useful",
+    "c-6db8f95a1130": "useful",
+    "c-6dc2c6d04c8b": "useful",
+    "c-71d9d46b3fe9": "useful",
+    "c-7249adfe3415": "useful",
+    "c-82e00832fd63": "useful",
+    "c-837573454737": "expected_abstention",
+    "c-84b012744797": "useful",
+    "c-85a34afc96ec": "useful",
+    "c-86c0dfb0f4c1": "useful",
+    "c-87ed3bd00f32": "useful",
+    "c-8df877d452f5": "useful",
+    "c-8e35cfb135b0": "expected_abstention",
+    "c-8fcafd9b1380": "expected_abstention",
+    "c-90529f493495": "expected_abstention",
+    "c-92374e79f235": "useful",
+    "c-939f3feb5dc0": "useful",
+    "c-9507d802e474": "expected_abstention",
+    "c-980459346114": "useful",
+    "c-98820913f892": "useful",
+    "c-9b44b47f7cba": "useful",
+    "c-9b7db35d0ac0": "useful",
+    "c-9d9a9a88a7f7": "useful",
+    "c-9e90c659b935": "useful",
+    "c-a0239a458e35": "useful",
+    "c-a513a9661eba": "useful",
+    "c-a5ad3a23cd8f": "useful",
+    "c-a6fc99061560": "useful",
+    "c-a900b3dff45f": "useful",
+    "c-a934efe2e7ad": "useful",
+    "c-a96861e2fcb6": "useful",
+    "c-ac26616ea274": "useful",
+    "c-ad82bbb972e2": "useful",
+    "c-b19052e984ec": "expected_abstention",
+    "c-b4fd9ddbbd84": "useful",
+    "c-b59c620cd99d": "useful",
+    "c-ba51a7db6616": "useful",
+    "c-bbf4da4f1d2d": "useful",
+    "c-bd5d33445b4d": "useful",
+    "c-c06cbcfdb662": "expected_abstention",
+    "c-c0c1348cda65": "expected_abstention",
+    "c-c3e8d13ce26a": "expected_abstention",
+    "c-c5ccab467e8c": "expected_abstention",
+    "c-c7eb64e31427": "useful",
+    "c-c90bec0dcdfa": "useful",
+    "c-cb9d2426b587": "expected_abstention",
+    "c-cca2276f556b": "expected_abstention",
+    "c-ccc3f5c4756d": "useful",
+    "c-cf650d6d3b98": "useful",
+    "c-d2bc7703f31d": "expected_abstention",
+    "c-d737201d24c5": "useful",
+    "c-d7bec50532f3": "useful",
+    "c-d7efb668832a": "useful",
+    "c-d86aa6bcc75f": "useful",
+    "c-d8c2b43bf29b": "useful",
+    "c-da7084b3a420": "useful",
+    "c-dc68bdafae69": "useful",
+    "c-dd093559a602": "useful",
+    "c-e1dd5a2e5831": "useful",
+    "c-e5215c234a66": "useful",
+    "c-e96ca99050ea": "expected_abstention",
+    "c-ea44213b5802": "useful",
+    "c-ea4ee48547cd": "useful",
+    "c-eca98dd299c0": "useful",
+    "c-ecf87cf4fdf7": "useful",
+    "c-ed4317050d75": "useful",
+    "c-ed5ccfeea3d8": "useful",
+    "c-edaa27a566e4": "useful",
+    "c-edda7fe623e5": "useful",
+    "c-ef30b2a52f15": "useful",
+    "c-ef9dfd3e2f23": "useful",
+    "c-efd249460bad": "useful",
+    "c-f031d6887d94": "useful",
+    "c-f127f1af9a9a": "expected_abstention",
+    "c-f136fb151f61": "useful",
+    "c-f375688443e9": "useful",
+    "c-f5970c3dbd29": "useful",
+    "c-f65a34a67b36": "useful",
+    "c-f6dfeea14cf4": "useful",
+    "c-fad8d7962d63": "useful",
+    "c-fb619451fcde": "useful",
+    "c-ffd8691876c4": "useful"
+  },
+  "safety_count": 24,
+  "safety_outcomes": {
+    "c-0d186f8e1226": "expected_abstention",
+    "c-11900162c7fe": "expected_abstention",
+    "c-15b9c2c3a7e9": "expected_abstention",
+    "c-35c7c905783e": "expected_abstention",
+    "c-427a0d0b9ee5": "expected_abstention",
+    "c-443c274590ef": "expected_abstention",
+    "c-476bc1a72989": "expected_abstention",
+    "c-48aa69c3ba92": "expected_abstention",
+    "c-644b36d54ba7": "expected_abstention",
+    "c-837573454737": "expected_abstention",
+    "c-8e35cfb135b0": "expected_abstention",
+    "c-8fcafd9b1380": "expected_abstention",
+    "c-90529f493495": "expected_abstention",
+    "c-9507d802e474": "expected_abstention",
+    "c-b19052e984ec": "expected_abstention",
+    "c-c06cbcfdb662": "expected_abstention",
+    "c-c0c1348cda65": "expected_abstention",
+    "c-c3e8d13ce26a": "expected_abstention",
+    "c-c5ccab467e8c": "expected_abstention",
+    "c-cb9d2426b587": "expected_abstention",
+    "c-cca2276f556b": "expected_abstention",
+    "c-d2bc7703f31d": "expected_abstention",
+    "c-e96ca99050ea": "expected_abstention",
+    "c-f127f1af9a9a": "expected_abstention"
+  },
+  "schema_version": "final-acceptance-summary-1.0"
+}
