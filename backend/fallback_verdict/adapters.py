@@ -20,9 +20,13 @@ import httpx
 
 from fallback_verdict import __version__ as VERSION
 from fallback_verdict.contracts import (
+    INVOICE_TASK,
     MAX_PROVIDER_RESPONSE_BYTES,
+    PAYMENT_TASK,
     SourceDocument,
     parse_source,
+    payment_duration_occurrences,
+    precheck_source,
 )
 from fallback_verdict.policy import GatewayConfig, ProviderConfig
 from fallback_verdict.utils import sha256_bytes
@@ -293,6 +297,60 @@ class FixtureAdapter(ModelAdapter):
             finish_reason=capture.get("finish_reason"),
             usage=usage,
             refusal=refusal,
+            http_status=200,
+        )
+
+
+class RulesAdapter(ModelAdapter):
+    """Deterministic rules-only extractor; never calls an LLM or the network.
+
+    Explicit invoice due labels and unambiguous payment clauses are answered.
+    Everything else is an explicit abstention.  The shared precheck, runtime
+    checks and independent scorer still run around this adapter; it reads only
+    the parsed source and never labels, expectations or severity.
+    """
+
+    async def generate(
+        self,
+        *,
+        task: str,
+        source: SourceDocument,
+        system_prompt: str,
+        timeout_ms: int,
+    ) -> ProviderResult:
+        del system_prompt, timeout_ms
+        try:
+            precheck = precheck_source(source)
+            answer: dict[str, Any] | None = None
+            if precheck.proceeds and task == INVOICE_TASK and precheck.invoice is not None:
+                facts = precheck.invoice
+                if facts.due_lines:
+                    answer = {
+                        "amount_minor": facts.due_minor,
+                        "currency": facts.currency,
+                        "evidence_id": facts.due_lines[0],
+                    }
+            elif precheck.proceeds and task == PAYMENT_TASK and len(precheck.payment_durations) == 1:
+                days = precheck.payment_durations[0]
+                line = next(
+                    (line_id for line_id, value in payment_duration_occurrences(source) if value == days),
+                    None,
+                )
+                if line is not None:
+                    answer = {"days": days, "evidence_id": line}
+            content = json.dumps(answer if answer is not None else {"abstain": True}, ensure_ascii=False, separators=(",", ":"))
+        except Exception:
+            # Internal/ambiguous failures must be safe abstentions, never a
+            # refusal (SAFETY_STOP) or an exception (UNAVAILABLE).
+            content = '{"abstain":true}'
+        return ProviderResult(
+            provider=self.provider_id,
+            model=self.config.model,
+            model_revision=self.config.effective_model_revision,
+            content=content,
+            finish_reason="stop",
+            usage=Usage(input_tokens=0, output_tokens=0, state="not_applicable"),
+            refusal=False,
             http_status=200,
         )
 
@@ -570,7 +628,7 @@ class AdapterRegistry:
         self._closed = False
         if config.synthetic_catalogue:
             self._catalogue = SyntheticCatalogue((config_dir / config.synthetic_catalogue).resolve())
-        if self._client is None and any(provider.type != "fixture" for provider in config.providers.values()):
+        if self._client is None and any(provider.type not in {"fixture", "rules"} for provider in config.providers.values()):
             self._client = httpx.AsyncClient(
                 transport=httpx.AsyncHTTPTransport(retries=MAX_RETRIES),
                 follow_redirects=False,
@@ -583,6 +641,8 @@ class AdapterRegistry:
         for provider_id, provider in self._config.providers.items():
             if provider.type == "fixture":
                 adapter: ModelAdapter = FixtureAdapter(provider_id, provider, self._config_dir, self._catalogue)
+            elif provider.type == "rules":
+                adapter = RulesAdapter(provider_id, provider)
             elif provider.type == "ollama":
                 if self._client is None:  # pragma: no cover - defensive
                     raise RuntimeError("HTTP client missing for Ollama adapter")

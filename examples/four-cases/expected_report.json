@@ -1101,7 +1101,7 @@
   "gains": [
     "C021"
   ],
-  "harness_version": "1.0.0b3",
+  "harness_version": "1.0.0b4",
   "incomplete_reasons": [
     "PROMOTION_EVIDENCE_REQUIRED"
   ],
@@ -1134,7 +1134,7 @@
   ],
   "run": {
     "clock_model": "offline_additive_v1",
-    "harness_version": "1.0.0b3",
+    "harness_version": "1.0.0b4",
     "spec_version": "1.0"
   },
   "schema_version": "1.0",

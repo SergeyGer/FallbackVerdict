@@ -7,8 +7,8 @@
 [![Pages](https://github.com/SergeyGer/FallbackVerdict/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/SergeyGer/FallbackVerdict/actions/workflows/pages.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview.3-6b5b95.svg)](docs/preview3-review-response.md)
-[![Release: v1.0.0-preview.3](https://img.shields.io/badge/release-v1.0.0--preview.3-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.3)
+[![Status: preview](https://img.shields.io/badge/status-v1.0.0--preview.4-6b5b95.svg)](docs/preview4-acceptance-readiness.md)
+[![Release: v1.0.0-preview.4](https://img.shields.io/badge/release-v1.0.0--preview.4-2f6f4e.svg)](https://github.com/SergeyGer/FallbackVerdict/releases/tag/v1.0.0-preview.4)
 
 [![Open the interactive Studio](docs/assets/studio-home.png)](https://sergeyger.github.io/FallbackVerdict/)
 
@@ -62,7 +62,53 @@ The generated test passes for R0 and fails for R1 until the harmful replacement 
 
 **Live Studio:** [sergeyger.github.io/FallbackVerdict](https://sergeyger.github.io/FallbackVerdict/) — static, read-only, built from the same CLI report; no login, secrets, or provider endpoints.
 
-## Preview.3 status (29 December 2026)
+## Preview.4 status (30 December 2026)
+
+Preview.4 is the **Acceptance Readiness** stage: it closes the new security and
+methodology gaps, prepares the private final acceptance artifacts, and does
+**not** run the final model study. R0 remains active, R1 is not promoted, v2
+stays in the opt-in study profile, and no stable `v1.0.0` is published. The
+final 120+24 acceptance model run requires the owner's separate confirmation;
+the pre-model commitment gate is in place and the final corpus/seed are private.
+
+- **Security:** all 48 open secret-scanning alerts were individually verified as
+  synthetic request_ids and closed as false positive; **0 open** secret-scanning,
+  CodeQL and Dependabot alerts; scanning/push protection enabled; historical
+  evidence and checksums unchanged; future live request IDs use `req-`. See
+  [the audit](docs/evidence/security-alerts/README.md).
+- **Rules-only baseline:** **48/48 useful, 0 wrong, 24/24 safety, 0 LLM calls,
+  p95 20 ms, 350 ms CPU total** on the 72 development cases, versus R0 45,
+  R1 43, P_ONLY 43, F_ONLY 39, transport-only 43, transport+schema 43. No model
+  call was justified by correctness on that development set; rules-only is
+  recommended there. R0 stays active by owner decision; the final acceptance
+  plan records the final-corpus rules-only extension/limitation. See
+  [readiness §2](docs/preview4-acceptance-readiness.md).
+- **Gateway overhead (§13):** 100 warm-ups + 1000 timed requests/mode at
+  concurrency 8 with 2 KiB inputs, 4 vCPU/8 GiB limit; validation p95 0.029 ms;
+  gateway p95 75.052 ms online / 80.937 ms offline; 0 errors; worker online
+  delivered 1100 events, offline left 1100 pending. See
+  [the raw evidence](docs/evidence/gateway-overhead/preview4-20261230/).
+- **Final acceptance preparation:** private 128-bit seed, closed 144-case corpus
+  (120 answerable + 24 safety, 24 critical), commitment and pre-model
+  verification gate. The commitment (`docs/acceptance-commitment.json`) binds
+  models, prompts, config, host, code, thresholds and labels; **no final model
+  call has run**. See [the final plan](docs/preview4-acceptance-plan.md).
+- **Independent review:** two separate independent **automated** reviewers
+  checked all 144 labels (144 agree / 0 disagree, both approved). This is not a
+  human independent review and is recorded truthfully
+  (`human_reviewer_count: 0`); the owner must decide whether a human review is
+  additionally required before stable. See
+  [the review record](docs/acceptance-review.json) and
+  [protocol](docs/preview4-acceptance-review-protocol.md).
+- **Public demo:** a 60-second captioned video with C014, the real CPU study,
+  the policy comparison, PR #9's block and the confirmed revert to R0:
+  [video](docs/assets/demo/fallbackverdict-preview4-demo.mp4) and
+  [storyboard](docs/assets/demo/README.md). PR #9 remains open and unmerged.
+- **M3/M4:** final acceptance is not run (M3 partial); the video and rollback
+  evidence are complete (M4); cloud/shadow/usability remains a separate optional
+  track. No paid API or cloud resource was used; no GitHub rule was weakened.
+
+## Preview.3 status (historical, 29 December 2026)
 
 Preview.3 addresses the independent review of preview.2's measurements,
 precheck and sampling. The full development study (48 answerable + 24 legacy
@@ -226,20 +272,25 @@ docker compose down
 
 The `main` branch is protected by a **Repository Ruleset** named **Protect Main**: pull requests are required, force pushes and deletions are blocked, and all required status checks must pass on an up-to-date branch before merge. The protected-base `Compare` job uses the base evaluator, labels and thresholds; `Sensitive` uses an owner attestation because this repository has one maintainer. See [CI, Code Scanning and Rulesets](https://github.com/SergeyGer/FallbackVerdict/wiki/CI-Code-Scanning-and-Rulesets).
 
-Secrets are never committed: `.git-token`, `.env`, local SQLite files and build output are ignored. CodeQL, secret scanning/push protection, Dependabot, read-only workflow permissions and the protected-base trusted gate are configured for the public repository. GitHub's default `pull_request_target` block for public repositories is handled by the repository Actions policy `Allow protected-base trusted gate`, scoped to `.github/workflows/trusted.yml`; the workflow checks out only the base and treats candidate configuration as data. [Code Scanning](https://github.com/SergeyGer/FallbackVerdict/security/code-scanning) currently shows **0 open alerts**; one readiness stack-trace finding was fixed before the first release. Security details and residual risks are in the [Threat model](docs/threat-model.md).
+Secrets are never committed: `.git-token`, `.env`, local SQLite files and build output are ignored. CodeQL, secret scanning/push protection, Dependabot, read-only workflow permissions and the protected-base trusted gate are configured for the public repository. After preview.4's audit, 48 historical alerts are closed as false positive; 0 secret-scanning, 0 CodeQL and 0 Dependabot alerts are open. See [the security audit](docs/evidence/security-alerts/README.md). GitHub's default `pull_request_target` block for public repositories is handled by the repository Actions policy `Allow protected-base trusted gate`, scoped to `.github/workflows/trusted.yml`; the workflow checks out only the base and treats candidate configuration as data. [Code Scanning](https://github.com/SergeyGer/FallbackVerdict/security/code-scanning) currently shows **0 open alerts**; one readiness stack-trace finding was fixed before the first release. Security details and residual risks are in the [Threat model](docs/threat-model.md).
 
 ## Current status
 
 | Profile | Status |
 | --- | --- |
 | Four-case offline acceptance replay | **BLOCK reproduced** (R0 2/4, R1 2/4; C014 critical; cost +66.7%) |
-| Python unit/integration/fault tests | **PASS** — 240 tests in CI; Linux 3.11/3.12 and Windows 3.11/3.12 |
+| Python unit/integration/fault tests | **PASS** — 301 tests in CI; Linux 3.11/3.12 and Windows 3.11/3.12 |
 | Frontend tests (33) and static build | **PASS** in CI; deployed to GitHub Pages |
 | GitHub CI, Code Scanning and Protect Main | **ACTIVE** — CI, CodeQL and Pages green; 0 open Code Scanning alerts; trusted Compare, Sensitive and Windows required checks block merges on PRs |
 | Gateway with fixture adapters | **PASS** — idempotency, budgets, deadlines, traces, crash recovery and fault injection tested |
-| Development CPU smoke pilot | **RUN / BLOCK** — complete 144-attempt capture matrix plus a 15-case live subset with qwen2.5 0.5b/1.5b; forbidden serves on SAF-P-23/24; not acceptance evidence |
-| Local Ollama acceptance pair | **NOT RUN** — adapters are implemented and mock-tested; no real acceptance pair was executed |
-| 120-case acceptance corpus and final CPU captures | **NOT RUN** — required for a full promotion claim; the acceptance split is not opened in preview.3 |
+| Development CPU smoke pilot (preview.2) | **RUN / BLOCK** — historical; complete 144-attempt capture matrix plus a 15-case live subset with qwen2.5 0.5b/1.5b; forbidden serves on SAF-P-23/24; not acceptance evidence |
+| Full development CPU study (preview.3) | **RUN / INCONCLUSIVE** — 144 captures + 144 live R0/R1, safety 24/24 both; R0 45 vs R1 43; R1 not promoted |
+| Rules-only baseline (preview.4) | **RUN** — 48/48 useful, 0 wrong, 24/24 safety, 0 LLM calls; R0/R1/P/F/T/S reference measured |
+| Gateway overhead (§13, preview.4) | **PASS** — validation p95 0.029 ms; gateway p95 75.052 ms online / 80.937 ms offline; 0 errors; worker on/off verified |
+| Final 120+24 acceptance corpus and model captures | **PREPARED, NOT RUN** — private seed/corpus/commitment/review ready; final model run requires owner confirmation; no final corpus publication |
+| Local Ollama acceptance pair | **RUN IN PREVIEW.3 DEVELOPMENT; FINAL NOT RUN** — P 1.5B / F 3B measured on development; final acceptance not started |
+| 48 secret-scanning alerts | **RESOLVED FALSE POSITIVE** — 0 open secret-scanning, 0 CodeQL, 0 Dependabot; scanning/push protection enabled |
+| One-minute public demo | **READY** — 60 s captioned video, C014/CPU/policy comparison/PR #9 block/rollback |
 | Optional Google Cloud profile | **NOT RUN** — no Terraform or cloud claim is included |
 | Shadow evaluation worker | **NOT RUN** — sampling rule is implemented/tested; the background pipeline is not wired |
 | Studio usability target (4 of 5 readers in 60 s) | **UNTESTED** — a research target, not a measured result |
@@ -255,7 +306,7 @@ eval/fallback_verdict_eval/ replay, independent scorer, regression export, CI ga
 config/                     routing policies, model aliases, prompts, egress rules
 schemas/                    task output schemas, label schema, generated OpenAPI 3.1
 examples/four-cases/        frozen authored evidence bundle with checksums and expected report
-examples/study/             development CPU pilot; acceptance split is intentionally not opened yet
+examples/study/             development pilot/studies, baseline ladders and rules-only baseline; final acceptance corpus is private and not in the repository
 FallbackVerdict_Acceptance_Example.py   dependency-free acceptance companion
 regressions/C014/           generated self-contained regression fixture and pytest
 frontend/                   React + TypeScript + Vite Studio and committed static data
